@@ -1,0 +1,52 @@
+{
+  "metres_per_pixel": 0.5866180870356995,
+  "axis_deg_north_of_east": 20.089525009321047,
+  "box_m": {
+    "west": -8.212653218499794,
+    "east": 7.039417044428394,
+    "south": 21.70486922032088,
+    "north": 36.37032139621337
+  },
+  "centre_px": [
+    141,
+    162
+  ],
+  "solstice_examples": [
+    {
+      "height_m": 59.82,
+      "endpoint_px": [
+        141,
+        92.65127159360088
+      ],
+      "ray_height_near_m": 27.903913708852304,
+      "ray_height_far_m": 6.338990539157912
+    },
+    {
+      "height_m": 61,
+      "endpoint_px": [
+        141,
+        91.28330938163916
+      ],
+      "ray_height_near_m": 29.083913708852304,
+      "ray_height_far_m": 7.518990539157912
+    },
+    {
+      "height_m": 65,
+      "endpoint_px": [
+        141,
+        86.6461493410909
+      ],
+      "ray_height_near_m": 33.08391370885231,
+      "ray_height_far_m": 11.518990539157912
+    },
+    {
+      "height_m": 66,
+      "endpoint_px": [
+        141,
+        85.48685933095383
+      ],
+      "ray_height_near_m": 34.08391370885231,
+      "ray_height_far_m": 12.518990539157912
+    }
+  ]
+}

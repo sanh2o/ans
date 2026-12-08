@@ -1,0 +1,147 @@
+{
+  "geometry_check": {
+    "hypotenuse_m": 50.1,
+    "rise_from_slope_m": 22.69,
+    "published_total_height_m": 22.6,
+    "base_length_m": 44.67,
+    "height_above_ground_m": 19.1
+  },
+  "shadow_speed_mm_per_s": 1.102,
+  "shadow_speed_cm_per_min": 6.61,
+  "scale_step_mm": 2.2,
+  "penumbra_full_s_range": [
+    127.3,
+    141.7
+  ],
+  "penumbra_full_mm_range": [
+    140.3,
+    156.1
+  ],
+  "penumbra_full_in_scale_steps": [
+    64,
+    71
+  ],
+  "edge_widths_fraction_of_full": {
+    "uniform": {
+      "w10_90": 0.6862,
+      "w25_75": 0.4038,
+      "centre_slope_per_radius": 0.6366
+    },
+    "limb_darkened": {
+      "w10_90": 0.6487,
+      "w25_75": 0.3737,
+      "centre_slope_per_radius": 0.6933
+    }
+  },
+  "visible_edge_10_90_s_range": [
+    82.6,
+    91.9
+  ],
+  "visible_edge_25_75_s_range": [
+    47.6,
+    53.0
+  ],
+  "brightness_change_per_2s_mark_at_centre_pct": [
+    1.96,
+    2.18
+  ],
+  "radius_where_full_penumbra_is_30mm_m": 3.24,
+  "claimed_6_7_marks_equals_s": [
+    12.0,
+    14.0
+  ],
+  "dial_minus_IST_min_range": [
+    -40.88,
+    -10.26
+  ],
+  "dial_minus_IST_dates": {
+    "most_behind": "2026-02-11",
+    "least_behind": "2026-11-02"
+  },
+  "longitude_offset_min": 26.7,
+  "validation_vs_horizons": {
+    "n_days": 365,
+    "hour_angle_rms_s": 1.17,
+    "hour_angle_max_abs_s": 2.41,
+    "sun_diameter_rms_arcsec": 0.99
+  },
+  "assumptions": {
+    "limb_darkening_u": 0.6,
+    "site_lat_lon": [
+      26.9247,
+      75.8244
+    ],
+    "note": "Penumbra widths use Horizons declination and diameter; clock conversion uses Horizons hour angle. The USNO equation of time supplies the cross-check."
+  },
+  "sensitivity": {
+    "limb_darkening_u": {
+      "0.0": {
+        "edge_10_90_s": 91.6,
+        "edge_25_75_s": 53.9,
+        "pct_per_2s_mark_at_centre": 1.91
+      },
+      "0.4": {
+        "edge_10_90_s": 88.6,
+        "edge_25_75_s": 51.5,
+        "pct_per_2s_mark_at_centre": 2.01
+      },
+      "0.5": {
+        "edge_10_90_s": 87.6,
+        "edge_25_75_s": 50.5,
+        "pct_per_2s_mark_at_centre": 2.04
+      },
+      "0.6": {
+        "edge_10_90_s": 86.6,
+        "edge_25_75_s": 49.9,
+        "pct_per_2s_mark_at_centre": 2.08
+      },
+      "0.7": {
+        "edge_10_90_s": 85.2,
+        "edge_25_75_s": 49.2,
+        "pct_per_2s_mark_at_centre": 2.11
+      },
+      "0.8": {
+        "edge_10_90_s": 84.2,
+        "edge_25_75_s": 48.2,
+        "pct_per_2s_mark_at_centre": 2.16
+      }
+    },
+    "quadrant_radius_m": {
+      "15.150": {
+        "speed_mm_s": 1.102,
+        "full_penumbra_mm": [
+          140.3,
+          156.1
+        ]
+      },
+      "15.189": {
+        "speed_mm_s": 1.105,
+        "full_penumbra_mm": [
+          140.6,
+          156.5
+        ]
+      }
+    },
+    "longitude_plus_minus_10_arcsec_effect_s": 0.67,
+    "sharma_3cm_check": {
+      "half_width_s": 13.6,
+      "brightness_band_pct": [
+        36.0,
+        64.0
+      ]
+    },
+    "kaye_vs_icomos": {
+      "kaye_AC2_m": 27.36,
+      "kaye_AC_m": 22.94,
+      "kaye_BC_m": 44.78,
+      "kaye_AB_m": 53.04,
+      "kaye_R_m": 15.189,
+      "kaye_GE_m": 2.83,
+      "kaye_AC_BC_angle_deg": 27.12,
+      "kaye_hypot_from_AC_BC_m": 50.31,
+      "icomos_height_m": 22.6,
+      "icomos_hypotenuse_m": 50.1,
+      "icomos_radius_m": 15.15
+    }
+  }
+}

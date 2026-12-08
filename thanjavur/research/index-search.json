@@ -1,0 +1,265 @@
+[
+  {
+    "source": "Crossref",
+    "query": "Brihadeeswara temple shadow",
+    "url": "https://api.crossref.org/works?query.bibliographic=Brihadeeswara+temple+shadow&rows=30&select=title%2CDOI",
+    "total": 96699,
+    "screened": [
+      [
+        "Religion I: Temple and Text, Religious Practice",
+        "10.5040/9780567700728.ch-009"
+      ],
+      [
+        "The Jews and Judaism in the Second Temple Period—a Holistic Perspective",
+        "10.5040/9780567700728.ch-016"
+      ],
+      [
+        "Scripture in the Shadow of the Temple",
+        "10.1017/cbo9780511499135.010"
+      ],
+      [
+        "CYNTHIA'S TEMPLE “REEXTRUCT” IN CHAPMAN'S “SHADOW OF NIGHT”",
+        "10.1093/notesj/ccxxii.dec.522b"
+      ],
+      [
+        "Bean as Our Future: How Ender's Shadow Disputes the 1997 Backlash Against Human Cloning",
+        "10.5399/uo/ourj.11.1.2"
+      ],
+      [
+        "Introduction",
+        "10.5040/9780567700728.ch-001"
+      ],
+      [
+        "Economics",
+        "10.5040/9780567700728.ch-005"
+      ],
+      [
+        "A History of the Jews and Judaism in the Second Temple Period",
+        "10.5040/9780567700728"
+      ],
+      [
+        "Jewish Literature",
+        "10.5040/9780567700728.ch-003"
+      ],
+      [
+        "Religion II: Beliefs",
+        "10.5040/9780567700728.ch-010"
+      ],
+      [
+        "Pagans In The Temple",
+        "10.5749/9780816682744-049"
+      ],
+      [
+        "Sects and Movements",
+        "10.5040/9780567700728.ch-007"
+      ],
+      [
+        "In the shadow of the temple: Jewish influences on early Christianity",
+        "10.5860/choice.40-3968"
+      ],
+      [
+        "In the Shadow of the Temple: Jewish Influences on Early Christianity (review)",
+        "10.1353/earl.2003.0004"
+      ],
+      [
+        "Greek, Roman, and Christian Sources",
+        "10.5040/9780567700728.ch-004"
+      ],
+      [
+        "In the Shadow of the Temple: Jewish Influences on Early Christianity ? Oskar Skarsaune",
+        "10.1111/j.1748-0922.2006.00116_25.x"
+      ],
+      [
+        "Archaeology, Including Inscriptions and Coins",
+        "10.5040/9780567700728.ch-002"
+      ],
+      [
+        "Between Shadow and Substance",
+        "10.15699/9781589836075-007"
+      ],
+      [
+        "In the Shadow of the Temple: Cross-cultural Sensitivity in International Health Program Development",
+        "10.1080/713667450"
+      ],
+      [
+        "Erie, Pennsylvania’s Solar Success: How the Community Came Together for the 2024 Total Solar Eclipse",
+        "10.3847/25c2cfeb.bd2cec20"
+      ],
+      [
+        "Roman Control (from 70 to c. 150 CE)",
+        "10.5040/9780567700728.ch-015"
+      ],
+      [
+        "Mystical and Gnostic Trends, and the Esoteric Arts",
+        "10.5040/9780567700728.ch-008"
+      ],
+      [
+        "Religion III: Judaeophilia and Judaeophobia, Religious Rights, and Conversion",
+        "10.5040/9780567700728.ch-011"
+      ],
+      [
+        "Peter Green: The Shadow of the Parthenon. Pp. 288. London: Maurice Temple Smith, 1972. Cloth, £3.",
+        "10.1017/s0009840x00243850"
+      ],
+      [
+        "Jews in the Diaspora (4 BCE to 117 CE)",
+        "10.5040/9780567700728.ch-006"
+      ],
+      [
+        "The Great Revolt—The War with Rome (66–73/74 CE)",
+        "10.5040/9780567700728.ch-014"
+      ],
+      [
+        "Grenville, Richard Temple, afterwards Grenville-Temple, Richard, Earl Temple (1711–1779)",
+        "10.1093/odnb/9780192683120.013.11495"
+      ],
+      [
+        "Shadow and Substance: Photography, Freemasonry, and the Moorish                     Science Temple of America",
+        "10.5323/jafriamerhist.101.1-2.0049"
+      ],
+      [
+        "A HISTORY OF THE JEWS AND JUDAISM IN THE SECOND TEMPLE PERIOD: VOLUME 4: THE JEWS UNDER THE ROMAN SHADOW (4 BCE–150 CE). By Lester L.Grabbe. Library of Second Temple Studies 99. London: T&amp;T Clark, 2021. Pp. xxiii + 638. Hardcover, $180.00.",
+        "10.1111/rsr.15852"
+      ],
+      [
+        "Temple Contested: Temple Symbolism in Texts Reflecting Dissatisfaction with the Temple",
+        "10.1163/9789004339514_006"
+      ]
+    ]
+  },
+  {
+    "source": "OpenAlex",
+    "query": "Thanjavur temple shadow",
+    "url": "https://api.openalex.org/works?search=Thanjavur+temple+shadow&per_page=30",
+    "total": 111,
+    "screened": [
+      [
+        "Chemical weathering of a granite stone sample from the Peruvudaiyaar Koil, Thanjavur, Tamil Nadu, India",
+        "https://openalex.org/W2331458169"
+      ],
+      [
+        "Viewscape Assessment Framework for Protecting the Views of Sacred Monuments: Comparative Study of Srirangam and Thanjavur Religious Towns",
+        "https://openalex.org/W2125610426"
+      ],
+      [
+        "The Enigmatic Shadow and Architectural Splendour of Chaya Someswara Temple: A Testament to India's Ancient Knowledge System",
+        "https://openalex.org/W7163875289"
+      ],
+      [
+        "Temple Vāstu and Cultural Life: Classical Prescriptions, Historical Forms, and Contemporary Zoning Claims",
+        "https://openalex.org/W7225379146"
+      ],
+      [
+        "THE ARTISTIC GRANDEUR OF CHOLA TEMPLE ARCHITECTURE",
+        "https://openalex.org/W7216761016"
+      ],
+      [
+        "Building science of Indian temple architecture",
+        "https://openalex.org/W1819357769"
+      ],
+      [
+        "Iconographic Composition on the Walls of Hoysala Temple",
+        "https://openalex.org/W7221186178"
+      ],
+      [
+        "Dance images in temples of Mainland Southern Asia",
+        "https://openalex.org/W782753316"
+      ],
+      [
+        "Sacred Steps Under Colonial Shadows",
+        "https://openalex.org/W7167220699"
+      ],
+      [
+        "The Veneration of Sun God in Tamil Nadu: A Study Through Selected Temples",
+        "https://openalex.org/W7143438492"
+      ],
+      [
+        "Symbolis of Shivai Temples in Dravid Architecture: Influenced by Dravidian style",
+        "https://openalex.org/W4402786043"
+      ],
+      [
+        "Carved in Cosmos: Cosmological Design and Archaeoastronomical Perspectives on the Kailasa Temple, Ellora",
+        "https://openalex.org/W7204076402"
+      ],
+      [
+        "The holy light: a study of natural light in Hindu temples in the southern region of Tamilnadu, India (7th century AD to 17th century AD)",
+        "https://openalex.org/W2240028649"
+      ],
+      [
+        "Cultural developments under the Nayak rule: A study of art, architecture, literature, religion and society",
+        "https://openalex.org/W7131224472"
+      ],
+      [
+        "Spiritual Landscape Characterization of Muara Takus Temple Compound and Surroundings Area | Karakterisasi Lanskap Spiritual Kompleks Candi Muara Takus dan Kawasan di Sekitarnya",
+        "https://openalex.org/W4389902677"
+      ],
+      [
+        "Rejuvenating Legacy: Ancient Handicrafts And Textile Revival",
+        "https://openalex.org/W7216048274"
+      ],
+      [
+        "Praying through Politics, Ruling Through Religion: The Rajarajeswaram as an Instrument of Economic and Political Unification in the Chola Empire",
+        "https://openalex.org/W289943216"
+      ],
+      [
+        "A Study of Pilgrimage Tourism with Special Reference to Delta District in Tamil Nadu",
+        "https://openalex.org/W2971734766"
+      ],
+      [
+        "A STRIDE TOWARDS NEW ERA ‘SEX WORK AS LABOUR’",
+        "https://openalex.org/W4381057741"
+      ],
+      [
+        "Modeling and Assessment of Lightning Hazards to Humans in Heritage Monuments in India and Sri Lanka",
+        "https://openalex.org/W3115546019"
+      ],
+      [
+        "Beliefs Overshadow on the Social Issues Potrayed in the Novel The Man From Chinnamasta by Indira Goswami",
+        "https://openalex.org/W4283519128"
+      ],
+      [
+        "A Comprehensive Framework for Direct Lightning-Structure-Human Interaction Modelling in Heritage Monuments and Safety Assessment",
+        "https://openalex.org/W4297348470"
+      ],
+      [
+        "Traditional Dual Tank Water Management: A Study of Kolakanatham in Perambalur District, Tamil Nadu",
+        "https://openalex.org/W4406373597"
+      ],
+      [
+        "Digital Documentation and Conjectural Reconstruction of Raya Gopura Using Geospatial Technologies",
+        "https://openalex.org/W4400254645"
+      ],
+      [
+        "Prospects of Pilgrimage Tourism Development in Tribeni-Badimalika of Bajura District",
+        "https://openalex.org/W7138168959"
+      ],
+      [
+        "Catholic Literary Practices in Eighteenth-Century South India",
+        "https://openalex.org/W4393209768"
+      ],
+      [
+        "A Study of Management on Selected Heritage Tourism of South India with Special Reference to Sri Rangam: Exploring the Visual Relationship Between Sacred Monuments and Their Surroundings",
+        "https://openalex.org/W7217675305"
+      ],
+      [
+        "Devadasi and Violence in Sisir Das’ A Bride for Jagannatha and Maya Goray’s Devadasi",
+        "https://openalex.org/W4400325896"
+      ],
+      [
+        "A Global Hindu Tamil Diaspora? Worldwide Migration, Diversity, and Transnational Religion",
+        "https://openalex.org/W4387120699"
+      ],
+      [
+        "REPRESENTATION OF THE CHOLA DYNASTY IN THE FILM AAYIRATHIL ORUVAN (2010) – A SEMIOTIC APPROACH",
+        "https://openalex.org/W4386222809"
+      ]
+    ]
+  },
+  {
+    "source": "arXiv",
+    "query": "three site synonyms and shadow",
+    "url": "https://export.arxiv.org/api/query?search_query=%28all%3AThanjavur+OR+all%3ATanjore+OR+all%3ABrihadisvara%29+AND+all%3Ashadow&max_results=30",
+    "total": 0,
+    "screened": []
+  }
+]

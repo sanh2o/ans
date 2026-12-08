@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ANS — Archaeological, Astronomical &amp; Lore-Audit Studies</title>
+<style>
+:root{
+  --bg:#FAF8F4; --card:#FFFFFF; --ink:#1E242B; --muted:#5C6670; --border:#E4DFD5;
+  --slate:#2D4263; --heat:#C84B31; --teal:#1B7F79; --gold:#D98E04; --soft:#F2EDE4;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header{background:linear-gradient(135deg,#1A2634 0%,#2D4263 65%,#3B506E 100%);color:#FFF;padding:40px 20px 32px;border-bottom:4px solid var(--heat)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header h1{margin:0 0 8px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.75rem,3vw,2.45rem);letter-spacing:-0.01em}
+header p{margin:0;max-width:820px;color:#DCE4EE;font-size:1.02rem}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pill{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.22);border-radius:999px;padding:4px 12px;font-size:0.82rem;color:#F0F4F8}
+main{padding:30px 0 56px}
+.charter{background:#FFF;border:1px solid var(--border);border-left:4px solid var(--teal);border-radius:0 12px 12px 0;padding:16px 20px;margin-bottom:26px;font-size:0.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;display:flex;flex-direction:column;box-shadow:0 2px 6px rgba(30,36,43,0.04);transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(30,36,43,0.08)}
+.tag{display:inline-block;width:fit-content;padding:3px 10px;border-radius:999px;font-size:0.75rem;font-weight:700;letter-spacing:0.03em;text-transform:uppercase;margin-bottom:10px}
+.t-heat{background:#FDEEEB;color:#9B321C}
+.t-teal{background:#E8F5F3;color:#115C57}
+.t-slate{background:#EBF0F7;color:#23395B}
+.t-gold{background:#FDF5E6;color:#9A6200}
+.card h2{margin:0 0 8px;font-family:Georgia,serif;font-size:1.26rem;color:var(--slate);line-height:1.28}
+.claim{font-style:italic;color:var(--muted);font-size:0.89rem;margin:0 0 10px}
+.finding{font-size:0.92rem;margin:0 0 16px;flex:1}
+.meta{font-size:0.79rem;color:var(--muted);border-top:1px solid var(--border);padding-top:10px;margin-bottom:14px}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-block;text-decoration:none;padding:8px 14px;border-radius:8px;font-size:0.85rem;font-weight:600;transition:all .15s}
+.btn-primary{background:var(--slate);color:#FFF}
+.btn-primary:hover{background:#1B2C45}
+.btn-outline{background:var(--soft);color:var(--slate);border:1px solid #D8D1C5}
+.btn-outline:hover{background:#E8E1D5}
+.sister{margin-top:34px}
+.sister h2{font-family:Georgia,serif;font-size:1.25rem;color:var(--slate);margin:0 0 12px}
+footer{border-top:1px solid var(--border);padding:22px 0 38px;color:var(--muted);font-size:0.84rem}
+footer a{color:var(--teal)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>ANS — Archaeological, Astronomical &amp; Lore-Audit Studies</h1>
+    <p>Open, reproducible empirical audits of popular Indian heritage, astronomical, meteorological, and natural-history claims — pairing primary datasets and SHA-256 verified code with offline interactive explorers, compiled LaTeX preprints, and falsifiable field protocols.</p>
+    <div class="pills">
+      <span class="pill">6 Complete Sub-Projects</span>
+      <span class="pill">Primary Datasets Only</span>
+      <span class="pill">Non-Partisan &amp; Steelmanned</span>
+      <span class="pill">Offline Apps + LaTeX PDFs</span>
+      <span class="pill">CC BY 4.0 · sanh2o</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="charter">
+    <strong>Methodological Charter:</strong> Every study in ANS tests a widely repeated claim <em>on its own stated terms</em> — crediting genuine engineering, astronomical, or climatological insight where the evidence supports it, quantifying physical bounds and statistical nulls honestly, and publishing a falsifiable field protocol anyone can check.
+  </div>
+
+  <div class="grid">
+    <article class="card">
+      <span class="tag t-heat">Meteorology &amp; Precession · All-India</span>
+      <h2>Nautapa, Nakshatras, and the Monsoon (1901–2025)</h2>
+      <p class="claim">“Intense Nautapa heat brings a bountiful monsoon; rain during Nautapa (Nautapa galna) brings drought; Thiruvathira marks peak rain; winter signs predict monsoon 195 lunar days later.”</p>
+      <p class="finding"><strong>Finding:</strong> Confirmed as <em>seasonal calendars</em> (Nautapa hits #9/357 in Heartland Tmax at 40.33°C; Kerala’s Thiruvathira hits #2/27 intensity at 20.4 mm/day), yet zero interannual forecasting skill across 125 years &amp; 635 districts (Heartland Nautapa galna r = +0.003; identical 23.8% drought rate vs. +14.3% ENSO benchmark). Precession shifted Rohini +20.7 days since 550 CE — carrying it directly onto the heat peak around 1650 CE.</p>
+      <div class="meta">IMD 0.25° Rain (1901–2025) · IMD 1.0° Tmax (1951–2025) · Swiss Ephemeris · NOAA ONI · 14-claim ledger</div>
+      <div class="actions">
+        <a class="btn btn-primary" href="nautapa/app/">Open Explorer</a>
+        <a class="btn btn-outline" href="nautapa/paper/nautapa-and-the-monsoon.pdf">Read Paper (PDF)</a>
+        <a class="btn btn-outline" href="https://github.com/sanh2o/ans/tree/main/nautapa">Data &amp; Code</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <span class="tag t-gold">3D Gnomonics · Odisha</span>
+      <h2>Reading Time on Stone — Konark Chariot Wheel Sundials</h2>
+      <p class="claim">“The 24 carved stone wheels of the Konark Sun Temple tell time to 3 minutes year-round using a finger at the hub, 16 spokes, and 30 rim beads.”</p>
+      <p class="finding"><strong>Finding:</strong> Surprising equinox steelman: at low latitude (cos 19.89° = 0.940), a horizontal stick stays within <strong>±7.2 min</strong> of solar time on 20 March. Across the full year, however, South wheels suffer a <strong>65-day summer blackout</strong>, winter declination drift hits <strong>38.4 min</strong> (23.9 min RMS vs. IST watch), and a 0.30 m axle casts only a 0.32 m shadow on Dec 21 noon (needs 1.40 m stick; penumbra blurs 98% of a 3-min bead).</p>
+      <div class="meta">NASA/JPL DE441 (681 pts) · 105,120 epochs · Live 16-spoke Wheel Shadow Lab · 5-min visitor field protocol</div>
+      <div class="actions">
+        <a class="btn btn-primary" href="konark/app/">Open Wheel Lab</a>
+        <a class="btn btn-outline" href="konark/paper/konark-wheel-sundial.pdf">Read Paper (PDF)</a>
+        <a class="btn btn-outline" href="https://github.com/sanh2o/ans/tree/main/konark">Data &amp; Code</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <span class="tag t-slate">Archaeoastronomy · 5 Temples</span>
+      <h2>Stone Corridors &amp; a Moving Sky (Surya Tilak Audit)</h2>
+      <p class="claim">“Gavi Gangadhareshwara, Kolhapur Kiranotsav, Modhera, Arasavalli, and Padmanabhaswamy lock sunlight onto sanctum deities on sacred festival dates.”</p>
+      <p class="finding"><strong>Finding:</strong> Validated against 199 NASA/JPL DE441 checkpoints: Makar Sankranti has drifted <strong>+2.08 solar widths</strong> north at Gavi since 1550 CE (and reaches +4.94× by 2500 CE); Modhera stood just <strong>2.01 km</strong> from the 1026 CE Tropic of Cancer vs. 16.42 km today; a 5° building clips <strong>22.0 min</strong> of Kolhapur Kiranotsav; and Kerala’s 8.48°N latitude gives Padmanabhaswamy an <strong>81.5°</strong> vertical sunset drop.</p>
+      <div class="meta">NASA/JPL DE441 (199 pts) · Precession 1000–3000 CE · 5-Temple Observatory · 2026–2027 IST schedule</div>
+      <div class="actions">
+        <a class="btn btn-primary" href="surya-tilak/app/">Open Observatory</a>
+        <a class="btn btn-outline" href="surya-tilak/paper/surya-tilak-audit.pdf">Read Paper (PDF)</a>
+        <a class="btn btn-outline" href="https://github.com/sanh2o/ans/tree/main/surya-tilak">Data &amp; Code</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <span class="tag t-slate">Archaeoastronomy · Tamil Nadu</span>
+      <h2>The Brihadisvara Vimana Noon-Shadow Audit (Thanjavur)</h2>
+      <p class="claim">“The eleventh-century Brihadisvara temple tower casts no shadow on the ground at noon because its apex projects inside its 30 m × 30 m base year-round.”</p>
+      <p class="finding"><strong>Finding:</strong> Geometrically impossible year-round: at winter solstice transit (21 Dec 2026, 12:11 IST, solar elevation 55.78°), the apex ray hits a level courtyard <strong>40.68–44.88 m north</strong> of tower centre across all four published heights (59.82–66 m), far outside the 21.21 m corner radius. Leaves an open observational check on northern subsidiary shrine interception.</p>
+      <div class="meta">NASA/JPL Horizons DE441 · USNO · Esri World Imagery · 427 Wikimedia Commons photos · 21 Dec 2026 field protocol</div>
+      <div class="actions">
+        <a class="btn btn-primary" href="thanjavur/app/">Open Explorer</a>
+        <a class="btn btn-outline" href="thanjavur/paper/thanjavur-shadow.pdf">Read Paper (PDF)</a>
+        <a class="btn btn-outline" href="https://github.com/sanh2o/ans/tree/main/thanjavur">Data &amp; Code</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <span class="tag t-teal">Natural History &amp; Lore · Rajasthan</span>
+      <h2>Red-Wattled Lapwings and the Monsoon (Sumerpur)</h2>
+      <p class="claim">“Traditional Rajasthani lore holds that the height at which red-wattled lapwings lay eggs before June predicts whether the coming monsoon will be wet or dry.”</p>
+      <p class="finding"><strong>Finding:</strong> Three published examples of relative nest height agree with seasonal rainfall direction in NASA POWER and IMD grids, but only the April 2023 record has clearly documented pre-June timing; five remaining seasons lack verifiable height directions. Supports a prospective, pre-registered field study rather than estimating forecast accuracy yet.</p>
+      <div class="meta">NASA POWER (1981–2025) · IMD 0.25° Grid (2016–2023) · Rajasthan Gauge Records · Rolling 25-yr hindcast</div>
+      <div class="actions">
+        <a class="btn btn-primary" href="sumerpur/app/">Open Explorer</a>
+        <a class="btn btn-outline" href="sumerpur/paper/lapwings-and-the-monsoon.pdf">Read Paper (PDF)</a>
+        <a class="btn btn-outline" href="https://github.com/sanh2o/ans/tree/main/sumerpur">Data &amp; Code</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <span class="tag t-gold">Optics &amp; Statutory Note · Jaipur</span>
+      <h2>Jaipur’s Great Samrat Yantra &amp; Bhangarh Fort Note</h2>
+      <p class="claim">“The Brihat Samrat Yantra tells time to 2 seconds; Bhangarh Fort’s sunset closure is tied to supernatural events.”</p>
+      <p class="finding"><strong>Finding:</strong> Tests six quantitative claims using G. R. Kaye (1918), ICOMOS (2010), NASA/JPL Horizons DE441, and a numerical solar limb-darkening penumbra model — showing why solar-disc penumbra (~25–30 mm) and IST offset bound precision far coarser than 2 seconds, alongside the statutory ASI note on Bhangarh opening hours.</p>
+      <div class="meta">G. R. Kaye (1918) · ICOMOS (2010) · NASA/JPL DE441 · Limb-darkened penumbra lab</div>
+      <div class="actions">
+        <a class="btn btn-primary" href="samrat-yantra/app/">Open Explorer</a>
+        <a class="btn btn-outline" href="samrat-yantra/paper/reading-the-great-samrat.pdf">Read Paper (PDF)</a>
+        <a class="btn btn-outline" href="https://github.com/sanh2o/ans/tree/main/samrat-yantra">Data &amp; Code</a>
+      </div>
+    </article>
+  </div>
+
+  <section class="sister">
+    <h2>Flagship Sister Audit</h2>
+    <div class="grid">
+      <article class="card">
+        <span class="tag t-heat">Flagship Repository · Indian Almanacs (L0–L7)</span>
+        <h2>PanchangAudit — Indian Almanacs, Muhurats &amp; Horoscopes</h2>
+        <p class="claim">“A layer-by-layer empirical audit of 127 primary almanacs (1868–2027, 14 languages) on the tradition’s own stated terms.”</p>
+        <p class="finding">68-year astronomical accuracy (1959–2027), cross-publisher concordance, geographic portability, birth-time resolution sensitivity, 64-claim SHA-256 ledger, and 47-page preprint.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://panchang-audit.aih2o.workers.dev/">Open Live Site</a>
+          <a class="btn btn-outline" href="https://github.com/sanh2o">More by sanh2o</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>ANS</strong> · Published by <a href="https://github.com/sanh2o">sanh2o</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Source repository: <a href="https://github.com/sanh2o/ans">github.com/sanh2o/ans</a>
+  </div>
+</footer>
+</body>
+</html>

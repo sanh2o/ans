@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nautapa, Nakshatras &amp; the Monsoon — 125-Year IMD Empirical Audit (ANS)</title>
+<style>
+:root{
+  --bg:#FAF8F4; --card:#FFFFFF; --ink:#1E242B; --muted:#5C6670; --border:#E4DFD5;
+  --heat:#C84B31; --slate:#2D4263; --teal:#1B7F79; --gold:#D98E04; --soft:#F2EDE4;
+  --good-bg:#E8F5F3; --good-fg:#115C57; --null-bg:#F4F5F7; --null-fg:#495057; --warn-bg:#FDEEEB; --warn-fg:#9B321C;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(135deg,#1F2D3D 0%,#2D4263 60%,#3B4E6B 100%);color:#FFF;padding:28px 20px 22px;border-bottom:4px solid var(--heat)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+header h1{margin:0 0 6px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.55rem,2.8vw,2.2rem);font-weight:700;letter-spacing:-0.01em}
+header p{margin:0;max-width:840px;color:#DCE4EE;font-size:0.97rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.22);border-radius:999px;padding:4px 11px;font-size:0.8rem;color:#F0F4F8}
+nav.tabs{background:#FFF;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
+.tab-bar{display:flex;gap:4px;overflow-x:auto;padding:8px 0}
+.tab-btn{border:none;background:transparent;padding:9px 14px;border-radius:8px;font-size:0.88rem;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap;transition:all .15s}
+.tab-btn:hover{background:var(--soft);color:var(--ink)}
+.tab-btn.active{background:var(--slate);color:#FFF}
+main{padding:22px 0 56px}
+.panel{display:none}
+.panel.active{display:block}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;box-shadow:0 1px 3px rgba(30,36,43,0.04)}
+.card h2{margin:0 0 8px;font-family:Georgia,serif;font-size:1.18rem;color:var(--slate)}
+.card h3{margin:0 0 6px;font-size:0.98rem;color:var(--ink)}
+.sub{color:var(--muted);font-size:0.88rem;margin:0 0 12px}
+.kpi{font-size:1.75rem;font-weight:700;line-height:1.15;margin:4px 0}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:0.75rem;font-weight:700;letter-spacing:0.02em}
+.b-good{background:var(--good-bg);color:var(--good-fg)}
+.b-null{background:var(--null-bg);color:var(--null-fg)}
+.b-warn{background:var(--warn-bg);color:var(--warn-fg)}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;background:var(--soft);padding:10px 12px;border-radius:10px;border:1px solid var(--border)}
+.controls label{font-size:0.83rem;font-weight:600;color:var(--slate);display:flex;align-items:center;gap:6px}
+select,input[type="text"],input[type="range"]{font:inherit;font-size:0.86rem;padding:5px 9px;border:1px solid #CFC8BC;border-radius:6px;background:#FFF;color:var(--ink)}
+.btn-sm{padding:5px 10px;border-radius:6px;border:1px solid #CFC8BC;background:#FFF;cursor:pointer;font-size:0.82rem;font-weight:600;color:var(--slate)}
+.btn-sm.active,.btn-sm:hover{background:var(--slate);color:#FFF;border-color:var(--slate)}
+svg.chart{width:100%;height:auto;display:block;overflow:visible}
+.map-layout{display:grid;grid-template-columns:minmax(310px,1.2fr) minmax(280px,0.9fr);gap:18px;align-items:start}
+@media(max-width:860px){.map-layout{grid-template-columns:1fr}}
+.dist-path{stroke:#555;stroke-width:0.32;cursor:pointer;transition:opacity .1s}
+.dist-path:hover{stroke:#000;stroke-width:1.25}
+.dist-path.selected{stroke:#000;stroke-width:1.7}
+.stat-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.stat-box{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:9px 10px}
+.stat-box .k{font-size:0.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.03em}
+.stat-box .v{font-size:1.05rem;font-weight:700;color:var(--ink)}
+table.ledger{width:100%;border-collapse:collapse;font-size:0.84rem}
+table.ledger th,table.ledger td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+table.ledger th{background:var(--soft);color:var(--slate);font-weight:700;position:sticky;top:48px}
+.callout{border-left:4px solid var(--teal);background:#F3FAF9;padding:12px 14px;border-radius:0 8px 8px 0;font-size:0.9rem;margin:12px 0}
+.callout.warm{border-left-color:var(--heat);background:#FDF4F2}
+.legend-bar{display:flex;align-items:center;gap:8px;font-size:0.78rem;color:var(--muted);margin-top:6px}
+.grad-bar{height:10px;flex:1;border-radius:5px;border:1px solid #CCC}
+.tooltip{position:fixed;pointer-events:none;background:rgba(24,30,38,0.94);color:#FFF;padding:7px 10px;border-radius:7px;font-size:0.8rem;max-width:270px;z-index:100;display:none;box-shadow:0 4px 12px rgba(0,0,0,0.22)}
+footer{border-top:1px solid var(--border);padding:20px 0 36px;color:var(--muted);font-size:0.82rem}
+code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:0.84em}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Nautapa, Nakshatras, and the Monsoon</h1>
+    <p>A 125-year empirical &amp; astronomical audit of India’s best-known traditional rainfall proverbs — separating genuine seasonal calendar accuracy from interannual forecasting skill.</p>
+    <div class="chips">
+      <span class="chip">IMD 0.25° Daily Rain: 1901–2025 (125 yrs)</span>
+      <span class="chip">IMD 1.0° Daily Tmax: 1951–2025 (75 yrs)</span>
+      <span class="chip">635 Continuous Districts · BH-FDR</span>
+      <span class="chip">Swiss Ephemeris (Lahiri &amp; Surya Siddhanta) · 550–2500 CE</span>
+      <span class="chip">Offline Explorer · Zero External Requests</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Audit sections">
+  <div class="wrap tab-bar">
+    <button class="tab-btn active" data-tab="overview">1. Overview &amp; Verdict</button>
+    <button class="tab-btn" data-tab="map">2. 635-District Map</button>
+    <button class="tab-btn" data-tab="nautapa">3. Nautapa 125-Yr Lab</button>
+    <button class="tab-btn" data-tab="njattuvela">4. 27 Nakshatras, Hathiya &amp; Lag-192</button>
+    <button class="tab-btn" data-tab="precession">5. Precession (550–2500 CE)</button>
+    <button class="tab-btn" data-tab="ledger">6. Claim Ledger</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <!-- TAB 1: OVERVIEW -->
+  <section id="tab-overview" class="panel active">
+    <div class="callout">
+      <strong>Core Finding:</strong> Traditional Indian solar-nakshatra rules excel as <strong>climatological seasonal calendars</strong> (pinpointing North/Central India’s annual thermal climax to within <code>0.09°C</code> and Kerala’s steady late-June planting rains), yet show <strong>no reliable interannual forecasting skill</strong> over 1901–2025. Meanwhile, axial precession has shifted <em>Rohini</em> by <strong>+20.7 days</strong> since Varahamihira (550 CE) — ironically moving Nautapa <em>into</em> the Heartland’s heat peak right around the 17th-century Ghagh–Bhaddari era.
+    </div>
+
+    <div class="grid3" style="margin-top:16px">
+      <div class="card">
+        <span class="badge b-good">CALENDAR CONFIRMED · H1a</span>
+        <h3>Nautapa Thermal Climax</h3>
+        <div class="kpi" style="color:var(--heat)">40.33°C</div>
+        <p class="sub">North/Central Heartland mean Tmax (May 25–Jun 2, 1951–2025). Ranks <strong>#9 of 357</strong> overlapping 9-day windows (All-India: 37.04°C, #10/357). Kerala peaks two months earlier (Mar 27).</p>
+      </div>
+      <div class="card">
+        <span class="badge b-null">NO FORECAST SKILL · H1b</span>
+        <h3>Nautapa Heat → Monsoon</h3>
+        <div class="kpi">r = +0.051</div>
+        <p class="sub">All-India detrended (p = 0.658); Heartland r = +0.142 (p = 0.215). <strong>0 of 635 districts</strong> pass BH-FDR q &lt; 0.05. LOOCV skill: <strong>−1.23%</strong> vs climatology.</p>
+      </div>
+      <div class="card">
+        <span class="badge b-null">NO DROUGHT SIGNAL · H2</span>
+        <h3>“Nautapa Galna” (125 yrs)</h3>
+        <div class="kpi">r = +0.003</div>
+        <p class="sub">Heartland wet Nautapa vs post-Nautapa rain (p = 0.978). Drought rate is <strong>23.8%</strong> after wet Nautapa and <strong>23.8%</strong> after dry Nautapa. All-India: r = +0.121 (+24.8 mm wetter).</p>
+      </div>
+      <div class="card">
+        <span class="badge b-good">CALENDAR CONFIRMED · H3</span>
+        <h3>Kerala Thiruvathira Njattuvela</h3>
+        <div class="kpi" style="color:var(--teal)">20.4 mm/day</div>
+        <p class="sub">93.2% wet days (≥2.5 mm), ranking <strong>#2/27</strong> intensity &amp; <strong>#3/27</strong> frequency in Kerala. Yet CV = 46.3% and rest-of-season predictive skill is r = +0.040 (p = 0.663).</p>
+      </div>
+      <div class="card">
+        <span class="badge b-warn">HAZARD CONFIRMED · H4</span>
+        <h3>Indo-Gangetic Hathiya Risk</h3>
+        <div class="kpi" style="color:var(--gold)">CV 70.5%</div>
+        <p class="sub">Hasta (~Sep 27) averages 48.2 mm but drops &lt;10 mm in <strong>35.2% of years</strong> for the median belt district. Trend is flat (−0.01 mm/dec). Magha → Hathiya r = +0.090.</p>
+      </div>
+      <div class="card">
+        <span class="badge b-null">WHITE NOISE · H5 &amp; BENCH</span>
+        <h3>Brihat Samhita 192-d Lag vs ENSO</h3>
+        <div class="kpi">r = +0.008</div>
+        <p class="sub">124 matched winter→monsoon seasons (p = 0.752; lag 180–205 flat). By contrast, JJA ENSO (ONI) achieves <strong>+14.27% LOOCV RMSE skill</strong> on the exact same dataset.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <h2>Out-of-Sample Forecast Benchmark (LOOCV RMSE Skill vs. Climatology Mean)</h2>
+      <p class="sub">Positive % beats simply predicting the historical average; negative % is worse than the long-term average. Tested on strictly post-Nautapa All-India rainfall (Jun 4–Sep 30).</p>
+      <svg id="svg-bench" class="chart" viewBox="0 0 820 190"></svg>
+    </div>
+  </section>
+
+  <!-- TAB 2: 635-DISTRICT MAP -->
+  <section id="tab-map" class="panel">
+    <div class="card">
+      <h2>635-District Spatial Audit of India</h2>
+      <p class="sub">Click or search any Indian district to inspect its 125-year Nautapa rainfall, 75-year Nautapa Tmax, Benjamini–Hochberg FDR q-values, and Hathiya dry-failure rate. (65 sparse-gauge border cells with zero-filled early decades were filtered out.)</p>
+      <div class="controls">
+        <label>Map Layer:
+          <select id="map-metric">
+            <option value="h2dr">H2: First-Diff Nautapa Rain → Post-Nautapa Rain (r, 1901–2025)</option>
+            <option value="h1r">H1: Detrended Nautapa Tmax → Post-Nautapa Rain (r, 1951–2025)</option>
+            <option value="tx">H1a: Mean Nautapa Tmax (°C, 1951–2025)</option>
+            <option value="h4d">H4: Hathiya Dry-Failure Rate (&lt;10 mm, % of years)</option>
+          </select>
+        </label>
+        <label>Search District/State:
+          <input type="text" id="dist-search" placeholder="e.g. Lucknow, Thrissur, Jaipur..." list="dist-list" style="width:220px">
+          <datalist id="dist-list"></datalist>
+        </label>
+      </div>
+
+      <div class="map-layout">
+        <div>
+          <svg id="svg-map" class="chart" viewBox="0 0 560 620" style="background:#F7F5F0;border:1px solid var(--border);border-radius:10px"></svg>
+          <div class="legend-bar">
+            <span id="leg-min">-0.45</span>
+            <div id="leg-grad" class="grad-bar"></div>
+            <span id="leg-max">+0.45</span>
+          </div>
+          <p id="map-note" class="sub" style="margin-top:6px"></p>
+        </div>
+
+        <div class="card" style="background:var(--bg)">
+          <h3 id="d-title" style="font-size:1.15rem;color:var(--slate)">Select a district on the map</h3>
+          <p id="d-sub" class="sub">Hover or click any polygon (or type a district name above).</p>
+          <div id="d-stats" class="stat-list"></div>
+          <div id="d-interp" class="callout" style="margin-top:14px;display:none"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: NAUTAPA 125-YR LAB -->
+  <section id="tab-nautapa" class="panel">
+    <div class="card">
+      <h2>Nautapa 125-Year Scatter &amp; Thermal Climax Lab</h2>
+      <div class="controls">
+        <label>Region:
+          <select id="naut-region">
+            <option value="Heartland">North/Central Heartland (UP, MP, Raj, Bih, Har, Del, CG, JH)</option>
+            <option value="All-India">All-India (area-weighted)</option>
+            <option value="CMZ">Core Monsoon Zone (18–28°N, 73–82°E)</option>
+            <option value="Kerala">Kerala (14 districts)</option>
+            <option value="Hathiya_Belt">Indo-Gangetic Hathiya Belt</option>
+          </select>
+        </label>
+        <label>Predictor:
+          <select id="naut-mode">
+            <option value="rain">H2: Nautapa 9-Day Rainfall (1901–2025, n=125)</option>
+            <option value="tmax">H1: Nautapa Mean Tmax (1951–2025, n=75)</option>
+          </select>
+        </label>
+        <label>ENSO Filter (1951–2025):
+          <select id="naut-enso">
+            <option value="all">All Years</option>
+            <option value="elnino">El Niño Only (JJA ONI ≥ +0.5)</option>
+            <option value="lanina">La Niña Only (JJA ONI ≤ −0.5)</option>
+            <option value="neutral">Neutral ENSO Only</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="grid2">
+        <div>
+          <h3 id="scatter-title">Nautapa Predictor vs. Strictly Post-Nautapa Monsoon</h3>
+          <svg id="svg-scatter" class="chart" viewBox="0 0 540 360"></svg>
+          <p id="scatter-stats" class="sub" style="margin-top:8px"></p>
+        </div>
+        <div>
+          <h3>365-Day Daily Thermal Climax (1951–2025)</h3>
+          <svg id="svg-clim365" class="chart" viewBox="0 0 540 360"></svg>
+          <p id="clim-stats" class="sub" style="margin-top:8px"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: 27 NAKSHATRAS, HATHIYA & LAG-192 -->
+  <section id="tab-njattuvela" class="panel">
+    <div class="card">
+      <h2>All 27 Solar Nakshatras (1901–2025): Intensity vs. Interannual Volatility</h2>
+      <div class="controls">
+        <label>Region:
+          <select id="nak-region">
+            <option value="kerala">Kerala (Njattuvela Calendar)</option>
+            <option value="all_india">All-India</option>
+            <option value="hathiya_belt">Indo-Gangetic Hathiya Belt</option>
+            <option value="heartland">North/Central Heartland</option>
+            <option value="cmz">Core Monsoon Zone</option>
+          </select>
+        </label>
+        <span class="sub" style="margin:0">Click any bar to inspect exact Sanskrit &amp; Malayalam names, wet-day %, CV %, and dry-failure rate.</span>
+      </div>
+      <svg id="svg-nak" class="chart" viewBox="0 0 980 310"></svg>
+      <div id="nak-detail" class="stat-list" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-top:12px"></div>
+    </div>
+
+    <div class="grid2" style="margin-top:18px">
+      <div class="card">
+        <h2>H4: Indo-Gangetic Hathiya (Hasta) 1901–2025</h2>
+        <p class="sub">Red bars mark regional failure years (&lt;10 mm across the 5-state belt: 12.0% of years; median single-district failure is 35.2%).</p>
+        <svg id="svg-hathiya" class="chart" viewBox="0 0 540 270"></svg>
+      </div>
+      <div class="card">
+        <h2>H5: Brihat Samhita 195-Lunar-Day (~192 d) Lag Scan</h2>
+        <p class="sub">7-day smoothed daily rainfall anomaly correlation across 124 winter→monsoon pairs (1901/02–2024/25). Dashed line marks the 192-day target.</p>
+        <svg id="svg-lag" class="chart" viewBox="0 0 540 270"></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: PRECESSION TIME MACHINE -->
+  <section id="tab-precession" class="panel">
+    <div class="card">
+      <h2>Sidereal Precession Time Machine (550 CE → 2500 CE)</h2>
+      <p class="sub">Solar Nakshatras are sidereal (Lahiri ayanamsa), while the monsoon follows the tropical Sun. Scrub through 1,950 years to watch <strong>Rohini (Nautapa)</strong>, <strong>Ardra (Thiruvathira)</strong>, and <strong>Hasta (Hathiya)</strong> march across India’s seasonal climate curves.</p>
+      <div class="controls">
+        <label style="flex:1;min-width:240px">Epoch: <strong id="prec-yr-label" style="color:var(--heat);min-width:65px">2026 CE</strong>
+          <input type="range" id="prec-slider" min="0" max="11" step="1" value="9" style="flex:1">
+        </label>
+        <button class="btn-sm" data-ep="0">550 CE (Varahamihira)</button>
+        <button class="btn-sm" data-ep="4">1650 CE (Ghagh)</button>
+        <button class="btn-sm active" data-ep="9">2026 CE (Present)</button>
+        <button class="btn-sm" data-ep="11">2500 CE (Future)</button>
+      </div>
+      <div id="prec-kpis" class="stat-list" style="grid-template-columns:repeat(auto-fit,minmax(175px,1fr));margin-bottom:14px"></div>
+      <div class="grid2">
+        <div>
+          <h3>Rohini (Nautapa) on Heartland Tmax Curve</h3>
+          <svg id="svg-prec-t" class="chart" viewBox="0 0 540 280"></svg>
+        </div>
+        <div>
+          <h3>Ardra (Kerala) &amp; Hasta (Indo-Gangetic) on Rainfall Curves</h3>
+          <svg id="svg-prec-r" class="chart" viewBox="0 0 540 280"></svg>
+        </div>
+      </div>
+      <div id="prec-story" class="callout warm" style="margin-top:14px"></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: CLAIM LEDGER -->
+  <section id="tab-ledger" class="panel">
+    <div class="card">
+      <h2>Pre-Registered Claim Ledger (14 Verified Claims)</h2>
+      <p class="sub">Every quantitative statement in the paper and explorer traces directly to <code>data/claims.json</code> and reproducible scripts (fixed seed <code>20261208</code>, 10,000 bootstrap/permutation draws).</p>
+      <div class="controls">
+        <label>Filter Hypothesis:
+          <select id="led-group">
+            <option value="ALL">All Hypotheses (H1–H6)</option>
+            <option value="H1">H1 — Nautapa Heat &amp; Benchmark</option>
+            <option value="H2">H2 — Nautapa Galna (Rain)</option>
+            <option value="H3">H3 — Kerala Njattuvela</option>
+            <option value="H4">H4 — Hathiya &amp; Ghagh</option>
+            <option value="H5">H5 — Brihat Samhita 192-d Lag</option>
+            <option value="H6">H6 — Sidereal Precession</option>
+          </select>
+        </label>
+        <label>Category:
+          <select id="led-cat">
+            <option value="ALL">All Categories</option>
+            <option value="climatology">Climatology (Calendar)</option>
+            <option value="forecast_skill">Interannual Forecast Skill</option>
+            <option value="astronomy">Astronomy (Precession)</option>
+          </select>
+        </label>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="ledger">
+          <thead><tr><th>ID</th><th>Category</th><th>Statement &amp; Steelman</th><th>Value / CI / p</th><th>Provenance</th></tr></thead>
+          <tbody id="ledger-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>ANS/Nautapa</strong> — Archaeological, Astronomical &amp; Lore-Audit Studies · CC BY 4.0 · Data: IMD 0.25° daily rainfall (1901–2025, Pai et al. 2014), IMD 1.0° daily temperature (1951–2025, Srivastava et al. 2009), NOAA PSL ONI (1950–2025), Swiss Ephemeris (Lahiri &amp; Surya Siddhanta). Companion paper: <code>paper/nautapa-and-the-monsoon.pdf</code> · Field protocol: <code>research/field-protocol.md</code>.
+  </div>
+</footer>
+<div id="tooltip" class="tooltip"></div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  const D = window.NAUTAPA_DATA;
+  const tip = document.getElementById("tooltip");
+  function showTip(ev, html){
+    tip.innerHTML = html; tip.style.display = "block";
+    const x = Math.min(window.innerWidth - 285, ev.clientX + 14);
+    const y = Math.min(window.innerHeight - 110, ev.clientY + 14);
+    tip.style.left = x + "px"; tip.style.top = y + "px";
+  }
+  function hideTip(){ tip.style.display = "none"; }
+  function el(tag, attrs={}, parent=null){
+    const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for(const [k,v] of Object.entries(attrs)) e.setAttribute(k, v);
+    if(parent) parent.appendChild(e);
+    return e;
+  }
+
+  // Tab navigation
+  document.querySelectorAll(".tab-btn").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+    });
+  });
+
+  // ------------------------------------------------------------------
+  // 1. OVERVIEW BENCHMARK BAR CHART
+  // ------------------------------------------------------------------
+  function renderBench(){
+    const svg = document.getElementById("svg-bench");
+    svg.innerHTML = "";
+    const s = D.summary;
+    const items = [
+      {label:"JJA ENSO (ONI, 1951–2025)", val:s.h1_skill["All-India"].loocv_oni_jja.rmse_skill_pct, col:"#1B7F79"},
+      {label:"Pre-monsoon AMJ ENSO (ONI)", val:s.h1_skill["All-India"].loocv_oni_amj.rmse_skill_pct, col:"#2D4263"},
+      {label:"All-India Nautapa Rain (125 yrs)", val:s.h2_results["All-India"].loocv_rain_125yr.rmse_skill_pct, col:"#8A949E"},
+      {label:"Heartland Nautapa Tmax (75 yrs)", val:s.h1_skill["Heartland"].loocv_tmax.rmse_skill_pct, col:"#D98E04"},
+      {label:"All-India Nautapa Tmax (75 yrs)", val:s.h1_skill["All-India"].loocv_tmax.rmse_skill_pct, col:"#C84B31"},
+    ];
+    const x0 = 260, xMax = 770, zeroX = 340, scale = (xMax - zeroX) / 16;
+    el("line", {x1:zeroX, y1:15, x2:zeroX, y2:168, stroke:"#333", "stroke-width":1.2}, svg);
+    el("text", {x:zeroX, y:183, "text-anchor":"middle", "font-size":11, fill:"#555"}, svg).textContent = "0% (Climatology Mean)";
+    items.forEach((it, i)=>{
+      const y = 22 + i * 30;
+      const t = el("text", {x:x0 - 10, y:y + 14, "text-anchor":"end", "font-size":12, fill:"#1E242B", "font-weight":i===0?"700":"500"}, svg);
+      t.textContent = it.label;
+      const w = Math.abs(it.val) * scale;
+      const bx = it.val >= 0 ? zeroX : zeroX - w;
+      el("rect", {x:bx, y:y, width:Math.max(2, w), height:19, rx:4, fill:it.col, opacity:0.9}, svg);
+      const vt = el("text", {x:it.val >= 0 ? bx + w + 7 : bx - 7, y:y + 14, "text-anchor":it.val>=0?"start":"end", "font-size":12, "font-weight":"700", fill:it.col}, svg);
+      vt.textContent = (it.val >= 0 ? "+" : "") + it.val.toFixed(2) + "%";
+    });
+  }
+
+  // ------------------------------------------------------------------
+  // 2. 635-DISTRICT CHOROPLETH MAP
+  // ------------------------------------------------------------------
+  function lerpColor(c1, c2, t){
+    t = Math.max(0, Math.min(1, t));
+    const r = Math.round(c1[0] + (c2[0] - c1[0]) * t);
+    const g = Math.round(c1[1] + (c2[1] - c1[1]) * t);
+    const b = Math.round(c1[2] + (c2[2] - c1[2]) * t);
+    return `rgb(${r},${g},${b})`;
+  }
+  function divColor(v, lim){
+    if(v === "" || v === null || v === undefined || isNaN(v)) return "#E5E7EB";
+    const t = Math.max(-1, Math.min(1, v / lim));
+    if(t < 0) return lerpColor([247,247,247], [33,102,172], -t);
+    return lerpColor([247,247,247], [178,24,43], t);
+  }
+  function seqColor(v, lo, hi, cLo, cMid, cHi){
+    if(v === "" || v === null || v === undefined || isNaN(v)) return "#E5E7EB";
+    const t = Math.max(0, Math.min(1, (v - lo) / (hi - lo)));
+    return t < 0.5 ? lerpColor(cLo, cMid, t * 2) : lerpColor(cMid, cHi, (t - 0.5) * 2);
+  }
+
+  let selectedDistId = null;
+  const distById = new Map();
+  D.districts.forEach(d => distById.set(d.id, d));
+
+  // Populate datalist
+  const dl = document.getElementById("dist-list");
+  D.districts.forEach(d => {
+    if(!d.d || d.d === "Data Not Available") return;
+    const opt = document.createElement("option");
+    opt.value = `${d.d} (${d.s})`;
+    dl.appendChild(opt);
+  });
+
+  function showDistrictCard(d){
+    selectedDistId = d.id;
+    document.querySelectorAll(".dist-path.selected").forEach(p=>p.classList.remove("selected"));
+    const pEl = document.querySelector(`.dist-path[data-id="${d.id}"]`);
+    if(pEl) pEl.classList.add("selected");
+    document.getElementById("d-title").textContent = `${d.d}, ${d.s}`;
+    document.getElementById("d-sub").textContent = `${d.r} · Centroid ${d.lat}°N, ${d.lon}°E · Mean JJAS: ${d.jjas !== "" ? d.jjas + " mm" : "no grid coverage"}`;
+    const fmt = (v, sfx="") => (v === "" || v === null || v === undefined) ? "n/a" : v + sfx;
+    const fmtR = (v) => (v === "" || v === null || v === undefined) ? "n/a" : (Number(v) >= 0 ? "+" : "") + Number(v).toFixed(3);
+    const boxes = [
+      ["Nautapa Mean Tmax", fmt(d.tx, "°C") + (d.rk ? ` (#${d.rk}/357)` : "")],
+      ["Nautapa Mean Rain", fmt(d.nr, " mm")],
+      ["H1 Heat Skill r (det.)", fmtR(d.h1r) + (d.h1q !== "" ? ` (q=${Number(d.h1q).toFixed(2)})` : "")],
+      ["H2 Galna First-Diff r", fmtR(d.h2dr) + (d.h2dq !== "" ? ` (q=${Number(d.h2dq).toFixed(2)})` : "")],
+      ["Hathiya Mean & CV", d.h4m !== "" ? `${d.h4m} mm (CV ${d.h4cv}%)` : "n/a"],
+      ["Hathiya <10mm Fail", fmt(d.h4d, "% of yrs")],
+    ];
+    document.getElementById("d-stats").innerHTML = boxes.map(([k,v])=>`<div class="stat-box"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
+    const interp = document.getElementById("d-interp");
+    interp.style.display = "block";
+    const sig1 = d.h1q !== "" && Number(d.h1q) < 0.05;
+    const sig2 = d.h2dq !== "" && Number(d.h2dq) < 0.05;
+    let msg = "";
+    if(d.rk && Number(d.rk) <= 20) msg += `Nautapa sits in this district’s top thermal peak (#${d.rk}/357). `;
+    else if(d.rk) msg += `This district’s hottest 9-day block falls outside Nautapa (Nautapa ranks #${d.rk}/357). `;
+    msg += sig1 ? "Detrended Nautapa Tmax passes FDR q<0.05 here. " : "Nautapa Tmax shows no FDR-significant skill here. ";
+    msg += sig2 ? `First-differenced Nautapa rainfall passes FDR q<0.05 with r = ${fmtR(d.h2dr)}.` : "First-differenced Nautapa rainfall shows no FDR-significant relationship with post-Nautapa rain.";
+    interp.textContent = msg;
+  }
+
+  function renderMap(){
+    const metric = document.getElementById("map-metric").value;
+    const svg = document.getElementById("svg-map");
+    svg.innerHTML = "";
+    const grad = document.getElementById("leg-grad");
+    const lmin = document.getElementById("leg-min"), lmax = document.getElementById("leg-max"), note = document.getElementById("map-note");
+
+    if(metric === "h2dr"){
+      grad.style.background = "linear-gradient(90deg,rgb(33,102,172),rgb(247,247,247),rgb(178,24,43))";
+      lmin.textContent = "−0.45 (Lore predicts blue)"; lmax.textContent = "+0.45 (Positive)";
+      note.textContent = "1901–2025 year-to-year first differences: 2 negative and 16 positive districts pass BH-FDR q < 0.05 out of 635.";
+    } else if(metric === "h1r"){
+      grad.style.background = "linear-gradient(90deg,rgb(33,102,172),rgb(247,247,247),rgb(178,24,43))";
+      lmin.textContent = "−0.45"; lmax.textContent = "+0.45 (Lore predicts red)";
+      note.textContent = "1951–2025 detrended Nautapa Tmax vs post-Nautapa rain: 0 of 635 districts pass BH-FDR q < 0.05.";
+    } else if(metric === "tx"){
+      grad.style.background = "linear-gradient(90deg,#FEF0D9,#FD8D3C,#B30000)";
+      lmin.textContent = "22°C"; lmax.textContent = "43°C";
+      note.textContent = "Mean daily Tmax during May 25–Jun 2 (1951–2025): clearly highlights the 40–43°C North/Central Heartland heat dome.";
+    } else {
+      grad.style.background = "linear-gradient(90deg,#E8F5F3,#F4A261,#9B2226)";
+      lmin.textContent = "0% dry"; lmax.textContent = "80%+ dry (<10 mm)";
+      note.textContent = "Share of 125 years where Hasta (Hathiya, ~Sep 27–Oct 10) delivered < 10 mm total rain in the district.";
+    }
+
+    D.districts.forEach(d => {
+      if(!d.p) return;
+      let fill = "#E5E7EB";
+      const val = d[metric];
+      if(metric === "h2dr" || metric === "h1r") fill = divColor(val === "" ? NaN : Number(val), 0.45);
+      else if(metric === "tx") fill = seqColor(val === "" ? NaN : Number(val), 22, 43, [254,240,217], [253,141,60], [179,0,0]);
+      else fill = seqColor(val === "" ? NaN : Number(val), 0, 80, [232,245,243], [244,162,97], [155,34,38]);
+
+      const path = el("path", {d:d.p, fill, class:"dist-path" + (d.id===selectedDistId?" selected":""), "data-id":d.id}, svg);
+      path.addEventListener("mousemove", ev => {
+        showTip(ev, `<strong>${d.d}</strong> (${d.s})<br>${metric.toUpperCase()}: <strong>${val===""?"n/a":val}</strong>`);
+      });
+      path.addEventListener("mouseleave", hideTip);
+      path.addEventListener("click", () => showDistrictCard(d));
+    });
+  }
+  document.getElementById("map-metric").addEventListener("change", renderMap);
+  document.getElementById("dist-search").addEventListener("change", e => {
+    const q = e.target.value.trim().toLowerCase();
+    const hit = D.districts.find(d => `${d.d} (${d.s})`.toLowerCase() === q) || D.districts.find(d => d.d.toLowerCase().includes(q));
+    if(hit) showDistrictCard(hit);
+  });
+
+  // ------------------------------------------------------------------
+  // 3. NAUTAPA 125-YR SCATTER & 365-DAY CLIMATOLOGY LAB
+  // ------------------------------------------------------------------
+  function renderNautapaLab(){
+    const reg = document.getElementById("naut-region").value;
+    const mode = document.getElementById("naut-mode").value;
+    const ensoF = document.getElementById("naut-enso").value;
+    const ann = D.annual;
+    const yrs = ann.years;
+    const R = ann[reg];
+    const pts = [];
+    for(let i = 0; i < yrs.length; i++){
+      const y = yrs[i];
+      if(mode === "tmax" && y < 1951) continue;
+      const o = y >= 1951 ? ann.oni_jja_51[y - 1951] : null;
+      const phase = o === null ? "pre" : (o >= 0.5 ? "elnino" : (o <= -0.5 ? "lanina" : "neutral"));
+      if(ensoF !== "all" && phase !== ensoF) continue;
+      const xv = mode === "rain" ? R.nautapa_rain[i] : R.nautapa_tmax_51[y - 1951];
+      const yv = R.post_rain[i];
+      if(xv == null || yv == null) continue;
+      pts.push({y, x:xv, p:yv, phase, oni:o});
+    }
+
+    const svg = document.getElementById("svg-scatter");
+    svg.innerHTML = "";
+    const pad = {l:56, r:18, t:18, b:44}, W = 540, H = 360;
+    const xs = pts.map(p=>p.x), ys = pts.map(p=>p.p);
+    const xmin = Math.min(...xs), xmax = Math.max(...xs);
+    const ymin = Math.min(...ys) * 0.92, ymax = Math.max(...ys) * 1.05;
+    const sx = v => pad.l + ((v - xmin) / (xmax - xmin || 1)) * (W - pad.l - pad.r);
+    const sy = v => H - pad.b - ((v - ymin) / (ymax - ymin || 1)) * (H - pad.t - pad.b);
+
+    // Axes & grid
+    for(let k=0;k<=4;k++){
+      const yv = ymin + (ymax - ymin) * k / 4;
+      const py = sy(yv);
+      el("line", {x1:pad.l, y1:py, x2:W-pad.r, y2:py, stroke:"#EAE5DC"}, svg);
+      const t = el("text", {x:pad.l - 7, y:py + 4, "text-anchor":"end", "font-size":10.5, fill:"#5C6670"}, svg);
+      t.textContent = Math.round(yv);
+    }
+    for(let k=0;k<=4;k++){
+      const xv = xmin + (xmax - xmin) * k / 4;
+      const px = sx(xv);
+      el("text", {x:px, y:H - pad.b + 16, "text-anchor":"middle", "font-size":10.5, fill:"#5C6670"}, svg);
+      svg.lastChild.textContent = mode==="tmax" ? xv.toFixed(1) : Math.round(xv);
+    }
+    el("line", {x1:pad.l, y1:H-pad.b, x2:W-pad.r, y2:H-pad.b, stroke:"#888"}, svg);
+    el("line", {x1:pad.l, y1:pad.t, x2:pad.l, y2:H-pad.b, stroke:"#888"}, svg);
+    el("text", {x:(pad.l+W-pad.r)/2, y:H-8, "text-anchor":"middle", "font-size":11.5, fill:"#2D4263", "font-weight":"600"}, svg).textContent =
+      mode === "rain" ? "Nautapa 9-day rainfall (mm)" : "Nautapa 9-day mean Tmax (°C)";
+    el("text", {x:15, y:(pad.t+H-pad.b)/2, transform:`rotate(-90 15 ${(pad.t+H-pad.b)/2})`, "text-anchor":"middle", "font-size":11.5, fill:"#2D4263", "font-weight":"600"}, svg).textContent =
+      "Post-Nautapa monsoon rain (mm, Jun 4–Sep 30)";
+
+    // OLS fit
+    const n = pts.length;
+    const mx = xs.reduce((a,b)=>a+b,0)/n, my = ys.reduce((a,b)=>a+b,0)/n;
+    let num=0, dx2=0, dy2=0;
+    for(const p of pts){ num += (p.x-mx)*(p.p-my); dx2 += (p.x-mx)**2; dy2 += (p.p-my)**2; }
+    const r = (dx2 && dy2) ? num / Math.sqrt(dx2 * dy2) : 0;
+    const b1 = dx2 ? num / dx2 : 0, b0 = my - b1 * mx;
+    el("line", {x1:sx(xmin), y1:sy(b0 + b1*xmin), x2:sx(xmax), y2:sy(b0 + b1*xmax), stroke:"#222", "stroke-width":1.6, "stroke-dasharray":"5 4"}, svg);
+
+    const pCols = {pre:"#A8B0B8", neutral:"#2D4263", elnino:"#C84B31", lanina:"#1B7F79"};
+    pts.forEach(p=>{
+      const c = el("circle", {cx:sx(p.x), cy:sy(p.p), r:p.phase==="pre"?3.6:4.4, fill:pCols[p.phase], opacity:0.82, stroke:"#FFF", "stroke-width":0.5}, svg);
+      c.style.cursor = "pointer";
+      c.addEventListener("mousemove", ev => showTip(ev, `<strong>${p.y}</strong> (${reg})<br>${mode==="rain"?"Nautapa Rain":"Nautapa Tmax"}: <strong>${p.x}${mode==="rain"?" mm":"°C"}</strong><br>Post-Nautapa Rain: <strong>${p.p} mm</strong><br>JJA ONI: ${p.oni===null?"pre-1951":p.oni}`));
+      c.addEventListener("mouseleave", hideTip);
+    });
+
+    document.getElementById("scatter-title").textContent = `${reg}: ${mode==="rain"?"Nautapa Rain (1901–2025)":"Nautapa Tmax (1951–2025)"} vs. Post-Nautapa Monsoon`;
+    document.getElementById("scatter-stats").innerHTML = `Shown: <strong>n = ${n} years</strong> · Sample OLS <strong>r = ${r>=0?"+":""}${r.toFixed(3)}</strong> · Colors: <span style="color:#C84B31">● El Niño</span> · <span style="color:#1B7F79">● La Niña</span> · <span style="color:#2D4263">● Neutral</span> · <span style="color:#888">● 1901–1950</span>`;
+
+    // 365-day climatology curve
+    const csvg = document.getElementById("svg-clim365");
+    csvg.innerHTML = "";
+    const c365 = D.clim365;
+    const series = reg === "All-India" ? c365.ai_tmax : (reg === "CMZ" ? c365.cmz_tmax : c365.hl_tmax);
+    const labelC = reg === "All-India" ? "All-India Tmax" : (reg === "CMZ" ? "Core Monsoon Zone Tmax" : "North/Central Heartland Tmax");
+    const sxD = d => pad.l + ((d - 1) / 364) * (W - pad.l - pad.r);
+    const syT = v => H - pad.b - ((v - 20) / 23) * (H - pad.t - pad.b);
+    el("rect", {x:sxD(145), y:pad.t, width:sxD(153)-sxD(145), height:H-pad.t-pad.b, fill:"#F4A261", opacity:0.35}, csvg);
+    for(let t=22; t<=42; t+=4){
+      el("line", {x1:pad.l, y1:syT(t), x2:W-pad.r, y2:syT(t), stroke:"#EAE5DC"}, csvg);
+      el("text", {x:pad.l-7, y:syT(t)+4, "text-anchor":"end", "font-size":10.5, fill:"#5C6670"}, csvg).textContent = t + "°C";
+    }
+    const ms = [[1,"Jan"],[60,"Mar"],[121,"May"],[182,"Jul"],[244,"Sep"],[305,"Nov"]];
+    ms.forEach(([d,lbl])=>{
+      el("text", {x:sxD(d), y:H-pad.b+16, "text-anchor":"middle", "font-size":10.5, fill:"#5C6670"}, csvg).textContent = lbl;
+    });
+    const dStr = series.map((v,i)=>(i===0?"M":"L")+sxD(i+1).toFixed(1)+","+syT(v).toFixed(1)).join("");
+    el("path", {d:dStr, fill:"none", stroke:"#C84B31", "stroke-width":2.2}, csvg);
+    el("text", {x:sxD(156), y:pad.t+16, "font-size":11, "font-weight":"700", fill:"#C84B31"}, csvg).textContent = "Nautapa (May 25–Jun 2)";
+    const pk = D.summary.h1_peak[reg] || D.summary.h1_peak["Heartland"];
+    document.getElementById("clim-stats").innerHTML = `${labelC}: Nautapa mean = <strong>${pk.nautapa_mean_tmax}°C</strong> (Rank <strong>#${pk.rank_of_357}/357</strong>, ${pk.percentile}th percentile; annual 9-day peak starts ${pk.peak_window_start} at ${pk.peak_mean_tmax}°C).`;
+  }
+  ["naut-region","naut-mode","naut-enso"].forEach(id=>document.getElementById(id).addEventListener("change", renderNautapaLab));
+
+  // ------------------------------------------------------------------
+  // 4. 27 NAKSHATRAS, HATHIYA & LAG-192
+  // ------------------------------------------------------------------
+  let selectedNak = 5;
+  function showNakDetail(idx, slug){
+    selectedNak = idx;
+    const r = D.nakshatras[idx];
+    const items = [
+      ["Sanskrit / Malayalam", `${r.nak_name} / ${r.malayalam_name}`],
+      ["Typical Start (2025)", `${r.typical_start_2025} (~${r.mean_len_days} d)`],
+      ["Mean Daily Intensity", `${r[slug+"_mm_per_day"]} mm/day`],
+      ["Mean Window Total", `${r[slug+"_mean_mm"]} mm (med ${r[slug+"_median_mm"]})`],
+      ["Wet Days (≥2.5 mm)", `${r[slug+"_wetday_pct"]}%`],
+      ["Interannual CV", `${r[slug+"_cv_pct"]}%`],
+      ["Dry Failure (<10 mm)", `${r[slug+"_dry10mm_pct"]}% of yrs`],
+    ];
+    document.getElementById("nak-detail").innerHTML = items.map(([k,v])=>`<div class="stat-box"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
+  }
+
+  function renderNakshatras(){
+    const slug = document.getElementById("nak-region").value;
+    const svg = document.getElementById("svg-nak");
+    svg.innerHTML = "";
+    const pad = {l:48, r:48, t:22, b:68}, W = 980, H = 310;
+    const naks = D.nakshatras;
+    const vals = naks.map(r=>Number(r[slug+"_mm_per_day"]));
+    const cvs = naks.map(r=>Math.min(200, Number(r[slug+"_cv_pct"] || 0)));
+    const vmax = Math.max(...vals) * 1.15;
+    const bw = (W - pad.l - pad.r) / 27;
+    const syR = v => H - pad.b - (v / vmax) * (H - pad.t - pad.b);
+    const syC = v => H - pad.b - (v / 200) * (H - pad.t - pad.b);
+
+    for(let k=0;k<=4;k++){
+      const v = vmax * k / 4;
+      el("line", {x1:pad.l, y1:syR(v), x2:W-pad.r, y2:syR(v), stroke:"#EAE5DC"}, svg);
+      el("text", {x:pad.l-6, y:syR(v)+4, "text-anchor":"end", "font-size":10.5, fill:"#1B7F79"}, svg).textContent = v.toFixed(1);
+    }
+    for(let c=0;c<=200;c+=50){
+      el("text", {x:W-pad.r+6, y:syC(c)+4, "text-anchor":"start", "font-size":10, fill:"#C84B31"}, svg).textContent = c + "%";
+    }
+    el("text", {x:pad.l, y:14, "font-size":11, "font-weight":"700", fill:"#1B7F79"}, svg).textContent = "Bars: Mean rainfall (mm/day)";
+    el("text", {x:W-pad.r, y:14, "text-anchor":"end", "font-size":11, "font-weight":"700", fill:"#C84B31"}, svg).textContent = "Line: Interannual CV (%)";
+
+    naks.forEach((r, i)=>{
+      const x = pad.l + i * bw + 3;
+      const h = (vals[i] / vmax) * (H - pad.t - pad.b);
+      const col = i === 5 ? "#C84B31" : (i === 12 ? "#D98E04" : (i === 3 ? "#6C757D" : "#1B7F79"));
+      const rect = el("rect", {x, y:H-pad.b-h, width:bw-6, height:Math.max(1,h), rx:2, fill:col, opacity:i===selectedNak?1:0.82}, svg);
+      rect.style.cursor = "pointer";
+      rect.addEventListener("click", ()=>{ showNakDetail(i, slug); renderNakshatras(); });
+      rect.addEventListener("mousemove", ev => showTip(ev, `<strong>${r.nak_name}</strong> (${r.malayalam_name})<br>Starts ~${r.typical_start_2025}<br>Intensity: <strong>${vals[i]} mm/d</strong> · CV: <strong>${r[slug+"_cv_pct"]}%</strong>`));
+      rect.addEventListener("mouseleave", hideTip);
+      const tx = pad.l + i * bw + bw / 2;
+      el("text", {x:tx, y:H-pad.b+10, transform:`rotate(45 ${tx} ${H-pad.b+10})`, "font-size":9.5, fill:"#333"}, svg).textContent = r.nak_name.slice(0,9);
+    });
+    const cvPath = cvs.map((v,i)=>(i===0?"M":"L")+(pad.l+i*bw+bw/2).toFixed(1)+","+syC(v).toFixed(1)).join("");
+    el("path", {d:cvPath, fill:"none", stroke:"#C84B31", "stroke-width":2, "pointer-events":"none"}, svg);
+    showNakDetail(selectedNak, slug);
+  }
+  document.getElementById("nak-region").addEventListener("change", renderNakshatras);
+
+  function renderHathiyaAndLag(){
+    // Hathiya 125-yr
+    const svg = document.getElementById("svg-hathiya");
+    svg.innerHTML = "";
+    const yrs = D.annual.years, vals = D.annual.Hathiya_Belt.hathiya_rain;
+    const pad = {l:46, r:14, t:16, b:34}, W = 540, H = 270;
+    const vmax = Math.max(...vals) * 1.08;
+    const bw = (W - pad.l - pad.r) / yrs.length;
+    const sy = v => H - pad.b - (v / vmax) * (H - pad.t - pad.b);
+    for(let k=0;k<=4;k++){
+      const v = vmax * k / 4;
+      el("line", {x1:pad.l, y1:sy(v), x2:W-pad.r, y2:sy(v), stroke:"#EAE5DC"}, svg);
+      el("text", {x:pad.l-6, y:sy(v)+4, "text-anchor":"end", "font-size":10, fill:"#5C6670"}, svg).textContent = Math.round(v);
+    }
+    vals.forEach((v, i)=>{
+      const r = el("rect", {x:pad.l+i*bw, y:sy(v), width:Math.max(1.5, bw-0.7), height:H-pad.b-sy(v), fill:v<10?"#C84B31":"#2D4263", opacity:0.85}, svg);
+      r.addEventListener("mousemove", ev=>showTip(ev, `<strong>${yrs[i]}</strong> Hathiya Belt<br>Hasta rainfall: <strong>${v} mm</strong>${v<10?" (Regional dry failure)":""}`));
+      r.addEventListener("mouseleave", hideTip);
+    });
+    el("line", {x1:pad.l, y1:sy(10), x2:W-pad.r, y2:sy(10), stroke:"#C84B31", "stroke-dasharray":"4 3"}, svg);
+    [1901,1925,1950,1975,2000,2025].forEach(y=>{
+      const x = pad.l + (y-1901)*bw;
+      el("text", {x, y:H-12, "text-anchor":"middle", "font-size":10, fill:"#5C6670"}, svg).textContent = y;
+    });
+
+    // Lag-192 scan
+    const lsvg = document.getElementById("svg-lag");
+    lsvg.innerHTML = "";
+    const lags = D.lag_scan;
+    const sxL = l => pad.l + ((l - 180) / 25) * (W - pad.l - pad.r);
+    const syL = r => H - pad.b - ((r + 0.08) / 0.16) * (H - pad.t - pad.b);
+    el("rect", {x:pad.l, y:syL(0.045), width:W-pad.l-pad.r, height:syL(-0.045)-syL(0.045), fill:"#EEF1F4"}, lsvg);
+    el("line", {x1:pad.l, y1:syL(0), x2:W-pad.r, y2:syL(0), stroke:"#888"}, lsvg);
+    el("line", {x1:sxL(192), y1:pad.t, x2:sxL(192), y2:H-pad.b, stroke:"#C84B31", "stroke-width":1.5, "stroke-dasharray":"5 4"}, lsvg);
+    [-0.08,-0.04,0,0.04,0.08].forEach(v=>{
+      el("text", {x:pad.l-6, y:syL(v)+4, "text-anchor":"end", "font-size":10, fill:"#5C6670"}, lsvg).textContent = (v>=0?"+":"")+v.toFixed(2);
+    });
+    [180,185,192,200,205].forEach(l=>{
+      el("text", {x:sxL(l), y:H-12, "text-anchor":"middle", "font-size":10, fill:l===192?"#C84B31":"#5C6670", "font-weight":l===192?"700":"400"}, lsvg).textContent = l + "d";
+    });
+    const pathAI = lags.map((r,i)=>(i===0?"M":"L")+sxL(r.lag_days).toFixed(1)+","+syL(r.all_india_r_7d_anom).toFixed(1)).join("");
+    const pathCMZ = lags.map((r,i)=>(i===0?"M":"L")+sxL(r.lag_days).toFixed(1)+","+syL(r.cmz_r_7d_anom).toFixed(1)).join("");
+    el("path", {d:pathCMZ, fill:"none", stroke:"#1B7F79", "stroke-width":1.6}, lsvg);
+    el("path", {d:pathAI, fill:"none", stroke:"#2D4263", "stroke-width":2.2}, lsvg);
+    lags.forEach(r=>{
+      const c = el("circle", {cx:sxL(r.lag_days), cy:syL(r.all_india_r_7d_anom), r:r.lag_days===192?5:3, fill:r.lag_days===192?"#C84B31":"#2D4263"}, lsvg);
+      c.addEventListener("mousemove", ev=>showTip(ev, `<strong>Lag ${r.lag_days} solar days</strong><br>All-India 7d anom r = <strong>${r.all_india_r_7d_anom}</strong> (p=${r.all_india_p_yrperm})<br>CMZ r = ${r.cmz_r_7d_anom}`));
+      c.addEventListener("mouseleave", hideTip);
+    });
+  }
+
+  // ------------------------------------------------------------------
+  // 5. PRECESSION TIME MACHINE (550 - 2500 CE)
+  // ------------------------------------------------------------------
+  function renderPrecession(idx){
+    const ep = D.precession[idx];
+    document.getElementById("prec-yr-label").textContent = ep.year + " CE";
+    document.getElementById("prec-slider").value = idx;
+    document.querySelectorAll("[data-ep]").forEach(b=>b.classList.toggle("active", Number(b.dataset.ep) === idx));
+
+    const kpis = [
+      ["Historical Era", ep.era_label],
+      ["Lahiri Ayanamsa", `${Number(ep.ayanamsa_deg).toFixed(2)}°`],
+      ["Shift vs. 2026", `${Number(ep.shift_vs_2026_days)>=0?"+":""}${ep.shift_vs_2026_days} days`],
+      ["Rohini (Nautapa)", `${ep.rohini_tropical_mmdd} · ${ep.hl_nautapa_tmax_c}°C`],
+      ["Ardra (Thiruvathira)", `${ep.ardra_tropical_mmdd} · ${ep.kerala_ardra_mm_day} mm/d`],
+      ["Hasta (Hathiya)", `${ep.hasta_tropical_mmdd} · ${ep.hathiya_belt_mm_day} mm/d`],
+    ];
+    document.getElementById("prec-kpis").innerHTML = kpis.map(([k,v])=>`<div class="stat-box"><div class="k">${k}</div><div class="v" style="font-size:0.95rem">${v}</div></div>`).join("");
+
+    // Panel A: Heartland Tmax zoomed Apr 15 (105) -> Jul 10 (191)
+    const pad = {l:46, r:16, t:18, b:36}, W = 540, H = 280;
+    const svgT = document.getElementById("svg-prec-t");
+    svgT.innerHTML = "";
+    const sxT = d => pad.l + ((d - 105) / 86) * (W - pad.l - pad.r);
+    const syT = t => H - pad.b - ((t - 33) / 9.5) * (H - pad.t - pad.b);
+    for(let t=34;t<=42;t+=2){
+      el("line", {x1:pad.l, y1:syT(t), x2:W-pad.r, y2:syT(t), stroke:"#EAE5DC"}, svgT);
+      el("text", {x:pad.l-6, y:syT(t)+4, "text-anchor":"end", "font-size":10, fill:"#5C6670"}, svgT).textContent = t + "°";
+    }
+    [[111,"Apr 21"],[121,"May 1"],[135,"May 15"],[152,"Jun 1"],[166,"Jun 15"],[182,"Jul 1"]].forEach(([d,l])=>{
+      el("text", {x:sxT(d), y:H-12, "text-anchor":"middle", "font-size":10, fill:"#5C6670"}, svgT).textContent = l;
+    });
+    // Reference 2026 ghost band
+    el("rect", {x:sxT(145), y:pad.t, width:sxT(153)-sxT(145), height:H-pad.t-pad.b, fill:"#DDD", opacity:0.45}, svgT);
+    // Selected epoch band
+    const rd = Number(ep.rohini_doy);
+    el("rect", {x:sxT(rd), y:pad.t, width:sxT(rd+8)-sxT(rd), height:H-pad.t-pad.b, fill:"#C84B31", opacity:0.30}, svgT);
+    const ht = D.clim365.hl_tmax;
+    let pT = "";
+    for(let d=105; d<=191; d++) pT += (d===105?"M":"L")+sxT(d).toFixed(1)+","+syT(ht[d-1]).toFixed(1);
+    el("path", {d:pT, fill:"none", stroke:"#2D4263", "stroke-width":2.2}, svgT);
+    el("circle", {cx:sxT(rd+4), cy:syT(Number(ep.hl_nautapa_tmax_c)), r:6, fill:"#C84B31", stroke:"#FFF", "stroke-width":1.5}, svgT);
+    el("text", {x:sxT(rd+4), y:pad.t+14, "text-anchor":"middle", "font-size":10.5, "font-weight":"700", fill:"#C84B31"}, svgT).textContent = `${ep.year} CE (${ep.rohini_tropical_mmdd})`;
+
+    // Panel B: Kerala & Hathiya belt rainfall (May 15 [135] -> Oct 25 [298])
+    const svgR = document.getElementById("svg-prec-r");
+    svgR.innerHTML = "";
+    const sxR = d => pad.l + ((d - 135) / 165) * (W - pad.l - pad.r);
+    const syR = v => H - pad.b - (v / 26) * (H - pad.t - pad.b);
+    for(let v=0;v<=25;v+=5){
+      el("line", {x1:pad.l, y1:syR(v), x2:W-pad.r, y2:syR(v), stroke:"#EAE5DC"}, svgR);
+      el("text", {x:pad.l-6, y:syR(v)+4, "text-anchor":"end", "font-size":10, fill:"#5C6670"}, svgR).textContent = v;
+    }
+    [[152,"Jun 1"],[182,"Jul 1"],[213,"Aug 1"],[244,"Sep 1"],[274,"Oct 1"]].forEach(([d,l])=>{
+      el("text", {x:sxR(d), y:H-12, "text-anchor":"middle", "font-size":10, fill:"#5C6670"}, svgR).textContent = l;
+    });
+    const shift = Number(ep.shift_vs_2026_days);
+    const ard = Math.round(173 + shift), has = Math.round(270 + shift);
+    el("rect", {x:sxR(ard), y:pad.t, width:sxR(ard+13)-sxR(ard), height:H-pad.t-pad.b, fill:"#1B7F79", opacity:0.25}, svgR);
+    el("rect", {x:sxR(has), y:pad.t, width:sxR(has+13)-sxR(has), height:H-pad.t-pad.b, fill:"#D98E04", opacity:0.28}, svgR);
+    const kr = D.clim365.kerala_rain, hr = D.clim365.hb_rain;
+    let pK = "", pH = "";
+    for(let d=135; d<=300; d++){
+      pK += (d===135?"M":"L")+sxR(d).toFixed(1)+","+syR(kr[d-1]).toFixed(1);
+      pH += (d===135?"M":"L")+sxR(d).toFixed(1)+","+syR(hr[d-1]).toFixed(1);
+    }
+    el("path", {d:pK, fill:"none", stroke:"#1B7F79", "stroke-width":2.0}, svgR);
+    el("path", {d:pH, fill:"none", stroke:"#D98E04", "stroke-width":1.8}, svgR);
+    el("text", {x:sxR(ard+6), y:pad.t+14, "text-anchor":"middle", "font-size":10, "font-weight":"700", fill:"#1B7F79"}, svgR).textContent = `Ardra (${ep.ardra_tropical_mmdd})`;
+    el("text", {x:sxR(has+6), y:pad.t+28, "text-anchor":"middle", "font-size":10, "font-weight":"700", fill:"#B07200"}, svgR).textContent = `Hasta (${ep.hasta_tropical_mmdd})`;
+
+    const story = document.getElementById("prec-story");
+    if(ep.year <= 1000) story.innerHTML = `<strong>${ep.year} CE (${ep.era_label}):</strong> Rohini began on <strong>${ep.rohini_tropical_mmdd}</strong>, 2–3 weeks before India’s late-May heat maximum. Meanwhile, Hasta began on <strong>${ep.hasta_tropical_mmdd}</strong> — still well inside active September monsoon (${ep.hathiya_belt_mm_day} mm/day).`;
+    else if(ep.year <= 1850) story.innerHTML = `<strong>${ep.year} CE (${ep.era_label}):</strong> Precession carried Rohini right onto the <strong>exact mathematical crest of the Heartland thermal curve (${ep.hl_nautapa_tmax_c}°C on ${ep.rohini_tropical_mmdd})</strong> — explaining why Ghagh–Bhaddari Nautapa proverbs felt uncannily well-timed!`;
+    else if(ep.year <= 2050) story.innerHTML = `<strong>${ep.year} CE (${ep.era_label}):</strong> Rohini (${ep.rohini_tropical_mmdd}) still hugs the thermal peak (${ep.hl_nautapa_tmax_c}°C), Ardra (${ep.ardra_tropical_mmdd}) rides Kerala’s peak plateau (${ep.kerala_ardra_mm_day} mm/d), while Hasta (${ep.hasta_tropical_mmdd}) now straddles the volatile monsoon withdrawal cliff (${ep.hathiya_belt_mm_day} mm/d).`;
+    else story.innerHTML = `<strong>${ep.year} CE (${ep.era_label}):</strong> Continued precession pushes Rohini to <strong>${ep.rohini_tropical_mmdd}</strong> (sliding down into early-June cooling at ${ep.hl_nautapa_tmax_c}°C) and pushes Hasta into dry October (${ep.hasta_tropical_mmdd}, ${ep.hathiya_belt_mm_day} mm/d).`;
+  }
+  document.getElementById("prec-slider").addEventListener("input", e=>renderPrecession(Number(e.target.value)));
+  document.querySelectorAll("[data-ep]").forEach(b=>b.addEventListener("click", ()=>renderPrecession(Number(b.dataset.ep))));
+
+  // ------------------------------------------------------------------
+  // 6. CLAIM LEDGER TABLE
+  // ------------------------------------------------------------------
+  function renderLedger(){
+    const g = document.getElementById("led-group").value;
+    const c = document.getElementById("led-cat").value;
+    const rows = D.claims.filter(x => (g==="ALL"||x.group===g) && (c==="ALL"||x.category===c));
+    document.getElementById("ledger-body").innerHTML = rows.map(x=>{
+      const bClass = x.category==="climatology" ? "b-good" : (x.category==="astronomy" ? "b-warn" : "b-null");
+      const ci = (x.ci_low!==null && x.ci_high!==null) ? `<br><span style="color:var(--muted)">95% CI [${x.ci_low}, ${x.ci_high}]</span>` : "";
+      const pv = x.p_value!==null ? `<br><span style="color:var(--muted)">p = ${x.p_value}</span>` : "";
+      return `<tr>
+        <td><code>${x.claim_id}</code></td>
+        <td><span class="badge ${bClass}">${x.category}</span></td>
+        <td><strong>${x.title}</strong><br>${x.statement_plain}<br><span style="color:var(--teal);font-size:0.8rem"><em>Steelman:</em> ${x.steelman}</span></td>
+        <td style="white-space:nowrap"><strong>${x.value}</strong> ${x.unit}${ci}${pv}<br><span style="color:var(--muted)">n = ${x.n}</span></td>
+        <td><code>${x.script}</code><br><code>${x.data_file}</code></td>
+      </tr>`;
+    }).join("");
+  }
+  document.getElementById("led-group").addEventListener("change", renderLedger);
+  document.getElementById("led-cat").addEventListener("change", renderLedger);
+
+  // Initialize all views
+  renderBench();
+  renderMap();
+  const defDist = D.districts.find(d => d.d === "Lucknow") || D.districts[0];
+  if(defDist) showDistrictCard(defDist);
+  renderNautapaLab();
+  renderNakshatras();
+  renderHathiyaAndLag();
+  renderPrecession(9);
+  renderLedger();
+})();
+</script>
+</body>
+</html>

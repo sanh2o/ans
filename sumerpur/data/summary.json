@@ -1,0 +1,22 @@
+{
+  "weather_mae": 151.3252410333216,
+  "climatology_mae": 149.68839232536487,
+  "recent_mae": 130.71852,
+  "weather_wins": 10,
+  "years_tested": 25,
+  "dry_cut": 397.57666666666665,
+  "wet_cut": 505.38,
+  "without_cut": [
+    375.46999999999997,
+    504.59
+  ],
+  "weather_bias": -106.19790958134699,
+  "mae_difference_ci": [
+    -6.9136859422471595,
+    9.070642958653407
+  ],
+  "alternate_reference_cuts": [
+    412.5,
+    538.87
+  ]
+}

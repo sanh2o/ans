@@ -1,0 +1,135 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage{array}
+
+\definecolor{accent}{HTML}{2D4263}
+\definecolor{warm}{HTML}{C84B31}
+\definecolor{teal}{HTML}{1B7F79}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=accent,
+  citecolor=accent,
+  urlcolor=teal,
+  pdftitle={Stone Corridors and a Moving Sky: An Ephemeris and Archaeoastronomical Audit of Five Indian Solar-Aligned Temples},
+  pdfauthor={ANS — Archaeological, Astronomical and Lore-Audit Studies}
+}
+
+\captionsetup{font=small,labelfont=bf}
+
+\title{\textbf{Stone Corridors and a Moving Sky:}\\
+\large An Ephemeris and Archaeoastronomical Audit of Five Indian Solar-Aligned Temples}
+\author{ANS — Archaeological, Astronomical \& Lore-Audit Studies\\
+\small Reproducible Open-Data Working Paper \textbullet{} NASA/JPL DE441 Validated \textbullet{} CC BY 4.0}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Across India, several celebrated medieval temples are famous for annual solar-illumination events (\emph{Surya Tilak} / \emph{Kiranotsav}) in which sunrise or sunset rays penetrate stone corridors to illuminate the sanctum deity: \textbf{Gavi Gangadhareshwara} in Bengaluru (Makar Sankranti, 14 January), \textbf{Shri Mahalaxmi} in Kolhapur (\emph{Kiranotsav}, 31 January--2 February and 9--11 November), \textbf{Modhera Sun Temple} in Gujarat (equinox sunrise and Tropic of Cancer solstice zenith), \textbf{Arasavalli Sun Temple} in Andhra Pradesh (9--10 March and 1--2 October), and \textbf{Sree Padmanabhaswamy Temple} in Thiruvananthapuram (equinox sunset descending through five \emph{gopuram} windows). Using 199 archived topocentric solar checkpoints from NASA/JPL Horizons (DE441) across all five sites (Swiss Ephemeris RMS $= 0.00024^\circ$; offline browser engine RMS $= 0.00644^\circ$) plus millennial Swiss Ephemeris reconstructions from 1000~CE to 3000~CE, we audit six quantitative astronomical laws governing how fixed stone apertures interact with a moving sky.
+
+We find that: (1) every non-solstice alignment obeys strict \textbf{twin-date declination symmetry} (e.g., Gavi Gangadhareshwara 14 January $\leftrightarrow$ 29 November, azimuth difference $0.28^\circ$ at $5^\circ$ elevation); (2) because Indian solar festivals like \textbf{Makar Sankranti} are sidereal while stone corridors lock to tropical declination, Lahiri Makar Sankranti has drifted from 8 January in 1550~CE to 14 January in 2026~CE (\textbf{$+1.11^\circ = +2.08$ solar diameters} north at Gavi) and will reach 21 January in 2500~CE ($+4.94$ solar diameters); (3) when Bhima~I built \textbf{Modhera} ($23.5835^\circ\text{N}$) in 1026~CE, Earth's obliquity ($23.5654^\circ$) placed the Tropic of Cancer only \textbf{2.01~km} south of the shrine versus \textbf{16.42~km} south today (and $30.45\text{ km}$ by 3000~CE, exiting even solar-limb zenith graze); (4) at \textbf{Kolhapur}, \emph{Kiranotsav} rays sweep laterally in opposite directions in February ($+0.30^\circ$/day north) versus November ($-0.30^\circ$/day south), and a $5.0^\circ$ western skyline obstruction ($13.1\text{ m}$ building at $150\text{ m}$) clips the final \textbf{22.0~minutes} of sunset; (5) \textbf{Arasavalli}'s 10 March / 2 October sunrise dates recover a $\sim 94.7^\circ$ ($4.7^\circ$ south-of-east) optical axis; and (6) \textbf{Padmanabhaswamy}'s 5-window equinox drop succeeds because $8.48^\circ\text{N}$ produces an \textbf{$81.52^\circ$ nearly vertical descent} ($0.149\text{ m}$ lateral drift per vertical meter—$3.66\times$ steeper than Delhi).
+\end{abstract}
+
+\section{Introduction}
+India preserves one of the world's richest traditions of horizon-sighted temple architecture. Rather than relying on abstract paper trigonometry alone, medieval builders oriented sanctum doorways, mandapa colonnades, and gateway towers directly against empirical sunrise and sunset bearings on auspicious dates. Yet popular retellings of these alignments routinely overlook four slow but inexorable physical realities: twin-date symmetry, axial precession between sidereal festivals and tropical seasons, secular obliquity drift of the Tropic of Cancer, and modern urban skyline encroachment.
+
+Following the respectful, verifiable audit standard of \texttt{ANS}, this paper audits five iconic Indian solar-aligned temples side by side—spanning latitudes from $8.48^\circ\text{N}$ (Kerala) to $23.58^\circ\text{N}$ (Gujarat)—to give genuine credit to ancient horizon astronomy while establishing an exact, reproducible ephemeris reference and 2026--2027 photographic verification calendar.
+
+\section{Sites, Ephemerides, and Validation}
+We archived 199 airless topocentric solar azimuth and elevation checkpoints directly from NASA/JPL Horizons (DE441) across 2026 alignment windows (5-minute intervals) for all five temples:
+\begin{itemize}
+  \item \textbf{Gavi Gangadhareshwara}, Bengaluru ($12.9482^\circ\text{N}, 77.5628^\circ\text{E}, 900\text{ m}$): sunset, 14 Jan \& 29 Nov.
+  \item \textbf{Shri Mahalaxmi (Ambabai)}, Kolhapur ($16.6949^\circ\text{N}, 74.2229^\circ\text{E}, 570\text{ m}$): sunset, 31 Jan--2 Feb \& 9--11 Nov.
+  \item \textbf{Modhera Sun Temple}, Mehsana ($23.5835^\circ\text{N}, 72.1328^\circ\text{E}, 70\text{ m}$): equinox sunrise (20 Mar) \& solstice noon (21 Jun).
+  \item \textbf{Arasavalli Sun Temple}, Srikakulam ($18.2819^\circ\text{N}, 83.9144^\circ\text{E}, 15\text{ m}$): sunrise, 9--10 Mar \& 1--2 Oct.
+  \item \textbf{Sree Padmanabhaswamy}, Thiruvananthapuram ($8.4828^\circ\text{N}, 76.9436^\circ\text{E}, 15\text{ m}$): equinox sunset, 20 Mar \& 23 Sep.
+\end{itemize}
+Against all 199 JPL DE441 checkpoints, Swiss Ephemeris (\texttt{pyswisseph}) agrees to \textbf{RMS $0.00024^\circ$} (max $0.00034^\circ$), and the pure-math USNO/Meeus engine embedded in our offline interactive web explorer agrees to \textbf{RMS $0.00644^\circ$} (max $0.01024^\circ$). Historical precession dates (1000--2500~CE) use the proleptic Gregorian calendar anchored to tropical seasons under the official Indian Lahiri ayanamsa (\texttt{SIDM\_LAHIRI}).
+
+\section{Results: Six Archaeoastronomical Laws (S1--S6)}
+
+\begin{table}[t]
+\centering
+\caption{Summary of Pre-Registered Audit Findings Across Five Indian Solar-Aligned Temples (\texttt{data/claims.json}).}
+\label{tab:summary}
+\footnotesize
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}p{5.2cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Temple / Law} & \textbf{Verified Value (DE441 / SWE)} & \textbf{Physical Meaning} \\
+\midrule
+S0 & 5-temple DE441 check & 199 pts: SWE RMS $0.00024^\circ$; browser engine $0.00644^\circ$ & Exact celestial mechanics across all 5 sites. \\
+S1 & Twin-date law (Gavi) & 14 Jan ($\delta = -21.25^\circ$, az $246.83^\circ$) $\leftrightarrow$ 29 Nov ($\delta = -21.52^\circ$, az $246.55^\circ$) & Every non-solstice alignment occurs twice yearly; autumn clouds often obscure the twin. \\
+S2 & Sidereal precession trap (Gavi) & Makar Sankranti: 8 Jan (1550) $\to$ 14 Jan (2026, \textbf{$+2.08\times$ Sun}) $\to$ 21 Jan (2500, \textbf{$+4.94\times$ Sun}) & Fixed stone locks to tropical dates, not sidereal Makar Sankranti. \\
+S3 & Obliquity drift (Modhera) & Tropic of Cancer: \textbf{2.01~km} S in 1026~CE ($23.565^\circ$) $\to$ \textbf{16.42~km} today $\to$ \textbf{30.45~km} in 3000~CE & Solanki builders sited Modhera almost dead on the 1026~CE Tropic; slow obliquity decay moves it away. \\
+S4 & Skyline cutoff (Kolhapur) & Opposite day sweep ($\pm 0.30^\circ$/d); $5^\circ$ horizon ($13.1\text{ m}$ at $150\text{ m}$) clips \textbf{22.0~min} & Explains why western buildings wipe out the low-altitude upper-idol/face phase. \\
+S5 & Axis recovery (Arasavalli) & 10 Mar (az $95.06^\circ$) \& 2 Oct (az $94.36^\circ$) at $2^\circ$ el & Corridor points $\sim 4.7^\circ$ south of true East, shifting dates 10--11~d off equinoxes. \\
+S6 & Vertical drop (Padmanabhaswamy) & $8.48^\circ\text{N} \implies$ \textbf{$81.52^\circ$} drop ($0.149\text{ m/m}$, $1.24^\circ$/5~min; $3.66\times$ steeper than Delhi) & Near-equatorial latitude uniquely enables the 5-window vertical gopuram transit. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{S1 \& S2: Twin-Date Symmetry and the Sidereal Precession Trap at Gavi Gangadhareshwara}
+Extending Vyasanakere, Sudeesh, and Shylaja (2008, \emph{Current Science}), Figure~\ref{fig:gavi}b confirms that Gavi Gangadhareshwara's famous 14 January sunset alignment ($\delta = -21.25^\circ$, azimuth $246.83^\circ$ at $5^\circ$ elevation, 17:46~IST) is mirrored to within $0.28^\circ$ on \textbf{29 November 2026} ($\delta = -21.52^\circ$, azimuth $246.55^\circ$, 17:25~IST).
+
+More fundamentally, Figure~\ref{fig:gavi}a quantifies the \textbf{sidereal precession trap}. Indian \emph{Makar Sankranti} marks the Sun entering sidereal \emph{Makara} ($270^\circ$ Lahiri), which precesses $+1\text{ day}$ every $71.6\text{ years}$ relative to the tropical solstices. In 1550~CE (Kempe Gowda~I's era), Lahiri Makar Sankranti fell on \textbf{8 January} ($\delta = -22.25^\circ$, sunset $5^\circ$-elevation azimuth $245.72^\circ$). By 2026~CE it falls on \textbf{14 January} ($246.83^\circ$, a shift of \textbf{$+1.11^\circ = +2.08$ solar diameters}), and by 2500~CE it will reach \textbf{21 January} ($+2.63^\circ = +4.94$ solar diameters). Because solar declination changes rapidly in mid-January ($+0.17^\circ$/day), fixed rock apertures can stay aligned to a tropical calendar date (or to the winter solstice), but cannot track sidereal Makar Sankranti across centuries without architectural alterations.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig1_gavi_precession_and_twins.pdf}
+  \caption{\textbf{Gavi Gangadhareshwara (Bengaluru).} (a) Axial precession shifts sidereal Makar Sankranti sunset azimuth by $+2.08$ solar diameters from 1550 to 2026~CE and $+4.94$ solar diameters by 2500~CE. (b) Exact 2026 sky trajectories on 14 January and its symmetric twin 29 November.}
+  \label{fig:gavi}
+\end{figure}
+
+\subsection{S3: Secular Obliquity Drift and Modhera's 1026~CE Tropic of Cancer}
+Modhera Sun Temple ($23.5835^\circ\text{N}$, completed c.~1026~CE under Chaulukya king Bhima~I) is celebrated both for its true-east equinox sunrise alignment (20 March 2026: $90.5^\circ$ at $2^\circ$ elevation, 06:52~IST) and its siting on the Tropic of Cancer. Because Earth's axial obliquity $\varepsilon(t)$ decreases by $\sim 46.8''$/century, the Tropic of Cancer is migrating southward at $\sim 14.4\text{ m/year}$ (Figure~\ref{fig:modhera}). In \textbf{1026~CE}, $\varepsilon = 23.5654^\circ$ placed the Tropic just \textbf{2.01~km} south of Modhera (solstice noon zenith distance $0.0181^\circ = 1.1'$, dead inside the $0.266^\circ$ solar radius). By \textbf{2026~CE} ($\varepsilon = 23.4358^\circ$), the Tropic lies \textbf{16.42~km} south (zenith distance $0.148^\circ$, still grazed by the Sun's northern limb). By \textbf{3000~CE} ($\varepsilon = 23.3097^\circ$, $30.45\text{ km}$ south), Modhera will permanently exit solar-limb zenith passage for the next $\sim 20,000$ years.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig2_modhera_obliquity_drift.pdf}
+  \caption{\textbf{Modhera Sun Temple ($23.5835^\circ\text{N}$) and secular obliquity drift (1026--3000~CE).} (a) Mean obliquity $\varepsilon(t)$ drifting south of Modhera's latitude. (b) Distance in kilometers from Modhera to the Tropic of Cancer, growing from $2.01\text{ km}$ at construction (1026~CE) to $16.42\text{ km}$ today.}
+  \label{fig:modhera}
+\end{figure}
+
+\subsection{S4: Kolhapur \emph{Kiranotsav} — Opposite Lateral Sweeps and Skyline Cutoff}
+At Shri Mahalaxmi Temple, Kolhapur, \emph{Kiranotsav} spans 31 January--2 February and 9--11 November. As Figure~\ref{fig:kolhapur}a demonstrates, the 3-day azimuth sweep runs in \textbf{opposite horizontal directions}: northward ($+0.30^\circ$/day, $250.3^\circ \to 250.9^\circ$ at $5^\circ$ el) in Jan--Feb, versus southward ($-0.30^\circ$/day, $250.8^\circ \to 250.2^\circ$) in Nov. On any aligned evening, the beam climbs upward from the deity's feet toward the face as the Sun drops from $\sim 12^\circ$ down toward the horizon. Figure~\ref{fig:kolhapur}b quantifies why urban construction west of the \emph{Mahadwar} directly threatens the festival: a western skyline obstruction of just \textbf{$5.0^\circ$} (equivalent to a \textbf{$13.1\text{ m}$} four-story building $150\text{ m}$ west) extinguishes the sunset beam at 18:04~IST on 1 February, clipping the final \textbf{22.0~minutes} of low-altitude illumination.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig3_kolhapur_skyline_cutoff.pdf}
+  \caption{\textbf{Kolhapur \emph{Kiranotsav} geometry and urban skyline impact (2026).} (a) Opposite day-to-day azimuth sweep between Jan--Feb and Nov cycles. (b) Sunset minutes clipped as a function of western horizon angle $\theta_h$ and equivalent building height at $150\text{ m}$ distance.}
+  \label{fig:kolhapur}
+\end{figure}
+
+\subsection{S5 \& S6: Arasavalli's South-of-East Axis and Padmanabhaswamy's Vertical Descent}
+At \textbf{Arasavalli Sun Temple} ($18.2819^\circ\text{N}$), the celebrated sunrise windows on 10 March ($\delta = -4.18^\circ$, $2^\circ$-elevation azimuth $95.06^\circ$, 06:19~IST) and 2 October ($\delta = -3.51^\circ$, azimuth $94.36^\circ$, 05:57~IST) sit 10--11 days symmetrically toward winter from the equinoxes because the temple's effective optical axis points \textbf{$\sim 4.7^\circ$ south of true East} ($\sim 94.7^\circ$; Figure~\ref{fig:padma}b).
+
+Finally, at \textbf{Sree Padmanabhaswamy Temple} ($8.4828^\circ\text{N}$), the equinox Sun drops down the vertical column of five aligned central windows in the 7-tier eastern \emph{gopuram} at roughly 5-minute intervals. Figure~\ref{fig:padma}a shows why latitude is decisive: at $8.48^\circ\text{N}$, the equinox sunset path descends at \textbf{$81.52^\circ$} to the horizon—drifting laterally by only \textbf{$0.149\text{ m}$} per vertical meter ($1.52^\circ$ azimuth shift across a $10^\circ$ vertical drop, falling $1.24^\circ$ every 5~minutes). Built at Delhi's latitude ($28.61^\circ\text{N}$), the same \emph{gopuram} would experience \textbf{$3.66\times$ steeper lateral drift} ($0.546\text{ m/m}$), slicing the setting Sun rapidly out the side of the central window stack.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig4_padma_vertical_and_arasavalli.pdf}
+  \caption{\textbf{Equatorial vertical descent and non-equinox axis recovery.} (a) Equinox sunset lateral drift across Indian latitudes, showing why $8.48^\circ\text{N}$ keeps the setting Sun inside Padmanabhaswamy's vertical window stack. (b) Arasavalli sunrise trajectories on 10 March and 2 October recovering a $\sim 94.7^\circ$ optical axis.}
+  \label{fig:padma}
+\end{figure}
+
+\section{Reproducibility and 2026--2027 Observer Calendar}
+All tables, figures, and claims regenerate offline via \texttt{scripts/01\_fetch\_horizons.py}, \texttt{02\_temple\_audit.py}, and \texttt{03\_figures.py} with checksums in \texttt{SHA256SUMS.txt}. The companion offline \textbf{Surya Tilak Observatory} (\texttt{app/index.html}) provides an interactive 5-temple aperture simulator, a 1000--2500~CE precession scrubber, a Kolhapur skyline height/distance blocker, a Modhera obliquity explorer, and the complete 2026--2027 IST field schedule (\texttt{data/temple\_calendar\_2026\_2027.csv} and \texttt{research/field-protocol.md}).
+
+\begin{thebibliography}{9}
+\small
+\bibitem{Chapla2025} Chapla, M., Bhavsar, F., \& Pal, S.~G. (2025). Pattern recognition between the path of light and architectural elements in Sun temples of India using digital tools: Case of Modhera Sun Temple, Gujarat. \emph{ITM Web of Conferences}.
+\bibitem{Meeus1998} Meeus, J. (1998). \emph{Astronomical Algorithms} (2nd ed.). Willmann-Bell, Richmond, VA.
+\bibitem{Parmar2022} Parmar, S.~P. (2022). Insights of Modhera Sun Temple: Architectural design and its site significance. \emph{Journal of Interior Designing and Regional Planning}.
+\bibitem{Vyasanakere2008} Vyasanakere, P.~J., Sudeesh, K., \& Shylaja, B.~S. (2008). Astronomical significance of the Gavi Gangadhareshwara temple in Bangalore. \emph{Current Science}, 95(11), 1632--1636.
+\end{thebibliography}
+
+\end{document}

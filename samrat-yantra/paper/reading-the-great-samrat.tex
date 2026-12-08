@@ -1,0 +1,84 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,graphicx,booktabs,amsmath,xcolor}
+\usepackage[margin=24mm,top=21mm,bottom=22mm]{geometry}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Reading the Great Samrat at Jaipur}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\sub}[1]{\par\smallskip{\large\bfseries #1}\par}
+\newcommand{\captiontext}[1]{{\small #1\par}}
+\begin{document}
+{\small ANS FIELD STUDIES \hfill RESEARCH NOTE \enspace / \enspace 5 DECEMBER 2026}\par
+\vspace{10pt}
+{\LARGE\bfseries Reading the Great Samrat at Jaipur\par}
+{\large What a two-second graduation tells us about a sundial}\par
+\sub{Abstract}
+The Great Samrat Yantra at Jaipur carries two-second divisions on its time scale. We examine the relationship between graduation, shadow width and absolute timing accuracy using published instrument dimensions and 365 topocentric solar positions for 2026. With a 15.15~m quadrant radius, a nominal two-second interval occupies 2.20~mm and the shadow travels at 1.102~mm/s. The full solar-disc transition spans 140--156~mm, equivalent to 127--142~s. The midpoint can in principle be localized within this band. In a linear limb-darkening model, a single graduation near the midpoint corresponds to about two percentage points of unobstructed direct irradiance. Published accounts report section-dependent timing errors of order tens of seconds. We provide an offline explorer, an auditable dial-to-clock table and a protocol for testing present-day absolute error. The evidence supports two-second graduations. An empirical demonstration of routine two-second absolute accuracy remains outstanding.
+\sub{1 \quad One instrument, three measurements}
+At Jaipur's Jantar Mantar the inclined edge, or gnomon, is aligned with Earth's polar axis. A graduated equatorial quadrant translates the angular motion of its shadow into local apparent solar time. The observer sees a band of partial illumination and estimates its centre. Scale division is the interval between engraved marks. Repeatability describes the spread when a reading is repeated. Accuracy describes agreement with a specified reference time. These quantities can differ even for a skilled observer.
+
+Kaye's 1918 survey documents dimensions and discrepancies between the quadrants \cite{kaye}. Perlus describes the action of the extended solar disc and summarizes Sharma's work on assisted readings \cite{perlus}. Sharma reports accuracy varying across sections \cite{sharma}. An engineering survey published as a 2026 preprint also covers gnomon geometry, the equation of time and precision limits across the observatory network \cite{prabhu}. The present contribution is a date-resolved calculation for Jaipur, an explicit optical model, a cross-check on its time conversion and a testable distinction between apparent band width and reading error. These calculations build on substantial prior work. They establish neither historical priority nor a measured modern accuracy distribution.
+\newpage
+\sub{2 \quad Instrument, ephemeris and assumptions}
+We use the ICOMOS dimensions and compare the results with Kaye's survey. Lengths transcribed in imperial units were converted at 0.3048~m/ft. Kaye's triangle height and horizontal base yield a 50.31~m hypotenuse; a separate table entry AB measures 53.04~m. The endpoints or features matter. The agreement between the computed value and ICOMOS's 50.1~m does not make the two historical measurements interchangeable.
+
+\begin{center}\small\begin{tabular}{lrr}\toprule
+Quantity & Kaye (1918) & ICOMOS (2010)\\\midrule
+Quadrant radius & 15.19~m & 15.15~m\\
+Triangle/gnomon height & 22.94~m & 22.60~m\\
+Overall height, Kaye's datum & 27.36~m & ---\\
+Horizontal base, Kaye's BC & 44.78~m & ---\\
+Sloping edge & 50.31~m (computed) & 50.10~m\\\bottomrule
+\end{tabular}\end{center}
+\captiontext{\textbf{Table 1.} Sources and measurement definitions. ICOMOS includes 3.5~m below ground in its gnomon height. A statement of 27~m can refer to a different structural feature \cite{kaye,icomos}.}
+
+JPL Horizons DE441 supplies daily solar declination $\delta$, apparent disc diameter $D$ and local apparent hour angle at 06:30 UTC (12:00 IST) for 26.9247$^\circ$N, 75.8244$^\circ$E and 0.43~km elevation \cite{horizons}. The model uses an airless, topocentric ephemeris, a straight polar edge, an equatorial circular scale and nominal hour-angle speed $\omega=2\pi/86400$ rad/s. Daily variations in apparent solar rate, refraction, masonry alignment, parallax, engraving errors and diffuse skylight are outside the optical model. Each daily row describes the ideal response at the reference instant.
+
+For quadrant radius $R$, arc speed is $v=R\omega$. For small solar diameter $D$ in radians the disc subtends an hour-angle interval $D/\cos\delta$. Thus the full transition across the receiver and its corresponding elapsed time are approximately
+\[
+ W=R D/\cos\delta,\qquad T=W/v=D/(\omega\cos\delta).
+\]
+The cancellation of radius applies to this polar-axis equatorial construction. Doubling the radius doubles the length of a scale division and the gradient width on the marble. It leaves the time represented by either unchanged. At the published radius a two-second mark spans 2.204~mm. Kaye's radius changes the speed to 1.105~mm/s and extends the annual band by less than 0.5~mm.
+\newpage
+\sub{3 \quad How much of the shadow edge is visible?}
+Let $x$ be the position of a straight occulter in units of solar radius, from $-1$ in full shade to $+1$ in full light. Integrate the visible portion of the solar disc with relative surface brightness $I(\mu)=1-u(1-\mu)$, where $\mu=\sqrt{1-x^2-y^2}$. The result $F(x)$ is the fraction of direct sunlight reaching that point. We use $u=0.6$ as an illustrative visible-light coefficient and repeat the calculation over $u=0$ to $0.8$. The code integrates along parallel chords and locates specified fractions by bisection. An independent analytic check on the central derivative follows by integrating a diameter and dividing by total disc flux:
+\[
+ F'(0)=\frac{2(1-u)+\pi u/2}{\pi(1-u/3)}.
+\]
+At $u=0.6$ this gives 0.6933 per disc radius, matching the numerical slope to four decimal places. For a two-second step the central change is approximately $F'(0)\,4/T$, or 1.96--2.18 percentage points of direct full sunlight across the year.
+
+\begin{center}\includegraphics[width=.97\linewidth]{edge.pdf}\end{center}
+\captiontext{\textbf{Figure 1.} Direct irradiance for the annual mean full width, with the central 30~mm shaded. Atmospheric light and marble response would affect measured brightness.}
+The entire 2026 disc transition spans 127.3--141.7~s or 140.3--156.1~mm. Its central 10--90\% interval spans 82.6--91.9~s; the 25--75\% interval spans 47.6--53.0~s. At the mean seasonal width, allowing $u$ to vary from 0 to 0.8 gives 84.2--91.6~s for the 10--90\% interval. These intervals describe distinct brightness definitions.
+
+Sharma's account, as relayed by Perlus, describes a visually apparent width of at least about 3~cm in a mid-morning observation \cite{perlus}. At the modelled mean width a centred 30~mm band runs from about 36\% to 64\% of direct light. This supplies a possible interpretation; the original account gives no measured intensity thresholds. A different source describes six to seven two-second marks, an interval of 12--14~s \cite{site}. Absolute time error cannot be inferred from any of these widths alone.
+\newpage
+\sub{4 \quad Converting the dial to a clock reading}
+The dial indicates local apparent solar time. At noon IST a solar hour angle $H$ in hours gives dial time $12+H$. The chosen longitude is west of the IST reference meridian by 6.6756$^\circ$, corresponding to 26.70 minutes. The equation of time adds a seasonally varying component. In the 2026 table the dial lags IST by 10.26~min on 2 November and 40.88~min on 11 February, the year's extreme values. Their variation would swamp a direct comparison with an uncorrected wristwatch.
+
+\begin{center}\includegraphics[width=.97\linewidth]{correction.pdf}\end{center}
+\captiontext{\textbf{Figure 2.} Signed local apparent time minus IST at noon IST. Negative values indicate that the sundial reads earlier than the clock.}
+
+An independent low-precision solar formula \cite{usno} gives hour angles agreeing with Horizons to 1.17~s RMS and 2.41~s maximum absolute difference over the 365 daily samples. The diameter difference is 0.99 arcsec RMS. A longitude perturbation of 10 arcsec changes conversion by 0.67~s. Final clock strings use the Horizons hour angle and round the entire time value before splitting hours, minutes and seconds. A separate check reconstructs every clock reading from the archived hour angle. For example, at noon IST on 15 September the reference produces 11:38:00.
+
+These checks establish consistency of the calculations with the archived input. They supply no observation of the monument's shadow. With a 3~s dispersion, an aided observer can, for example, repeat an estimate around a common offset much larger than 3~s. Sharma reported Jaipur errors ranging from $\pm10$ to $\pm90$~s depending on the section. Kaye reported an approximately two-minute discrepancy between east and west quadrants. Historical reports refer to different epochs, instrument conditions and procedures. They do not define the present distribution of errors. Similarly, a size record depends on the measure used: Zaragoza's municipal record reports a 30.34~m gnomon above ground and a 46~m length, while Jaipur's surveyed sloping edge is about 50~m \cite{zaragoza}.
+\newpage
+\sub{5 \quad Field test and conclusion}
+Preregister absolute timing error by quadrant and by section. Specify the desired success rate for individual readings within $\pm2$~s, the reference time and the observing conditions. Record paired readings against a synchronized clock; use a co-planar scale, characterize camera delay, blind observers to the reference, and retain unsuccessful sessions. Test multiple dates and observers. Compare fitted brightness midpoints and visual estimates with a topocentric reference at the actual exposure time. The supplement gives a field protocol and a record of a candidate archival photograph. Its metadata do not establish capture time to the precision needed here.
+
+The angular size of the Sun sets a calculable gradient on an ideal Jaipur quadrant. The two-second claim has a clear meaning as an engraving interval. Demonstrating the same figure as absolute accuracy requires calibrated timings and an explicit success criterion. Existing accounts give good reasons to measure different sections separately.
+\sub{Data availability and authorship}
+The accompanying package includes the original Horizons response and query, the annual CSV, brightness profiles, a standard-library Python model, clock regression checks, figure code and an offline explorer. The code reproduces the numerical outputs without network access. Figures are original calculations. This working paper was prepared with AI assistance from an existing project analysis. Human authorship, independent source checks and deposit permissions remain for the submitting authors.
+{\small
+\begin{thebibliography}{9}
+\bibitem{kaye} G. R. Kaye (1918). \emph{The Astronomical Observatories of Jai Singh}. Archaeological Survey of India, New Imperial Series 40, pp.~36--37, 52. \href{https://archive.org/details/in.ernet.dli.2015.70372}{Digitized survey}.
+\bibitem{icomos} ICOMOS (2010). \emph{The Jantar Mantar, Jaipur (India)}, nomination 1338. \href{https://whc.unesco.org/document/152416}{Evaluation}.
+\bibitem{perlus} B. Perlus (2005). \href{https://jantarmantar.org/resources/Articles/Architecture_Science_web.pdf}{Architecture in the Service of Science}. Includes V. N. Sharma's discussion from \emph{Sawai Jai Singh and His Astronomy} (1995).
+\bibitem{sharma} V. N. Sharma. \emph{Astronomical efforts of Sawai Jai Singh: a review}, pp.~234--240, especially p.~235. \href{https://doi.org/10.1017/S0252921100106104}{Cambridge University Press}.
+\bibitem{prabhu} S. Prabhu (2026). The Jantar Mantar Observatories of Sawai Jai Singh II: An Engineering and Astronomical Survey of the Yantras. \href{https://doi.org/10.2139/ssrn.7201825}{SSRN preprint}. Indexed abstract consulted.
+\bibitem{horizons} NASA Jet Propulsion Laboratory. \href{https://ssd.jpl.nasa.gov/horizons/}{Horizons System}, DE441. See project archive for exact query.
+\bibitem{usno} US Naval Observatory. \href{https://aa.usno.navy.mil/faq/sun_approx}{Approximate Solar Coordinates}.
+\bibitem{site} Jantar Mantar. \href{https://www.jantarmantar.org/learn/observatories/instruments/samrat/index.html}{Samrat Yantra instrument description}.
+\bibitem{zaragoza} Ayuntamiento de Zaragoza. \href{https://www.zaragoza.es/ciudad/artepublico/detalle_ArtePublico?id=352}{Reloj Solar Multicaja-Zaragoza}, municipal catalogue.
+\end{thebibliography}}
+\end{document}

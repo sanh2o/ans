@@ -1,0 +1,195 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage{array}
+
+\definecolor{accent}{HTML}{2D4263}
+\definecolor{warm}{HTML}{C84B31}
+\definecolor{teal}{HTML}{1B7F79}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=accent,
+  citecolor=accent,
+  urlcolor=teal,
+  pdftitle={Nautapa, Nakshatras, and the Monsoon: A 125-Year Empirical Audit of Traditional Indian Rainfall Lore},
+  pdfauthor={ANS — Archaeological, Astronomical and Lore-Audit Studies}
+}
+
+\captionsetup{font=small,labelfont=bf}
+
+\title{\textbf{Nautapa, Nakshatras, and the Monsoon:}\\
+\large A 125-Year Empirical Audit of Traditional Indian Rainfall Lore}
+\author{ANS — Archaeological, Astronomical \& Lore-Audit Studies\\
+\small Reproducible Open-Data Working Paper \textbullet{} Pre-Registered Analysis Plan \textbullet{} CC BY 4.0}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Across India, traditional solar-nakshatra weather sayings remain widely quoted in newspapers, almanacs, and farming communities: that intense heat during the nine-day \emph{Nautapa} window (Sun in \emph{Rohini} Nakshatra, $\sim$25 May--2 June) heralds an abundant monsoon; that rain during Nautapa (\emph{Nautapa galna}) foretells drought; that Kerala's \emph{Thiruvathira (Ardra) Njattuvela} brings steady planting rains; that Indo-Gangetic \emph{Hathiya (Hasta)} rain is decisive yet perilous; and that winter sky signs predict rain 195 lunar days ($\sim$192 solar days) later (\emph{Brihat Samhita}, Ch.~21). We evaluate six pre-registered hypotheses against 125 years of India Meteorological Department (IMD) $0.25^\circ$ daily gridded rainfall (1901--2025), 75 years of IMD $1.0^\circ$ daily temperature (1951--2025), exact Swiss Ephemeris solar-nakshatra ingresses (Lahiri and Surya Siddhanta), and NOAA Oceanic Ni\~no Index (ONI) benchmarks across All-India, the Core Monsoon Zone, regional heartlands, and 635 continuous-record districts.
+
+We find a sharp, consistent distinction between \textbf{climatological calendar accuracy} and \textbf{interannual forecasting skill}. As seasonal calendars, traditional windows are remarkably accurate: Nautapa averages $40.33^\circ\text{C}$ in the North/Central Heartland (rank \#9 of 357 overlapping 9-day windows; $37.04^\circ\text{C}$ all-India, rank \#10), and \emph{Thiruvathira} averages $20.4\text{ mm/day}$ with $93.2\%$ wet days in Kerala (rank \#2 of 27 Nakshatras). Conversely, as year-to-year predictors of seasonal rainfall anomalies, none of the tested rules beat climatology: detrended Nautapa $T_{\max}$ correlates with strictly post-Nautapa (4 June--30 September) rainfall at $r = +0.051$ all-India ($p = 0.658$) and $r = +0.142$ in the Heartland ($p = 0.215$; 0/635 districts pass BH-FDR $q < 0.05$); 125-year \emph{Nautapa galna} rainfall gives $r = +0.121$ all-India ($p = 0.181$; wet-tertile drought rate $9.5\%$ vs.\ $16.7\%$ in dry years) and $r = +0.003$ in the Heartland ($p = 0.978$; identical $23.8\%$ drought rate in both tertiles); \emph{Magha}-to-\emph{Hathiya} gives $r = +0.090$ ($p = 0.317$); and the 192-day \emph{Brihat Samhita} lag gives $r = +0.008$ ($p = 0.752$). By comparison, contemporaneous JJA ENSO (ONI) delivers $+14.3\%$ leave-one-year-out RMSE skill over climatology versus $-1.2\%$ for Nautapa $T_{\max}$ and $+0.03\%$ for Nautapa rain. Finally, exact ephemeris reconstruction from 550~CE to 2500~CE shows that axial precession has shifted sidereal \emph{Rohini} by $+20.7$ days since Varahamihira (550~CE, 4 May), carrying Nautapa \emph{into} the Heartland's exact thermal peak around 1650~CE (20 May, the Ghagh--Bhaddari era) and moving \emph{Hasta} progressively deeper into monsoon withdrawal.
+\end{abstract}
+
+\section{Introduction}
+Traditional Indian agricultural meteorology rests on an astronomical grid of 27 solar \emph{Nakshatras} (each spanning $13^\circ 20'$ of sidereal ecliptic longitude, or roughly $13.5$ solar days) embedded in regional almanacs (\emph{panchangs}) and oral proverbs. Far from being obscure relics, these markers shape public discourse every summer: national media track whether \emph{Nautapa} ``burns'' or ``breaks'' (\emph{Nautapa galna}), Kerala farmers time black-pepper and paddy planting around \emph{Thiruvathira Njattuvela}, and cultivators across Uttar Pradesh, Bihar, and Madhya Pradesh watch \emph{Hathiya} (\emph{Hasta}) in late September for grain filling and \emph{rabi} soil moisture.
+
+Public discussions of this heritage often polarize between uncritical claims of ancient predictive infallibility and dismissive labels of ``superstition.'' Following the non-partisan audit charter established in \texttt{PanchangAudit} and the \texttt{ANS} heritage-audit series, this study examines India's best-known monsoon rules \textbf{on their own stated terms}, asking three separate questions that popular debates routinely conflate:
+\begin{enumerate}
+  \item \textbf{Climatological calendar fidelity:} Do the named Nakshatra windows genuinely correspond to the seasonal peaks, transitions, and hazards described in the lore?
+  \item \textbf{Interannual forecasting skill:} Knowing whether a \emph{specific} year's Nautapa was unusually hot or wet, or whether winter was wet 192 days earlier, can one predict the upcoming June--September monsoon better than the long-term average or standard ocean--atmosphere indices (ENSO)?
+  \item \textbf{Astronomical frame stability:} Because solar Nakshatras are sidereal (\emph{Nirayana}) whereas monsoon insolation is tropical (\emph{Sayana}), how has axial precession shifted these rules relative to the seasons since Varahamihira (6th c.~CE) and Ghagh--Bhaddari ($\sim$17th c.~CE)?
+\end{enumerate}
+
+Earlier meteorological work by De, Joshi, and Prakasa Rao (2004, \emph{MAUSAM}) showed that 13--14 day Nakshatra rainfall totals carry high interannual Coefficients of Variation (40--80\% even in peak monsoon). Here we extend that inquiry across the full 125-year IMD $0.25^\circ$ gridded rainfall archive (1901--2025), 75 years of IMD $1.0^\circ$ daily temperatures (1951--2025), all 641 Census-2011 Indian districts with Benjamini--Hochberg False Discovery Rate (FDR) control, exact sub-minute Swiss Ephemeris ingresses, and a 1,950-year precession analysis. All six hypotheses (H1--H6) were pre-registered in \texttt{research/ANALYSIS\_PLAN.md} prior to running correlations, and every numerical statement maps to a SHA-256 traceable claim ledger (\texttt{data/claims.json}).
+
+\section{Data, Astronomical Computation, and Methods}
+
+\subsection{Primary Datasets and Quality Audit}
+\begin{itemize}
+  \item \textbf{Daily Rainfall (1901--2025, $n = 125$ yr):} IMD $0.25^\circ \times 0.25^\circ$ gridded daily rainfall (Pai et al., 2014, \emph{MAUSAM} 65(1):1--18; $129 \times 135$ grid, $6.5^\circ$--$38.5^\circ\text{N}$, $66.5^\circ$--$100.0^\circ\text{E}$).
+  \item \textbf{Daily Temperature (1951--2025, $n = 75$ yr):} IMD $1.0^\circ \times 1.0^\circ$ daily $T_{\max}$ and $T_{\min}$ (Srivastava et al., 2009, \emph{Atmos.\ Sci.\ Lett.} 10(4):249--254, extended by IMD; $31 \times 31$ grid).
+  \item \textbf{ENSO Benchmark (1950--2025):} NOAA Physical Sciences Laboratory Oceanic Ni\~no Index (\texttt{oni.data}, ERSSTv5 Ni\~no~3.4 three-month running mean; archived SHA-256 verified).
+  \item \textbf{Spatial Units:} Cosine-latitude weighted All-India and Core Monsoon Zone (CMZ, $18^\circ$--$28^\circ\text{N}$, $73^\circ$--$82^\circ\text{E}$; Rajeevan et al., 2010), plus area-weighted regional belts matching each tradition: the eight-state \textbf{North/Central Heartland} (UP, MP, Rajasthan, Bihar, Haryana, Delhi, Chhattisgarh, Jharkhand) for Nautapa; \textbf{Kerala} (14 districts) for \emph{Njattuvela}; the five-state \textbf{Hathiya Belt} (UP, Bihar, Jharkhand, MP, West Bengal); and all 641 Census-2011 districts (DataMeet polygons).
+\end{itemize}
+
+\paragraph{Sparse-Gauge Quality Filter.} An initial pass over the IMD $0.25^\circ$ archive revealed a subtle data-homogeneity artifact: 65 border grid cells (mostly in Mizoram, Arunachal Pradesh, Nagaland, and Himalayan margins) contained exact zeros (\texttt{0.0} rather than the missing sentinel \texttt{-999.0}) across early decades before gauge reporting began around 1991. Leaving those cells unfiltered creates spurious step-function correlations as high as $r = +0.67$ between Nautapa and monsoon rainfall (both jump from zero to positive together). We therefore filter \texttt{rain\_valid} to the 4,899 grid cells with $\ge 90\%$ valid days and $\ge 120/125$ non-zero annual totals, covering 635 of 641 districts continuously, and additionally evaluate year-to-year \emph{first differences} ($\Delta x_t$ vs.\ $\Delta y_t$) so multi-decadal drift cannot masquerade as interannual forecast skill.
+
+\subsection{Exact Solar Nakshatra Ingresses and Zero-Overlap Windows}
+Using Swiss Ephemeris (\texttt{pyswisseph}) with Brent root-finding ($< 0.01\text{ s}$ precision), we computed the exact IST date when the apparent geocentric Sun crosses each $13^\circ 20'$ sidereal boundary for 1901--2026 under the official Indian \textbf{Lahiri (Chitra Paksha)} ayanamsa (\texttt{SIDM\_LAHIRI}), plus \textbf{Surya Siddhanta} (\texttt{SIDM\_SURYASIDDHANTA}) as an ayanamsa sensitivity check. For precession epochs (550--2500~CE), all dates are expressed in the proleptic Gregorian calendar (\texttt{swe.GREG\_CAL}) anchored to the tropical vernal equinox (20--21 March), eliminating Julian leap-year calendar drift.
+
+Because \emph{Rohini} ingress falls on 24--25 May (1901--2025), the 9-day \emph{Nautapa} window (ingress day plus 8 consecutive days) runs through 1--2 June, overlapping the first two days of canonical June--September (JJAS) rainfall. To prevent self-overlap contamination, all primary H1 and H2 skill tests evaluate \textbf{strictly post-Nautapa monsoon rainfall} (4 June--30 September; or day after Nautapa end through 30 September), while also reporting canonical JJAS for transparency. All confidence intervals use 10,000 bootstrap draws (fixed seed \texttt{20261208}), significance tests use 10,000 year-permutation draws, and 635-district scans apply Benjamini--Hochberg FDR ($q < 0.05$).
+
+\section{Results}
+
+\begin{table}[t]
+\centering
+\caption{Executive Verdict Summary across Pre-Registered Hypotheses H1--H6 (all figures traceable to \texttt{data/claims.json}).}
+\label{tab:verdict}
+\footnotesize
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{3.5cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{5.4cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Tradition / Test} & \textbf{Key Empirical Result} & \textbf{Verdict (Climatology vs.\ Skill)} \\
+\midrule
+H1a & Nautapa thermal peak (1951--2025) & Heartland $40.33^\circ\text{C}$ (\#9/357); All-India $37.04^\circ\text{C}$ (\#10/357) & \textbf{Confirmed as calendar:} nails North/Central India's annual heat climax ($-0.09^\circ\text{C}$ from peak). \\
+H1b & Nautapa $T_{\max} \to$ post-Nautapa rain (detrended) & All-India $r=+0.051$ ($p=0.658$); Heartland $r=+0.142$ ($p=0.215$); \textbf{0/635} FDR & \textbf{No interannual skill:} LOOCV RMSE skill $-1.23\%$ (All-India), $-0.14\%$ (Heartland). \\
+H2 & \emph{Nautapa galna}: wet Nautapa $\to$ drought (1901--2025) & All-India $r=+0.121$ ($p=0.181$); Heartland $r=+0.003$ ($p=0.978$); first-diff FDR: \textbf{2 neg, 16 pos}/635 & \textbf{No negative signal:} drought rate in Heartland is identical ($23.8\%$ vs.\ $23.8\%$) after wet vs.\ dry Nautapa. \\
+H3 & Kerala \emph{Thiruvathira (Ardra) Njattuvela} (1901--2025) & $20.4\text{ mm/d}$, $93.2\%$ wet days (\#2/27 intensity, \#3/27 freq); CV $= 46.3\%$; skill $r=+0.040$ ($p=0.663$) & \textbf{Confirmed as calendar, not forecast:} accurately marks peak planting rain, but high CV and zero rest-of-season skill. \\
+H4 & Indo-Gangetic \emph{Hathiya (Hasta)} (1901--2025) & Mean $48.2\text{ mm}$, CV $= 70.5\%$, median district failure $35.2\%$; trend $-0.01\text{ mm/dec}$; \emph{Magha}$\to$\emph{Hasta} $r=+0.090$ & \textbf{Confirmed as hazard:} extreme withdrawal volatility validates farmer anxiety; no cross-nakshatra link. \\
+H5 & \emph{Brihat Samhita} 195-lunar-day ($\sim$192 d) lag (124 yrs) & All-India 7-d anomaly $r=+0.008$ ($p=0.752$); CMZ $r=+0.011$ ($p=0.666$); DJFM--JJAS $r=+0.103$ & \textbf{No precipitation lag signal:} flat white noise across entire 180--205 day lag scan. \\
+H6 & Sidereal precession drift (550--2500~CE) & \emph{Rohini}: 4 May (550) $\to$ 20 May (1650) $\to$ 25 May (2026) $\to$ 1 June (2500) & \textbf{Moving target:} precession carried Nautapa \emph{into} the peak by 1650~CE and will push it past the peak after 2200~CE. \\
+Bench. & ENSO (JJA ONI) benchmark (1951--2025) & All-India LOOCV RMSE skill $+14.27\%$ (AMJ ONI: $+2.00\%$) & \textbf{Reference:} real interannual skill is clearly detectable on this exact dataset. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{H1: Nautapa Heat — Accurate Thermal Calendar, Zero Interannual Skill}
+Across 1951--2025, the 9-day Nautapa window (25 May--2 June) averages $37.04^\circ\text{C}$ across All-India, $40.55^\circ\text{C}$ in the Core Monsoon Zone, and $40.33^\circ\text{C}$ in the North/Central Heartland (Figure~\ref{fig:nautapa}a). Ranked against all 357 overlapping 9-day windows of the calendar year, Nautapa sits at \textbf{\#9/357} (97.8th percentile, just $0.09^\circ\text{C}$ below the 20--28 May peak of $40.42^\circ\text{C}$) in the Heartland and \textbf{\#10/357} All-India. By contrast, in Kerala the thermal peak occurs two months earlier (27 March, $32.80^\circ\text{C}$), and Nautapa ranks \#102/357 ($30.83^\circ\text{C}$) because pre-monsoon clouding has already begun—explaining organically why Nautapa lore belongs to northern and central India rather than the southwest coast.
+
+When tested as an \emph{interannual predictor}, however, Nautapa temperature shows no statistically reliable skill. Detrended All-India Nautapa $T_{\max}$ correlates with strictly post-Nautapa rainfall at $r = +0.051$ (95\% CI $[-0.167, +0.275]$, permutation $p = 0.658$; raw undetrended $r = +0.051$, $p = 0.658$; Surya Siddhanta ayanamsa $r = +0.049$). Controlling simultaneously for linear trend and pre-monsoon AMJ ONI gives $r = +0.104$ ($p = 0.366$). In the North/Central Heartland itself, detrended $r = +0.142$ (95\% CI $[-0.084, +0.352]$, $p = 0.215$), yielding a negative leave-one-year-out cross-validation (LOOCV) RMSE skill of $-0.14\%$ relative to simply guessing the long-term mean (All-India: $-1.23\%$). Across all 635 covered districts (Figure~\ref{fig:map}a), \textbf{zero districts} pass Benjamini--Hochberg FDR $q < 0.05$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig1_nautapa_climatology_skill.pdf}
+  \caption{\textbf{Nautapa climatology versus interannual forecasting skill.} (a) 1951--2025 daily mean $T_{\max}$ shows that Nautapa (25 May--2 June, shaded) sits within $0.09^\circ\text{C}$ of the North/Central Heartland's annual thermal peak. (b) Over 1901--2025 ($n=125$), Heartland Nautapa rainfall shows zero correlation ($r=+0.003$, $p=0.978$) with subsequent post-Nautapa monsoon rainfall, whereas ENSO phases (El Ni\~no triangles vs.\ La Ni\~na upward triangles) visibly separate wet and dry seasons vertically.}
+  \label{fig:nautapa}
+\end{figure}
+
+\subsection{H2: \emph{Nautapa Galna} — 125 Years Show No Drought Signal}
+The popular North Indian proverb \emph{``Rohini gale to Sawan sukhe''} predicts that rain during Nautapa leads to a failed monsoon. Across 125 seasons (1901--2025), the empirical sign at the All-India scale is weakly \emph{positive}, not negative: $r = +0.121$ (95\% CI $[-0.056, +0.275]$, permutation $p = 0.181$; full 14-day Rohini $r = +0.147$; Surya Siddhanta $r = +0.142$). Wettest-tertile Nautapa years ($n=42$) average $+24.8\text{ mm}$ \emph{more} strictly post-Nautapa rainfall than driest-tertile years, with an All-India drought rate (JJAS $< 90\%$ of long-period average) of $9.5\%$ after wet Nautapas versus $16.7\%$ after dry Nautapas.
+
+In the North/Central Heartland (Figure~\ref{fig:nautapa}b), the relationship is flat zero: $r = +0.003$ (95\% CI $[-0.165, +0.160]$, $p = 0.978$), with wet-minus-dry tertile difference $-8.6\text{ mm}$ (95\% CI $[-54.0, +38.0]\text{ mm}$) and an \textbf{identical $23.8\%$ drought rate} in both wet and dry Nautapa tertiles. At the 635-district level (Figure~\ref{fig:map}b), after removing the 65 sparse-gauge zero-filled border cells and taking year-to-year first differences to eliminate multi-decadal drift, only 18/635 districts pass BH-FDR $q < 0.05$: just \textbf{2 negative} (Punch, J\&K and Aligarh, UP) versus \textbf{16 positive} clustered mostly in southern Tamil Nadu, West Bengal, and Assam where late-May convective or early-onset activity lightly covaries with June--September rain. In short, no coherent region of India exhibits a reproducible \emph{Nautapa galna} drought penalty.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig2_district_fdr_map.pdf}
+  \caption{\textbf{635-district spatial audit of Nautapa forecasting claims.} (a) Detrended Nautapa $T_{\max}$ vs.\ post-Nautapa rainfall (1951--2025): 0/635 districts pass BH-FDR $q < 0.05$. (b) Year-to-year first-differenced Nautapa rainfall vs.\ post-Nautapa rainfall (1901--2025): 2 negative and 16 positive districts (outlined in black) pass $q < 0.05$; the lore predicts blue across North/Central India.}
+  \label{fig:map}
+\end{figure}
+
+\subsection{H3 \& H4: Kerala \emph{Njattuvela} and Indo-Gangetic \emph{Hathiya}}
+Figure~\ref{fig:njattuvela} maps all 27 solar Nakshatras across 1901--2025. In Kerala, \textbf{\emph{Thiruvathira (Ardra) Njattuvela}} ($\sim$22 June--5 July) averages $20.40\text{ mm/day}$ ($285.1\text{ mm}$ total) with $93.2\%$ wet days ($\ge 2.5\text{ mm}$), ranking \textbf{\#2 of 27} in daily intensity (virtually tied with \#1 \emph{Punartham/Punarvasu} at $20.53\text{ mm/day}$) and \textbf{\#3 of 27} in wet-day frequency. The Malayalam maxim celebrating \emph{Thiruvathira} as an unceasing planting rain is thoroughly vindicated as a \emph{climatological calendar}. Yet confirming and extending De et al.\ (2004) over 125 years, \emph{Thiruvathira}'s interannual CV remains $46.3\%$, and rainfall during \emph{Thiruvathira} has no predictive correlation with subsequent July--September Kerala rainfall ($r = +0.040$, 95\% CI $[-0.140, +0.228]$, $p = 0.663$).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig3_njattuvela_27nakshatras.pdf}
+  \caption{\textbf{All 27 solar Nakshatras (1901--2025).} (a) Kerala's \emph{Thiruvathira (Ardra)} ($20.4\text{ mm/day}$) and \emph{Punartham} ($20.5\text{ mm/day}$) precisely bracket the southwest monsoon peak. (b) Interannual Coefficient of Variation (CV) stays above 40\% in Kerala even at peak monsoon and reaches $70.5\%$ for regional \emph{Hathiya (Hasta)} in the Indo-Gangetic belt.}
+  \label{fig:njattuvela}
+\end{figure}
+
+In the five-state Indo-Gangetic \textbf{Hathiya Belt}, \emph{Hasta} ($\sim$27 September--10 October) sits directly across the monsoon withdrawal cliff: mean total rainfall is $48.2\text{ mm}$ (median $44.9\text{ mm}$), regional CV jumps to $70.5\%$, and regional mean rainfall falls below $10\text{ mm}$ in $12.0\%$ of years (Figure~\ref{fig:hathiya}a). At the individual-district scale across all 202 belt districts—the scale a real farmer experiences—the median $<10\text{ mm}$ dry-failure rate is \textbf{$35.2\%$} (inter-district range $1.6\%$--$69.6\%$). Over 1901--2025 there is virtually no secular trend in regional \emph{Hathiya} total ($-0.01\text{ mm/decade}$, Mann--Kendall $p = 0.998$), and testing Ghagh's cross-nakshatra expectation linking mid-monsoon \emph{Magha} to \emph{Hathiya} yields $r = +0.090$ (95\% CI $[-0.090, +0.261]$, $p = 0.317$).
+
+\subsection{H5: Varahamihira's 195-Lunar-Day (\emph{Garbha-Lakshana}) Lag Test}
+Across 124 matched winter-to-monsoon seasons (1901/02--2024/25), correlating 7-day smoothed daily rainfall anomalies during winter (1 December--15 March) against monsoon anomalies exactly 192 solar days ($\approx 195$ lunar \emph{tithis}) later yields All-India $r = +0.008$ (year-block permutation $p = 0.752$) and CMZ $r = +0.011$ ($p = 0.666$). Scanning every lag from 180 to 205 days (Figure~\ref{fig:hathiya}b) shows flat noise with $|r| < 0.02$ throughout (minimum All-India $p = 0.517$ at lag 182). Total winter rainfall versus matched monsoon rainfall likewise shows no reliable relationship ($r = +0.103$, $p = 0.252$). To be fair to the text, \emph{Brihat Samhita} Ch.~21 specifies clouds, halos, wind direction, and thunder alongside rain as ``conception'' signs; gauge precipitation tests only the precipitation observable, though dynamical meteorology provides no known atmospheric memory mechanism locking a synoptic winter event to rain precisely 192 days later.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig4_hathiya_and_lag192.pdf}
+  \caption{\textbf{Late-monsoon \emph{Hathiya} risk and \emph{Brihat Samhita} lag scan.} (a) 125-year \emph{Hathiya} total in the Indo-Gangetic belt shows extreme volatility (CV $= 70.5\%$) and flat trend. (b) Lagged winter-to-monsoon 7-day rainfall anomaly correlation across 180--205 days stays near zero at the 192-day \emph{Brihat Samhita} target ($r=+0.008$, $p=0.752$).}
+  \label{fig:hathiya}
+\end{figure}
+
+\subsection{H6: The Precession Surprise (550~CE $\to$ 2500~CE)}
+Because Indian solar Nakshatras are sidereal while the monsoon follows the tropical Sun, axial precession ($\sim 1\text{ day}$ per $71.6\text{ yr}$) steadily slides every Nakshatra later in the tropical year (Table~\ref{tab:precession} and Figure~\ref{fig:precession}). This produces a striking historical irony:
+\begin{itemize}
+  \item \textbf{Nautapa (\emph{Rohini}):} In Varahamihira's era (550~CE), \emph{Rohini} began on \textbf{4 May} ($-20.7$ days before 2026), three weeks ahead of the Heartland's thermal climax ($39.72^\circ\text{C}$ in modern climatology). Over the next 1,100 years, precession carried \emph{Rohini} \emph{directly onto the mathematical peak} of the Heartland heat curve around \textbf{1650~CE} (20 May, $40.42^\circ\text{C}$)—precisely the centuries when the Ghagh--Bhaddari oral corpus crystallized! Today (2026, 25 May, $40.33^\circ\text{C}$) Nautapa sits just past the crest, and by 2500~CE (1 June, $39.80^\circ\text{C}$) precession will carry it downward into early monsoon cooling.
+  \item \textbf{Thiruvathira (\emph{Ardra}):} In 550~CE, \emph{Ardra} began on 1 June (the climatological date of Kerala onset, $15.34\text{ mm/day}$); precession moved it into the heart of Kerala's monsoon plateau ($20.64\text{ mm/day}$ today).
+  \item \textbf{Hathiya (\emph{Hasta}):} Conversely, \emph{Hasta} has drifted from a dependable active-monsoon window in 550~CE (6 September, $7.36\text{ mm/day}$) onto the precarious withdrawal cliff today (27 September, $3.41\text{ mm/day}$), and will drift further into October dryness by 2500~CE (4 October, $2.26\text{ mm/day}$).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Precession march of Lahiri solar Nakshatras (proleptic Gregorian dates anchored to the Vernal Equinox) evaluated against modern IMD daily climatology.}
+\label{tab:precession}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}r l r r c r c r c r@{}}
+\toprule
+\textbf{Year} & \textbf{Era} & \textbf{Ayanamsa} & \textbf{Shift} & \textbf{Rohini} & \textbf{HL $T_{\max}$} & \textbf{Ardra} & \textbf{Ker.\ rain} & \textbf{Hasta} & \textbf{HB rain} \\
+ & & ($^\circ$) & (days) & (start) & ($^\circ\text{C}$) & (start) & (mm/d) & (start) & (mm/d) \\
+\midrule
+550 & Varahamihira & 3.67 & $-20.7$ & May 04 & 39.72 & Jun 01 & 15.34 & Sep 06 & 7.36 \\
+1200 & Chola--Ganga era & 12.71 & $-11.5$ & May 13 & 40.15 & Jun 10 & 17.93 & Sep 15 & 5.72 \\
+1650 & Ghagh--Bhaddari & 18.98 & $-5.2$ & May 20 & \textbf{40.42} & Jun 17 & 19.43 & Sep 22 & 4.45 \\
+1901 & IMD grid start & 22.48 & $-1.7$ & May 23 & 40.39 & Jun 20 & 20.10 & Sep 25 & 3.85 \\
+2026 & Present audit & 24.23 & $0.0$ & May 25 & 40.33 & Jun 22 & 20.64 & Sep 27 & 3.41 \\
+2500 & Future (+474 yr) & 30.85 & $+6.6$ & Jun 01 & 39.80 & Jun 29 & 20.82 & Oct 04 & 2.26 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig5_precession_drift.pdf}
+  \caption{\textbf{Sidereal precession across India's tropical climate curves (550--2500~CE).} (a) Precession carried Lahiri \emph{Rohini} (Nautapa) into the Heartland's exact $40.4^\circ\text{C}$ peak around 1650~CE and will shift it down the June cooling slope by 2500~CE. (b) Simultaneously, \emph{Ardra (Thiruvathira)} marched from Kerala's 1 June onset zone onto its late-June rainfall plateau.}
+  \label{fig:precession}
+\end{figure}
+
+\section{Discussion, Steelmanning, and Epistemic Limits}
+\paragraph{Why the lore endures.} Two genuine strengths explain why Nautapa, \emph{Njattuvela}, and \emph{Hathiya} endure across centuries. First, \textbf{they encode the seasonal cycle accurately without needing a Gregorian calendar}: knowing that \emph{Rohini} brings India's peak dry heat, \emph{Ardra} brings Kerala's steadiest planting rains, and \emph{Hasta} brings volatile harvest-time showers is real, high-value empirical climatology. Second, \textbf{cognitive confirmation bias fills the forecasting gap}: when a hot Nautapa is followed by a normal monsoon (which happens in $\sim$75--85\% of all years regardless), the proverb feels validated; when a wet Nautapa coincides with a drought (roughly 1 in 4 Heartland years—the same rate as dry Nautapas), the coincidence is vividly remembered.
+
+\paragraph{Limitations and Steelman.} Gridded IMD fields ($0.25^\circ$ rain, $1.0^\circ$ temperature) smooth sub-grid convective storms and micro-local station extremes; folk traditions also invoke winds, humidity, cloud forms, bird behavior (audited separately in \texttt{ANS/Sumerpur}), and lunar conjunctions not captured in daily gauge grids. Our findings therefore apply strictly to the meteorological observables tested—regional and district-level temperature and precipitation over 1901--2025—and do not preclude non-rainfall atmospheric precursors at short synoptic lead times (3--7 days). Conversely, the ENSO benchmark ($+14.27\%$ LOOCV RMSE skill for JJA ONI; $+2.00\%$ for AMJ ONI) confirms that genuine large-scale seasonal predictability is readily detected by the exact same pipeline.
+
+\section{Reproducibility and Prospective Verification}
+Every table, figure, and claim in this paper is regenerated offline from archived local inputs via \texttt{scripts/01\_ephemeris\_and\_enso.py}, \texttt{scripts/02\_analyse\_imd.py}, and \texttt{scripts/03\_figures.py} with fixed seed \texttt{20261208} and cryptographic provenance in \texttt{SHA256SUMS.txt} and \texttt{data/claims.json}. An offline-capable interactive explorer (\texttt{app/index.html}) lets any reader inspect all 635 districts, toggle ENSO phases, browse all 27 Nakshatras, and scrub the precession timeline from 550~CE to 2500~CE. A prospective citizen-verification protocol for the 2027 Nautapa (25 May--2 June 2027) and \emph{Njattuvela} season is provided in \texttt{research/field-protocol.md}.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{De2004} De, U.~S., Joshi, U.~R., \& Prakasa Rao, G.~S. (2004). Nakshatra based rainfall climatology. \emph{MAUSAM}, 55(2), 305--312.
+\bibitem{Gadgil2003} Gadgil, S. (2003). The Indian monsoon and its variability. \emph{Annual Review of Earth and Planetary Sciences}, 31, 429--467.
+\bibitem{Pai2014} Pai, D.~S., Sridhar, L., Rajeevan, M., Sreejith, O.~P., Satbhai, N.~S., \& Mukhopadhyay, B. (2014). Development of a new high spatial resolution ($0.25^\circ \times 0.25^\circ$) long period (1901--2010) daily gridded rainfall data set over India. \emph{MAUSAM}, 65(1), 1--18. \url{https://doi.org/10.54302/mausam.v65i1.851}
+\bibitem{Rajeevan2010} Rajeevan, M., Gadgil, S., \& Bhate, J. (2010). Active and break spells of the Indian summer monsoon. \emph{Journal of Earth System Science}, 119(3), 229--247.
+\bibitem{Srivastava2009} Srivastava, A.~K., Rajeevan, M., \& Kshirsagar, S.~R. (2009). Development of a high resolution daily gridded temperature data set (1969--2005) for the Indian region. \emph{Atmospheric Science Letters}, 10(4), 249--254. \url{https://doi.org/10.1002/asl.232}
+\bibitem{Tripathi1931} Tripathi, R.~N. (1931). \emph{Gh\=agh aur Bha\d{d}\d{d}ar\=\i}. Hindustani Academy, Allahabad.
+\bibitem{Varahamihira} Var\=ahamihira (c.\ 550~CE), trans.\ M.~R.~Bhat (1981). \emph{B\d{r}hat Sa\d{m}hit\=a}, Ch.~21--28. Motilal Banarsidass, Delhi.
+\end{thebibliography}
+
+\end{document}

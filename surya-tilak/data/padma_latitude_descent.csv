@@ -1,0 +1,7 @@
+site,lat_deg,equinox_descent_angle_deg,lateral_drift_m_per_vert_m,ratio_vs_padmanabhaswamy,az_drift_over_10deg_drop_deg,alt_drop_per_5min_deg,mins_10deg_to_sunset
+Thiruvananthapuram (Padmanabhaswamy),8.4828,81.52,0.149,1.0,1.52,1.24,40.4
+Bengaluru (Gavi Gangadhareshwara),12.9482,77.05,0.23,1.54,2.34,1.22,41.1
+Kolhapur (Mahalaxmi),16.6949,73.31,0.3,2.01,3.04,1.2,41.8
+Konark (Sun Temple),19.8876,70.11,0.362,2.43,3.67,1.17,42.6
+Modhera (Sun Temple),23.5835,66.42,0.437,2.93,4.43,1.14,43.7
+New Delhi (reference),28.6139,61.39,0.546,3.66,5.54,1.1,45.7

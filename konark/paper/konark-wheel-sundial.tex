@@ -1,0 +1,166 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage{array}
+
+\definecolor{accent}{HTML}{2D4263}
+\definecolor{warm}{HTML}{C84B31}
+\definecolor{teal}{HTML}{1B7F79}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=accent,
+  citecolor=accent,
+  urlcolor=teal,
+  pdftitle={Reading Time on Stone: A 3D Gnomonic and Ephemeris Audit of the Konark Sun Temple Chariot Wheels},
+  pdfauthor={ANS — Archaeological, Astronomical and Lore-Audit Studies}
+}
+
+\captionsetup{font=small,labelfont=bf}
+
+\title{\textbf{Reading Time on Stone:}\\
+\large A 3D Gnomonic and Ephemeris Audit of the Konark Sun Temple Chariot Wheels}
+\author{ANS — Archaeological, Astronomical \& Lore-Audit Studies\\
+\small Reproducible Open-Data Working Paper \textbullet{} NASA/JPL DE441 Validated \textbullet{} CC BY 4.0}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Popular tour guides and educational articles claim that the 24 carved stone chariot wheels of the thirteenth-century Konark Sun Temple in Odisha ($19.8876^\circ\text{N}, 86.0945^\circ\text{E}$; diameter $2.97\text{ m}$) function as precision sundials readable to 3 minutes (or 1.5 minutes) year-round by holding a finger or stick horizontally at the hub and reading counter-clockwise across 8 wide spokes (3~h), 8 thin spokes (1.5~h), and 30 rim beads (3~min/bead). Conversely, informal online critiques often dismiss the wheels outright by misapplying the horizontal-dial formula ($\sin\phi = 0.340$). We audit the stated guide recipe on its own terms via exact 3D vector ray-plane projection across all 365 days of 2026 at 5-minute intervals (105,120 epochs), validated against 681 independent NASA/JPL Horizons DE441 topocentric solar checkpoints (Swiss Ephemeris RMS $= 0.00023^\circ$; offline analytic model RMS $= 0.00590^\circ$).
+
+Our derivation reveals a striking physical middle ground. Because Konark lies at low tropical latitude ($\cos 19.89^\circ = 0.9403$), a vertical south-facing wall sits within $19.89^\circ$ of an equatorial dial: on the vernal equinox (20 March 2026), even a simple horizontal stick stays within $\pm 7.24\text{ min}$ of Local Apparent Solar Time across the entire sunlit day—explaining why spring and autumn visitors find the guide demonstration surprisingly plausible. Across the full year, however, six exact physical bounds preclude 3-minute precision: (1) a due-South wheel suffers a \textbf{65-day total summer blackout} (20 May--23 July) while due-North wheels suffer a 179-day winter blackout and reverse shadow motion to clockwise; (2) during peak winter visiting season (21 December, $\delta = -23.44^\circ$), the horizontal stick drifts by up to \textbf{38.4~min} from solar time (08:00--16:00 annual RMS $= 15.98\text{ min}$; only $28.4\%$ within $\pm 3\text{ min}$); (3) Konark's longitude ($+3.59^\circ$ east of $82.5^\circ\text{E}$) plus the Equation of Time shift solar noon to 11:29--12:00~IST, raising core-hour error against an uncorrected IST watch to \textbf{23.93~min RMS} (max $61.4\text{ min}$; only $5.2\%$ within $\pm 3\text{ min}$); (4) tilting a stick downward by $19.89^\circ$ into a true polar gnomon ($\tan\theta = \cos\phi\tan H$) cuts seasonal drift to $\pm 7.04\text{ min}$ year-round, yet Konark's axles have no $19.89^\circ$ polar tilt; (5) on winter solstice noon, the carved $\sim 0.30\text{ m}$ hub casts a shadow only $0.323\text{ m}$ long—reaching the $1.486\text{ m}$ bead rim requires a \textbf{1.40~m stick}, where solar-disc penumbra blurs the edge across $1.90\text{ cm}$ ($98\%$ of a $1.94\text{ cm}$ bead); and (6) wall-azimuth offsets of $\pm 5^\circ$ change core RMS only modestly ($15.98$ to $17.85\text{ min}$). Konark's wheels are masterpieces of cosmic time iconography that yield rough seasonal time estimates, not 3-minute year-round scientific clocks.
+\end{abstract}
+
+\section{Introduction}
+The thirteenth-century Sun Temple at Konark, Odisha—commissioned under Eastern Ganga king Narasimhadeva~I (c.~1250~CE) and inscribed as UNESCO World Heritage Site \#246—is conceived as a colossal stone chariot (\emph{ratha}) of Surya carried on 24 carved stone wheels arranged in 12 pairs along the northern and southern walls of the temple plinth (Mitra, 1968). Each wheel measures approximately $9\text{ ft }9\text{ in}$ ($2.97\text{ m}$) in diameter, with 8 wide sculpted spokes spaced every $45^\circ$, 8 narrow spokes midway between them ($22.5^\circ$), 30 carved rim beads between each wide and narrow spoke ($0.75^\circ$/bead), and a central hub projecting roughly $1\text{ ft}$ ($0.305\text{ m}$).
+
+Among Indian heritage claims, few are repeated as enthusiastically as the assertion that these wheels act as precision sundials readable to 3~minutes (or 1.5~minutes per half-bead): a visitor places a finger or thin stick horizontally at the center of the hub on a south-facing wheel, reads counter-clockwise from the top vertical spoke (00:00 midnight; left horizontal $= \text{06:00}$; bottom vertical $= \text{12:00}$ noon; right horizontal $= \text{18:00}$), and multiplies beads past the last spoke by 3~minutes.
+
+Public debate over this claim frequently falls into two opposite traps. Enthusiastic guides treat the 30-bead arithmetic ($90\text{ min}/30 = 3\text{ min}$) as proof of physical precision without checking spherical geometry or seasonal drift. Meanwhile, hasty online rebuttals often invoke the \emph{horizontal}-sundial hour-line equation ($\tan\theta = \sin\phi\tan H = 0.340\tan H$), erroneously concluding that equal spokes on Konark's vertical walls are completely unworkable at every season. Here, following the non-partisan audit charter of \texttt{ANS}, we test the exact guide procedure from 3D vector gnomonics and NASA/JPL DE441 ephemerides.
+
+\section{3D Vector Geometry and Ephemeris Validation}
+
+\subsection{Exact Vertical-Wall Shadow Equations}
+At Konark ($\phi = 19.8876^\circ\text{N}$, $\lambda = 86.0945^\circ\text{E}$, elevation $10\text{ m}$), let $\hat{s} = (s_E, s_N, s_U)$ be the topocentric unit Sun vector in local East--North--Up coordinates, with solar hour angle $H$ (negative morning, positive afternoon) and declination $\delta$:
+\begin{align}
+s_E &= -\cos\delta\sin H, \qquad
+s_N = \cos\phi\sin\delta - \sin\phi\cos\delta\cos H, \nonumber\\
+s_U &= \sin\phi\sin\delta + \cos\phi\cos\delta\cos H.
+\end{align}
+Consider a vertical south-facing plinth wall rotated clockwise by azimuth offset $\Delta A$ from true East--West (outward normal $\hat{n}_S = (-\sin\Delta A, -\cos\Delta A, 0)$, viewer-right horizontal axis $\hat{u}_S = (\cos\Delta A, -\sin\Delta A, 0)$, up axis $\hat{z} = (0,0,1)$). Direct sunlight reaches the wheel if and only if $s_U > 0$ and $\hat{s}\cdot\hat{n}_S > 0$.
+
+For any straight gnomon of length $L$ along unit vector $\hat{g}$ (with $\hat{g}\cdot\hat{n}_S > 0$), the shadow tip strikes the wall at $\mathbf{p} = L\bigl(\hat{g} - \frac{\hat{g}\cdot\hat{n}_S}{\hat{s}\cdot\hat{n}_S}\hat{s}\bigr)$. On a due-South wall ($\Delta A = 0$), two canonical gnomon choices yield strikingly different equations for the shadow angle $\theta$ measured counter-clockwise from straight down (6~o'clock $= \text{12:00}$):
+\begin{align}
+\text{\textbf{Guide's horizontal stick} } (\hat{g} = \hat{n}_S):\quad &\tan\theta_{\text{perp}} = \frac{\sin H}{\sin\phi\tan\delta + \cos\phi\cos H}, \label{eq:perp}\\
+\text{\textbf{True polar gnomon} } (\hat{g} = (0,-\cos\phi,-\sin\phi)):\quad &\tan\theta_{\text{polar}} = \cos\phi\,\tan H = 0.9403\,\tan H. \label{eq:polar}
+\end{align}
+Notice the crucial factor $\cos\phi = 0.9403$ (not $\sin\phi = 0.3402$) in both equations: because Konark is near the tropics, a vertical south wall is within $19.89^\circ$ of an equatorial plane! Setting $\delta = 0$ in Eq.~\eqref{eq:perp} gives $\tan\theta_{\text{perp}} = \tan H / \cos\phi$, which deviates from $H$ by at most $1.76^\circ$ ($\mathbf{7.0\text{ min}}$). In winter ($\delta = -23.44^\circ$), however, the $\sin\phi\tan\delta = -0.1475$ term in Eq.~\eqref{eq:perp} shrinks the denominator and pushes $\theta_{\text{perp}}$ sharply outward toward the horizon.
+
+The minimum horizontal stick length $L_{\min}$ required for the tip shadow to physically reach the outer bead rim ($R = 1.486\text{ m}$) and the resulting solar-disc penumbra width $w_{\text{pen}}$ (apparent solar diameter $\theta_\odot = 0.533^\circ$) are:
+\begin{equation}
+L_{\min} = R\,\frac{\hat{s}\cdot\hat{n}_S}{\sqrt{1 - (\hat{s}\cdot\hat{n}_S)^2}}, \qquad
+w_{\text{pen}} = \frac{R}{\sqrt{1 - (\hat{s}\cdot\hat{n}_S)^2}}\,\theta_\odot. \label{eq:reach}
+\end{equation}
+
+\subsection{NASA/JPL Horizons DE441 Validation}
+We archived 681 airless topocentric Sun positions for Konark in 2026 directly from NASA/JPL Horizons (DE441): all 365 daily positions at 06:15~UT (11:45~IST) plus 10-minute sweeps across both equinoxes and both solstices. Against these 681 DE441 checkpoints, Swiss Ephemeris (\texttt{pyswisseph}, used for the full 105,120-epoch audit) matches to \textbf{RMS $0.00023^\circ$} (max $0.00045^\circ$), and the pure-math USNO/Meeus engine embedded in our offline browser explorer matches to \textbf{RMS $0.00590^\circ$} (max $0.01097^\circ$, equivalent to $< 1.5\text{ s}$ of solar time).
+
+\section{Results: Six Quantitative Bounds (C1--C6)}
+
+\begin{table}[t]
+\centering
+\caption{Summary of Pre-Registered Konark Wheel Gnomonic Audit Claims (all figures traceable to \texttt{data/claims.json}).}
+\label{tab:verdict}
+\footnotesize
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}p{5.2cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Physical Test} & \textbf{Verified 2026 Value (DE441 / 3D)} & \textbf{Interpretation} \\
+\midrule
+C0 & Ephemeris validation & 681 JPL DE441 pts: SWE RMS $0.00023^\circ$, browser model $0.00590^\circ$ & Numerical error is negligible ($< 1.5\text{ s}$). \\
+C1 & Tropical self-shadowing & South wall: \textbf{65-day blackout} (May 20--Jul 23); North wall: \textbf{179-day blackout} & At least one flank is lit every day, but summer requires switching to North wall and reading \emph{clockwise}. \\
+C2a & Equinox steelman (Mar 20) & Horizontal stick max error vs.\ solar time: \textbf{$\pm 7.24\text{ min}$} all day & Explains why spring/autumn visits feel remarkably close to solar time. \\
+C2b & Winter drift (Dec 21) & Horizontal stick max error: \textbf{38.36~min} vs.\ LAST (08:00--16:00 annual RMS $15.98\text{ min}$; $28.4\%$ within $\pm 3\text{ min}$) & Declination warps morning/afternoon readings heavily during peak tourist season. \\
+C3 & IST civil-clock shift & Noon swings \textbf{11:29~IST} (Nov 3) to \textbf{12:00~IST} (Feb 11); IST RMS \textbf{23.93~min} (max $61.4\text{ min}$; $5.2\%$ within $\pm 3\text{ min}$) & Modern IST ($82.5^\circ\text{E}$) adds $-14.4\text{ min}$ longitude offset plus $\pm 16\text{ min}$ Equation of Time. \\
+C4 & Polar gnomon ($-19.89^\circ$) & Max error vs.\ LAST: \textbf{$\pm 7.04\text{ min}$} all year (RMS $5.33\text{ min}$; $23.5\%$ within $\pm 3\text{ min}$) & Eliminates seasonal drift, but Konark axles have no $19.89^\circ$ tilt and guides hold sticks level. \\
+C5 & Axle reach \& penumbra & Dec 21 noon: $0.30\text{ m}$ axle casts $0.323\text{ m}$ shadow (22\% of rim); needs \textbf{1.40~m stick}; penumbra \textbf{1.90~cm} vs.\ $1.94\text{ cm}$ bead & A finger cannot cast a crisp shadow to the rim beads; optical blur spans nearly one full 3-min bead. \\
+C6 & Wall azimuth ($\pm 5^\circ$) & Core RMS vs.\ LAST: $15.98\text{ min}$ ($0^\circ$) to $17.85\text{ min}$ ($\pm 5^\circ$) & Conclusions are robust to realistic temple alignment tolerances. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{C1 \& C3: Tropical Self-Shadowing and IST Civil-Clock Shift}
+Because Konark sits south of the Tropic of Cancer ($\phi = 19.89^\circ < 23.44^\circ$), the Sun passes north of the zenith between \textbf{20 May and 23 July 2026} (65 consecutive days). Throughout those 65 days, a due-South wheel receives \textbf{zero direct sunlight from sunrise to sunset} (Figure~\ref{fig:illum}a). Even in April, early May, late July, and August, the Sun rises north of East and sets north of West, leaving south wheels shaded in early morning and late afternoon. North-facing wheels catch the summer Sun—validating the popular observation that wheels on both flanks receive sun in different seasons—but are completely dark for 179 winter days (late September to late March) and cast shadows that sweep \emph{clockwise} (3~o'clock $\to$ 6~o'clock $\to$ 9~o'clock), inverting the standard counter-clockwise guide rule.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig1_illumination_and_noon.pdf}
+  \caption{\textbf{Seasonal illumination and IST clock offset at Konark (2026).} (a) Daily sunlit hours on due-South vs.\ due-North vertical wheels, showing the 65-day summer blackout on South wheels and 179-day winter blackout on North wheels. (b) Konark solar noon relative to 12:00~IST, combining the fixed $-14.38\text{ min}$ longitude offset ($86.09^\circ\text{E}$ vs.\ $82.5^\circ\text{E}$) with the Equation of Time.}
+  \label{fig:illum}
+\end{figure}
+
+Separately, Konark's longitude ($86.0945^\circ\text{E}$) places local mean solar time $14.38\text{ min}$ ahead of Indian Standard Time ($82.5^\circ\text{E}$). Combined with the Equation of Time, local solar noon—when any shadow points straight down to the 6~o'clock spoke—occurs between \textbf{11:29~IST} (3 November, $-30.8\text{ min}$) and \textbf{12:00~IST} (11 February, $-0.2\text{ min}$; Figure~\ref{fig:illum}b). To be fair to thirteenth-century builders, ancient Indian timekeeping tracked Local Apparent Solar Time, not modern IST; yet contemporary guides routinely compare raw wheel readings straight against visitors' IST phones.
+
+\subsection{C2 \& C4: The Equinox Steelman vs.\ Winter Drift and Polar Tilt}
+Figure~\ref{fig:curves} and Figure~\ref{fig:heat} contrast the guide's horizontal stick with a true polar-aligned gnomon across the year:
+\begin{itemize}
+  \item \textbf{Why the trick looks magical in March and September:} On 20 March 2026 ($\delta \approx 0^\circ$), the horizontal stick obeys $\tan\theta_{\text{perp}} = \tan H / 0.9403$, keeping errors within $\mathbf{\pm 7.24\text{ min}}$ of solar time across all 12 sunlit hours!
+  \item \textbf{Winter tourist-season breakdown:} On 21 December ($\delta = -23.44^\circ$), the negative $\sin\phi\tan\delta$ term inflates morning/afternoon shadow angles so severely that the horizontal stick reads \textbf{38.2~min slow/fast} vs.\ solar time during 08:00--16:00 (max $38.36\text{ min}$). Across all sunlit 08:00--16:00 epochs of 2026, core RMS error is \textbf{15.98~min} vs.\ solar time (only $28.4\%$ within $\pm 3\text{ min}$) and \textbf{23.93~min} vs.\ an uncorrected IST watch (max $61.43\text{ min}$; only $5.2\%$ within $\pm 3\text{ min}$).
+  \item \textbf{The $-19.89^\circ$ polar-gnomon test:} Tilting a stick downward by $19.89^\circ$ below horizontal eliminates seasonal declination error completely (Eq.~\ref{eq:polar}), bounding solar-time error to $\mathbf{\pm 7.04\text{ min}}$ all year (core RMS $= 5.33\text{ min}$). However, no carved axle or socket on Konark's wheels is inclined downward at $19.89^\circ$, and even an ideal polar gnomon still fails the claimed $\pm 3\text{ min}$ bead tolerance for $76.5\%$ of core sunlit hours because $\cos 19.89^\circ \ne 1$.
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig2_seasonal_error_curves.pdf}
+  \caption{\textbf{Diurnal reading errors on Konark's South-facing wheels (2026).} (a) Error vs.\ Local Apparent Solar Time: the guide's horizontal stick stays within $\pm 7.2\text{ min}$ on the equinox (dashed slate) but swings to $\pm 38.4\text{ min}$ on the winter solstice (red), whereas a $-19.89^\circ$ polar-tilted gnomon stays inside $\pm 7.0\text{ min}$ year-round (dotted teal). (b) Total error against an uncorrected IST smartphone clock.}
+  \label{fig:curves}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig3_annual_error_heatmap.pdf}
+  \caption{\textbf{Full-year 2026 error map (guide's horizontal stick, due-South wheel).} Every pixel shows dial error in minutes by date and IST clock time. Grey denotes self-shadowed epochs (including the 65-day summer blackout).}
+  \label{fig:heat}
+\end{figure}
+
+\subsection{C5 \& C6: Shadow Reach, Penumbra Blur, and Wall Orientation}
+Even if a visitor corrects for declination and IST, physical optics prevents reading individual rim beads with a finger at the hub (Figure~\ref{fig:reach}a):
+\begin{itemize}
+  \item \textbf{Axle reach:} On winter solstice noon, the Sun strikes a due-South wall steeply ($\hat{s}\cdot\hat{n}_S = 0.686$). The carved $0.305\text{ m}$ stone axle casts a shadow only $\mathbf{0.323\text{ m}}$ long—covering just $22\%$ of the $1.486\text{ m}$ wheel radius. Casting a shadow all the way to the rim beads requires a horizontal rod $\mathbf{1.401\text{ m}}$ long ($\sim 4.6\text{ ft}$), and even at equinox noon requires $0.538\text{ m}$.
+  \item \textbf{Penumbra vs.\ bead width:} Each of the 30 rim beads spans $0.75^\circ = \mathbf{1.94\text{ cm}}$. At the $2.04\text{ m}$ solar-ray distance from a $1.40\text{ m}$ stick tip to the rim on 21 December noon, the $0.533^\circ$ solar disc produces a $\mathbf{1.90\text{ cm}}$ penumbra—blurring across $98\%$ of an entire 3-minute bead before adding the $1.5$--$2.0\text{ cm}$ physical width of a human finger.
+  \item \textbf{Wall azimuth robustness:} Sweeping the plinth orientation from $-5^\circ$ to $+5^\circ$ off true East--West shifts core-hour RMS error vs.\ solar time only from $15.98\text{ min}$ ($0^\circ$) to $17.85\text{ min}$ ($\pm 5^\circ$; Figure~\ref{fig:reach}b), confirming that declination and IST offsets—not minor masonry tolerances—dominate the error budget.
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig4_reach_penumbra_azimuth.pdf}
+  \caption{\textbf{Optical resolution and orientation sensitivity.} (a) Minimum horizontal stick length needed at solar noon to reach the $1.486\text{ m}$ bead rim (red, left axis) compared with the $0.305\text{ m}$ carved stone axle, alongside rim penumbra width (teal, right axis) compared with the $1.94\text{ cm}$ bead width. (b) Core-hour RMS error vs.\ plinth wall azimuth deviation ($\pm 5^\circ$).}
+  \label{fig:reach}
+\end{figure}
+
+\section{Discussion: Iconography Meets Geometry}
+Nothing in this audit diminishes the extraordinary artistry and astronomical symbolism of Konark. The 24 wheels (24 hours or 24 fortnights of the year), 8 major spokes (the 8 \emph{praharas} of 3~hours), 8 minor spokes, and 7 horses (days of the week or solar rays) encode Indian calendrical arithmetic into stone with breathtaking sculptural symmetry (Boner et al., 1972). Furthermore, our exact derivation reveals a genuine geometric generosity that quick dismissals miss: at $19.89^\circ\text{N}$, a vertical south-facing wheel is close enough to an equatorial plane that a simple stick yields surprisingly serviceable quarter-hour estimates near the equinoxes, and even year-round ($\pm 7\text{ min}$ vs.\ solar time) if tilted downward by $19.89^\circ$.
+
+Where popular retellings overreach is in turning cosmic symbolism and rough shadow-casting into a claim of year-round 1.5--3 minute chronometry using a finger at the hub. Both spherical gnomonics and solar-disc optics show that the 30 carved rim beads are decorative and symbolic divisions of the 90-minute half-\emph{prahara}—not physically resolvable 3-minute vernier ticks.
+
+\section{Reproducibility and Visitor Field Protocol}
+All tables, figures, and claims regenerate deterministically via \texttt{scripts/01\_fetch\_horizons.py}, \texttt{02\_gnomonic\_audit.py}, and \texttt{03\_figures.py} with checksums in \texttt{SHA256SUMS.txt}. An offline interactive \textbf{Konark Wheel Shadow Lab} (\texttt{app/index.html}) animates the 16-spoke, 480-bead wheel with real-time shadow reach, penumbra blur, wall flip, gnomon tilt toggle, and wall-azimuth slider. A 5-minute falsifiable field protocol for any Konark visitor (using a ruler/tape and smartphone clock at 15:00~IST on a winter vs.\ equinox afternoon) is documented in \texttt{research/field-protocol.md}.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{Boner1972} Boner, A., Rath Sarma, S., \& Das, R.~P. (1972). \emph{New Light on the Sun Temple of Ko\d{n}\=arka}. Chowkhamba Sanskrit Series Office, Varanasi.
+\bibitem{Meeus1998} Meeus, J. (1998). \emph{Astronomical Algorithms} (2nd ed.). Willmann-Bell, Richmond, VA.
+\bibitem{Mitra1968} Mitra, D. (1968). \emph{Konarak}. Archaeological Survey of India, New Delhi.
+\bibitem{Rohr1970} Rohr, R.~R.~J. (1970/1996). \emph{Sundials: History, Theory, and Practice}. Dover Publications, New York.
+\bibitem{UNESCO246} UNESCO World Heritage Centre (1984). \emph{Sun Temple, Kon\^arak (Inscription No.~246)}. \url{https://whc.unesco.org/en/list/246/}
+\bibitem{Waugh1973} Waugh, A.~E. (1973). \emph{Sundials: Their Theory and Construction}. Dover Publications, New York.
+\end{thebibliography}
+
+\end{document}

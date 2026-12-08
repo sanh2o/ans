@@ -1,0 +1,46 @@
+year,season_mm,may_rain_mm,may25_31_wetness,june17_19_mm,without_three_mm,band,without_three_band,signal,band_1986_2015
+1981,549.46,5.94,0.16143,0.09,549.37,wet,wet,outside study,wet
+1982,405.31,45.99,0.35714,0.29,405.02,middle,middle,outside study,dry
+1983,417.89,11.13,0.20714,0.12,417.77,middle,middle,outside study,middle
+1984,457.47,2.2,0.12429,2.62,454.85,middle,middle,outside study,middle
+1985,205.77,0.14,0.1,0.0,205.77,dry,dry,outside study,dry
+1986,369.06,15.66,0.23143,0.23,368.83,dry,dry,outside study,dry
+1987,128.99,7.11,0.22857,0.22,128.77,dry,dry,outside study,dry
+1988,527.32,0.09,0.11286,1.57,525.75,wet,wet,outside study,middle
+1989,332.69,0.1,0.09,2.07,330.62,dry,dry,outside study,dry
+1990,466.37,17.68,0.17143,0.75,465.62,middle,middle,outside study,middle
+1991,326.16,0.0,0.08571,0.0,326.16,dry,dry,outside study,dry
+1992,589.36,4.62,0.18286,0.07,589.29,wet,wet,outside study,wet
+1993,517.48,5.09,0.19,1.95,515.53,wet,wet,outside study,middle
+1994,788.17,1.61,0.13286,0.44,787.73,wet,wet,outside study,wet
+1995,279.33,2.94,0.14857,0.65,278.68,dry,dry,outside study,dry
+1996,595.2,34.35,0.39429,33.73,561.47,wet,wet,outside study,wet
+1997,711.95,18.01,0.26857,3.41,708.54,wet,wet,outside study,wet
+1998,562.29,0.07,0.1,0.01,562.28,wet,wet,outside study,wet
+1999,331.58,8.55,0.24429,21.2,310.38,dry,dry,outside study,dry
+2000,321.03,26.85,0.31143,0.0,321.03,dry,dry,outside study,dry
+2001,390.65,13.8,0.25143,11.86,378.79,dry,middle,outside study,dry
+2002,197.83,2.03,0.11429,0.0,197.83,dry,dry,outside study,dry
+2003,401.04,0.02,0.09,32.22,368.82,middle,dry,outside study,dry
+2004,473.18,1.49,0.13571,14.53,458.65,middle,middle,outside study,middle
+2005,439.88,10.89,0.18143,0.02,439.86,middle,middle,outside study,middle
+2006,605.98,1.25,0.13571,0.19,605.79,wet,wet,outside study,wet
+2007,418.23,11.85,0.26286,2.28,415.95,middle,middle,outside study,middle
+2008,499.33,25.43,0.26857,0.21,499.12,middle,middle,outside study,middle
+2009,428.09,22.9,0.27857,1.9,426.19,middle,middle,outside study,middle
+2010,730.31,0.05,0.10571,0.13,730.18,wet,wet,outside study,wet
+2011,594.95,1.62,0.13286,0.0,594.95,wet,wet,outside study,wet
+2012,669.13,11.0,0.16714,0.11,669.02,wet,wet,outside study,wet
+2013,561.97,5.54,0.15286,20.4,541.57,wet,wet,outside study,wet
+2014,465.0,17.52,0.18286,0.01,464.99,middle,middle,outside study,middle
+2015,482.65,10.92,0.17,2.03,480.62,middle,middle,outside study,middle
+2016,711.86,1.42,0.12,0.16,711.7,wet,wet,unverified,wet
+2017,793.54,18.51,0.29571,0.0,793.54,wet,wet,high,wet
+2018,387.47,0.31,0.08571,0.05,387.42,dry,middle,low,dry
+2019,703.58,17.11,0.19,8.99,694.59,wet,wet,unverified,wet
+2020,836.01,25.72,0.20143,0.0,836.01,wet,wet,unverified,wet
+2021,429.81,43.93,0.42571,61.5,368.31,middle,dry,unverified,middle
+2022,785.93,0.09,0.09,0.31,785.62,wet,wet,unverified,wet
+2023,811.36,23.87,0.34714,176.22,635.14,wet,wet,high,wet
+2024,666.34,2.01,0.12857,0.0,666.34,wet,wet,outside study,wet
+2025,752.87,61.94,0.32143,16.34,736.53,wet,wet,outside study,wet

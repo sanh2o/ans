@@ -1,0 +1,13 @@
+year,era_label,ayanamsa_deg,shift_vs_2026_days,rohini_tropical_mmdd,rohini_doy,ai_nautapa_tmax_c,cmz_nautapa_tmax_c,hl_nautapa_tmax_c,ardra_tropical_mmdd,kerala_ardra_mm_day,kerala_ardra_wet_pct,hasta_tropical_mmdd,hathiya_belt_mm_day
+550,Varahamihira (Brihat Samhita),3.6716,-20.68,May 04,124,36.74,40.38,39.72,Jun 01,15.34,87.3,Sep 06,7.36
+1000,Medieval Siddhanta era,9.9241,-14.35,May 11,131,36.88,40.58,40.02,Jun 08,17.58,93.2,Sep 13,6.16
+1200,Late classical / Chola-Ganga era,12.7069,-11.54,May 13,133,36.94,40.65,40.15,Jun 10,17.93,93.7,Sep 15,5.72
+1500,Pre-Mughal agronomy,16.8857,-7.35,May 18,138,37.11,40.79,40.39,Jun 15,18.85,93.9,Sep 20,4.66
+1650,Ghagh-Bhadli oral proverb era,18.9772,-5.25,May 20,140,37.13,40.79,40.42,Jun 17,19.43,93.8,Sep 22,4.45
+1800,Early colonial gazetteers,21.07,-3.16,May 22,142,37.11,40.73,40.4,Jun 19,19.87,93.8,Sep 24,4.05
+1901,Start of IMD 0.25 deg grid,22.48,-1.74,May 23,143,37.1,40.7,40.39,Jun 20,20.1,93.7,Sep 25,3.85
+1951,Start of IMD temperature grid,23.1782,-1.05,May 24,144,37.08,40.64,40.37,Jun 21,20.31,93.4,Sep 26,3.63
+2000,J2000 reference epoch,23.8626,-0.37,May 25,145,37.04,40.55,40.33,Jun 22,20.64,93.3,Sep 27,3.41
+2026,Present audit epoch,24.2258,0.0,May 25,145,37.04,40.55,40.33,Jun 22,20.64,93.3,Sep 27,3.41
+2200,Future (+174 yr),26.6577,2.43,May 27,147,36.92,40.35,40.22,Jun 24,20.93,93.3,Sep 29,3.06
+2500,Future (+474 yr),30.8549,6.59,Jun 01,152,36.47,39.63,39.8,Jun 29,20.82,93.5,Oct 04,2.26

@@ -1,0 +1,196 @@
+{
+  "claims": [
+    {
+      "claim_id": "C0-EPHEM-001",
+      "group": "C0",
+      "title": "Independent NASA/JPL Horizons DE441 ephemeris validation",
+      "statement_plain": "Across 681 topocentric solar checkpoints in 2026 at Konark (19.8876 N, 86.0945 E), Swiss Ephemeris matches NASA/JPL Horizons DE441 to RMS 0.00023 deg (max 0.00045 deg), and the offline analytic browser model matches to RMS 0.0059 deg.",
+      "value": 0.00023,
+      "unit": "deg RMS",
+      "category": "validation",
+      "script": "scripts/01_fetch_horizons.py",
+      "data_file": "data/ephemeris_check.csv",
+      "steelman": "Guarantees that every shadow angle and timing error reflects physical geometry, not numerical approximation.",
+      "caveats": "Airless topocentric positions; atmospheric refraction (< 0.5 deg near horizon) affects only sunrise/sunset minutes."
+    },
+    {
+      "claim_id": "C1-BLACKOUT-002",
+      "group": "C1",
+      "title": "Tropical self-shadowing: 65-day summer blackout on South wheels, 179-day winter blackout on North wheels",
+      "statement_plain": "Because Konark (19.89 N) lies inside the tropics, a due-South vertical wheel receives ZERO direct sunlight all day for 65 consecutive days (2026-05-20 to 2026-07-23). Conversely, due-North wheels receive zero direct sunlight for 179 days across the winter half-year, and when sunlit in summer their shadows move clockwise\u2014reversing the guide's counter-clockwise reading rule.",
+      "value": 65,
+      "unit": "zero-sun days (South)",
+      "category": "geometry",
+      "script": "scripts/02_gnomonic_audit.py",
+      "data_file": "data/daily_summary_2026.csv",
+      "steelman": "Because Konark has 12 wheels on the South flank and 12 on the North flank, at least one flank catches sun on every clear day of the year\u2014provided the observer switches walls and reverses reading direction in summer.",
+      "caveats": "Assumes unobstructed flat horizon; nearby temple moldings and carvings shade grazing rays even further."
+    },
+    {
+      "claim_id": "C2-EQUINOX-003",
+      "group": "C2",
+      "title": "Steelman discovery: near equinox, a horizontal hub stick stays within +/-7.0 min of solar time all day",
+      "statement_plain": "Because Konark is near the equator (cos 19.89 deg = 0.9403), a simple perpendicular hub stick on 20 March 2026 stays within +/-7.24 minutes of Local Apparent Solar Time across the entire 12-hour sunlit day\u2014explaining why spring/autumn visitors find the guide trick surprisingly close.",
+      "value": 7.24,
+      "unit": "min max abs err (equinox)",
+      "category": "steelman",
+      "script": "scripts/02_gnomonic_audit.py",
+      "data_file": "data/seasonal_profiles_2026.csv",
+      "steelman": "Hasty critics who apply the horizontal-dial formula (sin phi = 0.340) miss why a perpendicular stick on a low-latitude vertical wall actually works remarkably well near the equinoxes.",
+      "caveats": "Applies to Local Apparent Solar Time; IST clock offset on Mar 20 still shifts readings by -6.8 min at noon."
+    },
+    {
+      "claim_id": "C2-WINTER-004",
+      "group": "C2",
+      "title": "Winter declination drift: horizontal stick errs up to 38.36 min vs. solar time (Dec 21)",
+      "statement_plain": "During peak winter tourist season (21 Dec 2026, dec = -23.44 deg), the guide's horizontal stick drifts up to 38.2 min from Local Apparent Solar Time during 08:00-16:00 (and up to 38.36 min near sunrise/sunset). Across all sunlit 08:00-16:00 epochs of 2026, RMS error vs. solar time is 15.98 min, and only 28.4% of readings fall within the claimed +/-3 min bead precision.",
+      "value": 38.36,
+      "unit": "min max abs err (Dec 21)",
+      "category": "error",
+      "script": "scripts/02_gnomonic_audit.py",
+      "data_file": "data/daily_summary_2026.csv",
+      "steelman": "At exact local solar noon (12:00 LAST), the shadow always drops straight down regardless of declination\u2014so a noon check hides the morning/afternoon distortion.",
+      "caveats": "Evaluated on a true due-South wall; wall azimuth tilt shifts the timing asymmetrically."
+    },
+    {
+      "claim_id": "C3-IST-005",
+      "group": "C3",
+      "title": "IST watch offset: solar noon swings 30.6 min earlier than 12:00 IST (combined RMS error 23.93 min)",
+      "statement_plain": "Konark (86.0945 E) lies 3.59 deg east of the IST meridian (82.5 E, -14.38 min). Combined with the Equation of Time, local solar noon occurs between 11:29 IST (2026-11-03, -30.8 min) and 12:00 IST (2026-02-11, -0.2 min). Against an uncorrected IST watch in 08:00-16:00, the horizontal stick has RMS error 23.93 min (max 61.43 min; only 5.2% within +/-3 min).",
+      "value": 23.93,
+      "unit": "min RMS vs IST",
+      "category": "error",
+      "script": "scripts/02_gnomonic_audit.py",
+      "data_file": "data/daily_summary_2026.csv",
+      "steelman": "Ancient Indian timekeeping used Local Apparent Solar Time, not modern IST\u2014so the 14.4 min longitude shift is a modern civil-clock convention, not a flaw of the 13th-century wheel.",
+      "caveats": "Tour guides nonetheless compare raw dial readings directly against visitors' IST smartphones."
+    },
+    {
+      "claim_id": "C4-POLAR-006",
+      "group": "C4",
+      "title": "True polar-aligned gnomon (-19.89 deg downward tilt) slashes seasonal drift to +/-7.0 min year-round",
+      "statement_plain": "Tilting the stick downward by 19.89 deg below horizontal (pointing at the South Celestial Pole) obeys tan(theta) = cos(19.89 deg) * tan(H) = 0.9403 * tan(H), eliminating seasonal declination drift completely: across every sunlit minute of 2026, error vs. solar time never exceeds +/-7.04 min (08:00-16:00 RMS = 5.33 min; 23.5% within +/-3 min). Yet no carved hub socket at Konark is angled at 19.89 deg, and guides hold sticks horizontally.",
+      "value": 7.04,
+      "unit": "min max abs err (polar)",
+      "category": "geometry",
+      "script": "scripts/02_gnomonic_audit.py",
+      "data_file": "data/daily_summary_2026.csv",
+      "steelman": "Proves that Konark's low latitude makes a vertical wall surprisingly close to an equatorial dial\u2014if one deliberately tilts a long gnomon downward by 19.89 deg.",
+      "caveats": "Even an ideal polar gnomon still exceeds +/-3 min bead precision for 58%+ of core hours and still experiences the 65-day summer south-wall blackout."
+    },
+    {
+      "claim_id": "C5-REACH-007",
+      "group": "C5",
+      "title": "Axle shadow reach & penumbra blur physically prevent reading the 30 rim beads with a finger",
+      "statement_plain": "Each wheel has diameter 2.97 m (R = 1.486 m), making each of the 30 rim beads 1.94 cm wide (3 min). On winter solstice noon (21 Dec), the carved ~0.30 m axle casts a shadow only 0.323 m long (22% of the way to the rim); reaching the beads requires a 1.401 m stick\u2014at which ray distance the 0.533 deg solar disc blurs the shadow edge across 1.9 cm (98% of an entire 3-min bead) before counting finger thickness (~1.5-2.0 cm).",
+      "value": 1.401,
+      "unit": "m stick needed (Dec 21 noon)",
+      "category": "physics",
+      "script": "scripts/02_gnomonic_audit.py",
+      "data_file": "data/daily_summary_2026.csv",
+      "steelman": "Guides visually extrapolate the short shadow ray outward toward the rim with their eyes rather than waiting for the tip shadow to touch the beads\u2014which works for rough ~15-30 min estimates but cannot resolve single 1.94 cm beads.",
+      "caveats": "Evaluated for the 9 ft 9 in wheel diameter documented by Debala Mitra (ASI)."
+    },
+    {
+      "claim_id": "C6-AZIMUTH-008",
+      "group": "C6",
+      "title": "Wall azimuth sensitivity: +/-5 deg wall tilt shifts core RMS only modestly (15.98 to 17.85 min)",
+      "statement_plain": "Sweeping plinth wall azimuth from -5 deg to +5 deg off true East-West shows core-hour RMS error vs. solar time stays 15.98 min at 0 deg and shifts only modestly to 16.06-16.06 min at +/-1 deg and 17.83-17.85 min at +/-5 deg\u2014confirming that seasonal declination and IST offset dominate over minor temple-alignment deviations.",
+      "value": 15.98,
+      "unit": "min RMS (0 deg wall)",
+      "category": "sensitivity",
+      "script": "scripts/02_gnomonic_audit.py",
+      "data_file": "data/azimuth_sensitivity.csv",
+      "steelman": "Even if Konark's builders aligned the chariot plinth to within 0.5 deg of true East-West, the physical bounds C1-C5 remain unchanged.",
+      "caveats": "Wall azimuth can be checked on site using the field protocol in research/field-protocol.md."
+    }
+  ],
+  "summary": {
+    "site": {
+      "lat": 19.8876,
+      "lon": 86.0945,
+      "wheel_diam_m": 2.9718,
+      "wheel_r_m": 1.4859,
+      "bead_cm": 1.95
+    },
+    "ephemeris": {
+      "generated_utc": "2026-12-08T01:30:52+00:00",
+      "site": {
+        "name": "Konark Sun Temple",
+        "lat_deg": 19.8876,
+        "lon_deg": 86.0945,
+        "elev_m": 10.0
+      },
+      "horizons_noon_url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%2710%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%2786.0945%2C19.8876%2C0.01%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&START_TIME=%272026-01-01+06%3A15%27&STOP_TIME=%272026-12-31+06%3A16%27&STEP_SIZE=%271+d%27&QUANTITIES=%274%27&ANG_FORMAT=%27DEG%27&APPARENT=%27AIRLESS%27&CSV_FORMAT=%27YES%27&OBJ_DATA=%27NO%27&EXTRA_PREC=%27YES%27",
+      "horizons_noon_sha256": "6dc6820448e7ef2e6a92f8ce89c03c05a6738d53436b3e56531263beba20df8b",
+      "horizons_season_urls": {
+        "vernal_equinox": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%2710%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%2786.0945%2C19.8876%2C0.01%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&START_TIME=%272026-03-20+00%3A00%27&STOP_TIME=%272026-03-20+13%3A00%27&STEP_SIZE=%2710+m%27&QUANTITIES=%274%27&ANG_FORMAT=%27DEG%27&APPARENT=%27AIRLESS%27&CSV_FORMAT=%27YES%27&OBJ_DATA=%27NO%27&EXTRA_PREC=%27YES%27",
+        "summer_solstice": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%2710%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%2786.0945%2C19.8876%2C0.01%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&START_TIME=%272026-06-21+00%3A00%27&STOP_TIME=%272026-06-21+13%3A00%27&STEP_SIZE=%2710+m%27&QUANTITIES=%274%27&ANG_FORMAT=%27DEG%27&APPARENT=%27AIRLESS%27&CSV_FORMAT=%27YES%27&OBJ_DATA=%27NO%27&EXTRA_PREC=%27YES%27",
+        "autumnal_equinox": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%2710%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%2786.0945%2C19.8876%2C0.01%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&START_TIME=%272026-09-23+00%3A00%27&STOP_TIME=%272026-09-23+13%3A00%27&STEP_SIZE=%2710+m%27&QUANTITIES=%274%27&ANG_FORMAT=%27DEG%27&APPARENT=%27AIRLESS%27&CSV_FORMAT=%27YES%27&OBJ_DATA=%27NO%27&EXTRA_PREC=%27YES%27",
+        "winter_solstice": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%2710%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%2786.0945%2C19.8876%2C0.01%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&START_TIME=%272026-12-21+00%3A00%27&STOP_TIME=%272026-12-21+13%3A00%27&STEP_SIZE=%2710+m%27&QUANTITIES=%274%27&ANG_FORMAT=%27DEG%27&APPARENT=%27AIRLESS%27&CSV_FORMAT=%27YES%27&OBJ_DATA=%27NO%27&EXTRA_PREC=%27YES%27"
+      },
+      "horizons_seasons_sha256": "f6d67e7c32d589645ec0a18f6373b0ae30851db9a0d7d42fb1491f1273f6215d",
+      "validation_checkpoints": 681,
+      "swisseph_vs_jpl_rms_deg": 0.00023,
+      "swisseph_vs_jpl_max_deg": 0.00045,
+      "analytic_vs_jpl_rms_deg": 0.0059,
+      "analytic_vs_jpl_max_deg": 0.01097
+    },
+    "blackout": {
+      "south_days": 65,
+      "south_first": "2026-05-20",
+      "south_last": "2026-07-23",
+      "north_days": 179
+    },
+    "errors_core_08_16": {
+      "perp_last_rms": 15.98,
+      "perp_last_max": 38.25,
+      "perp_last_pct_3min": 28.4,
+      "perp_ist_rms": 23.93,
+      "perp_ist_max": 61.43,
+      "perp_ist_pct_3min": 5.2,
+      "perp_ist_pct_15min": 47.6,
+      "polar_last_rms": 5.33,
+      "polar_last_max_all": 7.04,
+      "polar_last_pct_3min": 23.5
+    },
+    "noon_ist_swing": {
+      "min_offset_min": -30.83,
+      "min_date": "2026-11-03",
+      "max_offset_min": -0.2,
+      "max_date": "2026-02-11"
+    },
+    "dec21": {
+      "doy": 355,
+      "date": "2026-12-21",
+      "dec_deg": -23.438,
+      "eot_min": 2.05,
+      "solar_noon_ist_min": 703.57,
+      "noon_ist_minus_12_min": -16.43,
+      "south_sunlit_hrs": 10.83,
+      "north_sunlit_hrs": 0.0,
+      "south_max_abs_err_last_min": 38.36,
+      "south_max_abs_err_ist_min": 54.7,
+      "south_polar_max_abs_err_last_min": 7.04,
+      "noon_min_stick_m": 1.401,
+      "noon_axle_reach_m": 0.323,
+      "noon_penumbra_cm": 1.9
+    },
+    "mar20": {
+      "doy": 79,
+      "date": "2026-03-20",
+      "dec_deg": -0.138,
+      "eot_min": -7.5,
+      "solar_noon_ist_min": 713.13,
+      "noon_ist_minus_12_min": -6.87,
+      "south_sunlit_hrs": 12.0,
+      "north_sunlit_hrs": 0.0,
+      "south_max_abs_err_last_min": 7.24,
+      "south_max_abs_err_ist_min": 14.05,
+      "south_polar_max_abs_err_last_min": 7.04,
+      "noon_min_stick_m": 0.542,
+      "noon_axle_reach_m": 0.836,
+      "noon_penumbra_cm": 1.47
+    }
+  }
+}

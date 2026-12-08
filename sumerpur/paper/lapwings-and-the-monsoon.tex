@@ -1,0 +1,74 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,graphicx,booktabs,amsmath,xcolor}
+\usepackage[margin=24mm,top=21mm,bottom=22mm]{geometry}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Lapwing nest height and monsoon rainfall at Sumerpur, Rajasthan}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\sub}[1]{\par\smallskip{\large\bfseries #1}\par}
+\newcommand{\figcap}[1]{\par{\small #1}\par}
+\begin{document}
+{\small ANS FIELD STUDIES \hfill RESEARCH NOTE \enspace / \enspace 5 DECEMBER 2026}\par
+\vspace{8pt}
+{\LARGE\bfseries Lapwing nest height and monsoon rainfall\\ at Sumerpur, Rajasthan\par}
+{\large A retrospective audit of a traditional forecast}\par
+\sub{Abstract}
+Farmers in southwestern Rajasthan read the elevation of red-wattled lapwing nests as an indication of coming rain. We revisited three recoverable examples from an eight-season field study and compared its accounts with daily rainfall from two grids and a public gauge archive. Both grids rank 2023 wettest and 2018 driest among the three cases. All three match the traditional rule when seasons are classified against NASA POWER historical thirds. Only the April 2023 case has a nest-height observation clearly dated before June. The India Meteorological Department (IMD) grid gives 203~mm against 200~mm reported for a 2018 interval. For a July 2023 nest, moving the start to the first full day after observation changes the IMD total from 192 to 95~mm and the POWER classification from middle to dry. Over 25 retrospective seasons a trailing ten-year rainfall mean had a mean absolute error of 131~mm, providing a measurable reference for a prospective test. The public evidence supports directional agreement in selected cases. Estimating the additional predictive value of the birds requires a dated record of observations across seasons, including misses.
+\sub{1 \quad Which prediction can be tested?}
+The red-wattled lapwing (\emph{Vanellus indicus}) often nests on the ground. In accounts documented among Bhil and Garasiya communities, high nesting sites relative to surrounding fields can signal a wet season, while nests on low ground or dry beds can signal limited or delayed rain \cite{field}. The practice includes finer distinctions involving timing and other features. Here the predictor is \emph{relative site elevation}; the primary outcome is total rainfall from 1 June to 30 September at Sumerpur. Fixing these choices prevents an observation about a July nest from being scored against rain that already fell in June. Delayed onset and seasonal total are distinct outcomes.
+ 
+Bhardwaj and colleagues already investigated this tradition in detail. They interviewed 200 people in Sirohi (66), Pali (68) and Udaipur (66), and described eight nesting seasons, 2016--2023, at a 46-ha research farm at Sumerpur \cite{field}. Interview responses document the content and reach of the practice. Multiple reports of the same monsoon share the same seasonal outcome. Our contribution is a reproducible comparison of the publicly recoverable cases with rainfall archives, a test of sensitivity to dates, and a weather-only benchmark. We make no claim to priority for the tradition or its scientific study.
+\newpage
+\sub{2 \quad Data and evidence selection}
+We used the reported field-site coordinates ($25.1526^\circ$N, $73.0823^\circ$E). Daily NASA POWER corrected precipitation and surface soil wetness cover 1981--2025 (16,436 days). POWER meteorology derives from MERRA-2 with a native meteorological grid spacing of $0.5^\circ$ latitude by $0.625^\circ$ longitude \cite{power}. We extracted rainfall from the nearest centre of the IMD $0.25^\circ$ gauge-interpolated grid, $25.25^\circ$N, $73.00^\circ$E, for all 2,922 dates in the field-study period \cite{imd}. Both series are complete. Spatial averaging and reporting-day conventions can give different storm totals. Agreement between products provides a cross-check; shared observations are possible.
+ 
+We coded only year-specific nest elevations traceable to the article or its society summary \cite{field,ams}. The article's Table~2 cells and an original time-stamped nest ledger were unavailable for independent inspection. The five uncoded years retain their rainfall observations. Photographs of egg clutches alone cannot establish height or forecast issue date. The 2017 summary gives higher sites on average and 797.5~mm of rainfall with an unspecified accumulation window. The 2018 account describes low sites in a season with twelve farm nests and observations spanning April--September. For April 2023 the authors describe five elevated sites, 45--60~cm above surrounding land. These five observations share one seasonal outcome.
+
+\begin{center}\includegraphics[width=.97\linewidth]{seasonal.pdf}\end{center}
+\figcap{\textbf{Figure 1.} Complete June--September totals on two grids. Labels below the years are published nesting directions recoverable for this audit. A dash indicates unavailable height evidence.}
+\sub{3 \quad Seasonal agreement}
+For each calendar window we classified POWER totals below the lower third of 1981--2010 as dry and above the upper third as wet. We used linear interpolation between empirical order statistics. Full-season cutoffs were 397.6 and 505.4~mm. For 2017, 2018 and 2023, POWER measured 793.5, 387.5 and 811.4~mm. IMD measured 788.2, 279.6 and 1,137.0~mm. The two high-site years were wet and the low-site year dry on POWER. The low year cleared the dry boundary by only 10.1~mm. Shifting the historical period to 1986--2015 gave cutoffs of 412.5 and 538.9~mm and preserved the three labels. These thresholds are product-specific. Six of the eight study seasons fell in POWER's wet third, one in the middle and one in the dry third. Selection of narratively salient examples and uncertain observation dates preclude an accuracy estimate.
+\newpage
+\sub{4 \quad What the dates and the gauge change}
+The Rajasthan surface-water archive contains 939 records labelled Sumerpur in the two source files. The supplied coordinates place the gauge about 0.21~km from the field site, but the district and tehsil fields say Jaipur and Sambher \cite{gauge}. Its identity relative to the authors' instrument is unresolved. Many dates have no record, and some have multiple readings. We tabulated the sum of daily minima and of daily maxima over filed dates, treating values on the same date as alternatives. The resulting ranges measure disagreement in filed records. Missing days have unknown totals.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}\toprule
+Window & Article & IMD & POWER & Filed gauge & Dates filed\\
+ & mm & mm & mm & mm & count\\ \midrule
+27 June--21 Aug 2018 & 200 & 202.9 & 287.3 & 234 & 16/56\\
+17--19 June 2023 & 625 & 585.6 & 176.2 & 472--556 & 3/3\\
+10 July--10 Sept 2023 & 67$^*$ & 191.8 & 272.1 & 195--196 & 12/63\\
+17 July--10 Sept 2023 & --- & 95.4 & 230.8 & 75 & 9/56\\\bottomrule
+\end{tabular}
+\end{center}
+\figcap{\textbf{Table 1.} Inclusive source-date windows. $^*$The paper associates 67~mm with 10 July--10 September in the text and with rain following a 16 July observation in the figure caption. The final row is our strictly subsequent comparison.}
+In 2018 the nearest IMD cell reproduces the published 56-day total to within 3~mm. For this interval POWER falls in its middle historical third, although the full season was dry. The traditional interpretation therefore depends in part on which outcome a forecast is meant to cover.
+
+In June 2023 the three-day Biparjoy episode accounts for 51.5\% of IMD seasonal rainfall and 21.7\% of POWER seasonal rainfall. The gauge has entries of 276~mm at 08:00 and 192~mm at 08:30 on 19 June. On the 17th and 18th, paired entries agree at 10 and 270~mm respectively. Product resolution and day boundaries complicate comparison to an on-farm storm measurement. Removing 17--19 June from \emph{every} POWER reference season and the 2023 season leaves 635.1~mm in 2023, above the revised wet cutoff of 504.6~mm. This calendar-date sensitivity leaves open the cyclone's broader effects.
+
+For the later nest, 96.4~mm of IMD rainfall falls within 10--16 July, before or on the observation date. Starting on 17 July changes the POWER category from middle to dry against the corresponding historical dates. A within-season reading may respond to standing water, exposed ground or recent rainfall. A valid update must specify the observation time and its future target.
+\newpage
+\sub{5 \quad A benchmark for incremental forecast skill}
+We compared three retrospective forecasts of POWER June--September rainfall for 2001--2025. For each test year the training series began in 1981 and ended in the preceding year. The forecasts were the mean of all earlier seasons, the mean of the last ten, and a two-feature ridge regression using May rainfall and mean surface soil wetness for 25--31 May. Training-set means and population standard deviations standardized both features. The model minimized summed squared error plus the squared standardized coefficients (penalty 1), with an unpenalized intercept and a lower prediction bound of zero. The first fit had 20 seasons. The nominal issue boundary is the start of June in the POWER UTC calendar. Finalized reanalysis values need not have been available at that time in India.
+ 
+\begin{center}\includegraphics[width=.96\linewidth]{hindcasts.pdf}\end{center}
+\figcap{\textbf{Figure 2.} Seasonal POWER outcome and three rolling forecasts in mm. All predictors and training outcomes precede the target window.}
+Mean absolute errors were 149.7~mm (all prior seasons), 130.7~mm (last ten), and 151.3~mm (May weather). The ridge model beat the expanding mean in 10 of 25 years. Its mean signed error was $-106.2$~mm. For ridge minus expanding-mean absolute error, the paired average difference was $+1.6$~mm. A circular moving-block bootstrap of the paired annual errors (length 3, 10,000 draws, seed 20261205) yielded a descriptive 95\% percentile interval of $[-6.9,9.1]$~mm. This interval conditions on the fitted error series. This short retrospective comparison cannot rank methods for future decades. With only three recoverable nest directions we could not fit and evaluate a bird-augmented forecast on independent seasons.
+\sub{6 \quad A decisive field test}
+Before the rains, survey fixed plots and record each occupied site's elevation relative to sampled available ground in the same habitat. Keep effort logs for surveyed plots with no nests. Freeze one summary per site and year, the forecast issue time, a primary rain gauge and a June--September target. Compare a weather-only model with the same model plus the frozen nest measure on held-out years. Test whether heights add information after accounting for wetness, land use and flood exposure. Date any July update separately. Habitat choice could reflect substrate availability, flood avoidance or human disturbance; these data do not identify a mechanism.
+ 
+The accessible evidence supports the direction of the local reading in three selected seasons. It also identifies one April observation early enough to serve as a seasonal forecast candidate. The missing denominator of dated forecasts, especially dry seasons and failures, is the limiting measurement. A prospective series or release of the original dated ledger would enable a stronger test.
+\newpage
+\sub{Data, code and acknowledgments}
+The accompanying archive includes the three rainfall inputs used in the calculations (two local extracts and the POWER response), a year-by-year evidence ledger, executable Python analysis, both original figures, the offline browser app and a proposed field protocol. It includes retrieval details and checksums of the original IMD and Rajasthan files. The analysis can be rebuilt without internet access from the supplied inputs. Public data products and the original field authors are credited below. Community knowledge is attributed through the field study; no community members were interviewed for this reanalysis.
+
+This working manuscript and its analysis code were prepared with AI assistance. It reports a secondary analysis of published observations and public environmental data. Human authorship, independent checks of the primary-source interpretation and any required community consultation should be settled before journal or preprint deposit.
+\begin{thebibliography}{9}
+\bibitem{field} Bhardwaj, R. L., M. P. Verma, L. Vyas, A. Sharma, D. S. Jakhar, K. Choudhary, and J. Meena (2024). Red-Wattled Lapwing (\emph{Vanellus indicus}): A Traditional Rain Forecaster for Tribal Farmers of Southwestern Rajasthan. \emph{Weather, Climate, and Society}, 16, 541--554. \href{https://doi.org/10.1175/WCAS-D-23-0149.1}{doi:10.1175/WCAS-D-23-0149.1}.
+\bibitem{ams} American Meteorological Society (2024). Endangered Knowledge: Bird Nests Help Farmers Predict Rain in Rajasthan. \href{https://headlines.ametsoc.org/2024/08/30/endangered-knowledge-bird-nests-help-farmers-predict-rain-in-rajasthan/}{AMS account of the study}, 30 August.
+\bibitem{power} NASA POWER Project. \href{https://power.larc.nasa.gov/docs/methodology/data/sources_meteorology/}{Meteorological data sources}. Daily point product, corrected precipitation and surface soil wetness, 1981--2025. See source register for exact UTC query.
+\bibitem{imd} Pai, D. S., et al. (2014). Development of a new high spatial resolution ($0.25^\circ \times 0.25^\circ$) long period daily gridded rainfall data set over India and its comparison with existing data sets over the region. \emph{MAUSAM}, 65, 1--18. \href{https://www.imdpune.gov.in/cmpg/Griddata/Rainfall_25_Bin.html}{IMD daily rainfall data and file specification}.
+\bibitem{gauge} National Water Data Portal, Rajasthan Surface Water Department. \href{https://nwdp.nwic.gov.in/en/dataset/rainfall-rajasthan-sw-manual-daily}{Rainfall Rajasthan SW (Manual Daily)}. Sumerpur records in Rajasthan resources for 1991--2020 and 2021--2025.
+\end{thebibliography}
+\end{document}

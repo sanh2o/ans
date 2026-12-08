@@ -1,0 +1,15 @@
+{
+  "source": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/123173/188693",
+  "publisher": "Esri World Imagery and imagery contributors",
+  "tile_sha256": "47fa5a8e5132aba89b82a837478475ab07b3fb78d513339abef565ad43fa0303",
+  "pixel_coordinates": "x right/east, y down/south in 256 by 256 tile, approximate graphical readings",
+  "latitude_for_scale_deg": 10.784,
+  "zoom": 18,
+  "sphere_radius_m": 6378137,
+  "centre_px": [141,162],
+  "centre_stress_test_m": 3,
+  "axis_landmarks_px": [[20,97],[236,18]],
+  "axis_description": "Two points along the north enclosure band. Bearing rounded to 20 degrees north of east. Approximation for the main square only.",
+  "north_shrine_box_px": [127,100,153,125],
+  "box_description": "Conservative visual screening rectangle around the roof core. Pixel borders are analyst picks, not surveyed eaves or an altitude model. Adjacent walkways, platforms and projections are omitted."
+}

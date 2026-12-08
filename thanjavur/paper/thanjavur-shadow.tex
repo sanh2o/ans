@@ -1,0 +1,117 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,graphicx,booktabs,amsmath,xcolor}
+\usepackage[margin=24mm,top=22mm,bottom=22mm]{geometry}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Seasonal bounds on the noon shadow of the Brihadisvara vimana at Thanjavur}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\src}[2]{\href{#1}{#2}}
+\newcommand{\sub}[1]{\vspace{2pt}\textbf{#1}\par}
+\newcommand{\head}[1]{\section*{#1}}
+\begin{document}
+{\small RESEARCH NOTE \hfill PREPRINT DRAFT \enspace / \enspace 5 DECEMBER 2026}\par
+\vspace{9pt}
+{\LARGE\bfseries Seasonal bounds on the noon shadow of the\\ Brihadisvara vimana at Thanjavur\par}
+\vspace{7pt}
+\sub{Abstract}
+A recurring claim about the eleventh-century temple at Thanjavur holds that its tower casts no shadow on the ground at noon. We test a necessary geometric premise of a common explanation: that the apex projects inside the tower base throughout the year. At local solar transit on 21 December 2026 the centre-of-Sun ray through the apex intersects a level courtyard plane 40.7--44.9 m north of the tower centre across four published height values. The most distant corner of a centred 30 m square is 21.2 m away. Even the lowest height places the apex projection outside the square at 133 of the year's 365 transits, irrespective of building bearing. In contrast, the closest overhead passages occur on 18 April and 25 August. A nearby shrine occupies part of the winter ray corridor. Its elevation profile determines whether an identifiable apex feature reaches the paving. We release daily predictions, an independent ephemeris comparison, an archive-photo screen and a field test. These results resolve the year-round base-containment question and bound the remaining observational question.
+
+\head{1 \quad What would count as shadowless?}
+The \emph{vimana} is the tower above the main sanctum. The entrance gateways are separate structures. Jinimon and Kurup describe both a year-round absence of ground shadow and a minimal or indistinct shadow at certain times \cite{heritage}. These formulations have different consequences. We distinguish (i) the projected position of the apex within the square base, (ii) the first surface intercepted by its solar ray, and (iii) a contrast boundary a person can attribute to the tower in a photograph. A geometric counterexample decides (i). A site section and calibrated images can test (ii) and (iii).
+
+Geva and Mukherji previously simulated daylight in this very temple, principally to investigate interior illumination \cite{geva}. A public site-specific account already gives a winter distance near 41 m, places the zenith passages in May and July, and describes the apex projection in June as very short \cite{web}. A second public analysis already identifies the April/August season and a roughly 40 m winter projection \cite{prior}. We revisit those specific predictions. Our contribution is an annual, reproducible comparison across height definitions, an orientation-independent bound on the number of days, and a quantitative obstruction test. The priority search in the supplement covers selected English and Tamil web queries and bibliographic indexes. It establishes substantial prior work and cannot establish priority over all publications.
+
+\newpage
+\head{2 \quad Geometry, evidence and computation}
+We use the UNESCO property coordinates $10.784^\circ$ N, $79.132^\circ$ E for solar calculations \cite{coords}. The local map origin is separately estimated from the tower footprint. ICOMOS describes a 30 m square and 65 m tower in an enclosure about 240 m by 120 m \cite{icomos}. UNESCO reports 59.82 m above ground, its NHK material gives 61 m, and Jinimon and Kurup give about 66 m \cite{unesco,nhk,heritage}. We retain each value as a height above the model plane. Published descriptions do not all specify the same lower or upper landmark. Their spread is a sensitivity range. Each result assumes a centred apex, level datum and sunlight described by the centre of its disc.
+
+Let $\phi$ denote latitude, $\delta$ declination and $H$ apex height. At upper solar transit, the east displacement vanishes. The signed north displacement on the horizontal plane is
+\[
+ n=H\tan(\phi-\delta),\qquad a=90^\circ-|\phi-\delta|,
+\]
+where $a$ is the Sun's geometric elevation. For times away from transit, a unit vector toward the Sun in east--north--up coordinates $(s_E,s_N,s_U)$ gives the intersection $(-Hs_E/s_U,-Hs_N/s_U)$ when $s_U>0$. Each date is civil in India. We evaluate the US Naval Observatory algorithm \cite{usno} and iterate the equation of time at upper transit, starting at 12:00 IST. With east longitude $\lambda$ in degrees and equation of time $E$ in minutes, transit is $720+330-4\lambda-E$ minutes after local midnight. Four fixed-point steps suffice at the reported precision.
+
+For a square of side $B$, any centred point at radius $r\le B/2$ is inside at every bearing. Every point with $r>B/\sqrt{2}$ is outside at every bearing. Intermediate points need a measured bearing. The image-based orientation estimate places the long building axis about $20^\circ$ north of east. A meridian ray then crosses the square edge at $15/\cos20^\circ=15.96$ m. The orientation-independent test is our primary endpoint. Even the 40.68 m winter result would require a square at least 57.5 m wide to contain the point at any favourable bearing.
+
+\sub{Independent astronomical check}
+NASA/JPL Horizons supplied 365 airless topocentric Sun azimuths and elevations at 06:40 UTC (12:10 IST), using DE441 at the same coordinates \cite{jpl}. This fixed clock time exercises both horizontal coordinates. We converted each pair to a ground intersection at $H=61$ m and compared it with the USNO model at that same instant. The root-mean-square horizontal separation was 0.0065 m and the maximum was 0.011 m. These are agreements between models. Errors in real-world height, centre, local relief and image registration can exceed them by orders of magnitude. As a separate timing check, an independently published city table gives 12:11 IST and $55.8^\circ$ for 21 December \cite{time}.
+
+\begin{center}\includegraphics[width=.94\linewidth]{plan.pdf}\end{center}
+{\small\textbf{Plan view.} Selected features and baseline solstice projections. The shrine mark is a bounding rectangle around the visible core. Positions use a local metric grid.}\par
+
+\newpage
+\head{3 \quad The annual envelope}
+\begin{center}
+\includegraphics[width=.97\linewidth]{annual.pdf}
+\end{center}
+{\small\textbf{Figure 1.} Signed solar-noon intersection on a level plane. The line uses 61 m. The orange envelope spans the published height scenarios. The green band is the inscribed-circle criterion, $\pm15$ m. The zone outside this band includes both bearing-dependent and necessarily exterior points.}\par
+
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+2026 date & Noon IST & Solar elevation & North, 61 m & North, 66 m\\\midrule
+20 March &12:21&79.09$^\circ$& 11.76 m& 12.72 m\\
+18 April &12:13&89.93$^\circ$& $-0.07$ m& $-0.08$ m\\
+21 June &12:15&77.35$^\circ$& $-13.69$ m& $-14.82$ m\\
+25 August &12:16&89.94$^\circ$& 0.06 m& 0.07 m\\
+23 September &12:06&79.11$^\circ$& 11.73 m& 12.69 m\\
+21 December &12:11&55.78$^\circ$& 41.48 m& 44.88 m\\\bottomrule
+\end{tabular}\end{center}
+{\small\textbf{Table 1.} Date-specific transit samples, rounded for display. Negative is south. The Sun crosses the site's declination between discrete local transits. Thus the nearest transit need not have an exactly vertical solar-centre ray.}\par
+
+At 61 m the projected apex is within 1 m of the centre on 16--20 April and 23--27 August. These periods are consistent with the Astronomical Society of India's regional zero-shadow-day listing \cite{asi}. At the equinox the theoretical displacement is about $61\tan(10.784^\circ)=11.6$ m north. In June the Sun culminates north of the tower and the apex projects south. These predictions distinguish an overhead Sun from a high Sun that still projects the apex somewhere within a broad base.
+
+\begin{center}\small
+\begin{tabular}{rrrrr}\toprule
+Height (m)& Always inside$^*$& Bearing-sensitive& Always outside$^*$& Outside at $20^\circ$\\\midrule
+59.82&204&28&133&157\\61&202&28&135&159\\65&198&26&141&163\\66&196&26&143&165\\\bottomrule
+\end{tabular}\end{center}
+{\small\textbf{Table 2.} Number of dates at local transit. $^*$``Always'' is over all square bearings on that particular date. At 59.82 m the necessarily exterior intervals run from 1 January through 25 February and from 16 October through 31 December, inclusive.}\par
+
+\newpage
+\head{4 \quad Which surface receives the winter ray?}
+A published temple plan shows the subsidiary shrine beside the main tower \cite{plan,pichard}. We examined a north-up Esri World Imagery tile for current-image layout, with acquisition date unspecified \cite{esri}. The layer is used only for plan interpretation. On the native 256-pixel tile at zoom 18, the estimated ground centre is $(141,162)$ pixels; the visible northern shrine core is screened by a rectangle from $(127,100)$ to $(153,125)$. A Web Mercator pixel spans approximately $2\pi R\cos\phi/(256\,2^{18})=0.587$ m on the ground, using $R=6{,}378{,}137$ m. At the baseline height, the winter endpoint falls near $(141,91)$, on apparently open space beyond the small shrine. A top-down endpoint alone cannot identify the first receiving surface.
+
+\begin{center}\includegraphics[width=.95\linewidth]{section.pdf}\end{center}
+{\small\textbf{Figure 2.} Section along the northward solar-centre ray on 21 December. The marked interval records horizontal extent only. The vertical guides carry no assumption about roof height.}\par
+
+At distance $d$ north along the ray, its height is $z(d)=H-d\tan a$. The shrine core spans roughly 22--36 m north. At its far screening plane (36.37 m) the centre ray passes 6.3--12.5 m above courtyard datum across height scenarios, or 7.5 m at the baseline. At its near plane (21.70 m), it passes 27.9--34.1 m above datum. A roof profile below the line throughout this interval clears the ray there. A roof reaching the ray at the same horizontal position intercepts it. The full path also includes the tower's upper tiers, adjacent platforms and any other obstructions. A nearby shrine's own shade could merge with the tower shadow on paving.
+
+\sub{Uncertainty relevant to a photograph}
+Moving the assumed centre 3 m along the meridian shifts the inferred clearance at a fixed map position by about $3\tan55.78^\circ=4.4$ m. This is a stress test, not a statistical interval. A 2 m raised horizontal receiver shortens the baseline winter projection by 1.36 m. Taking a solar angular radius of about $0.27^\circ$, replacing the centre ray by a limb ray changes its plane endpoint by approximately $H\sec^2(\phi-\delta)\,0.27\pi/180=0.42$ m at 61 m. A slender finial can produce faint penumbra. At 12:00 IST on 21 December the point also lies 3.38 m west of the noon meridian. Accurate timing and an independently surveyed apex centre matter more here than further precision in the ephemeris.
+
+\newpage
+\head{5 \quad Observation, interpretation and replication}
+\sub{What the archive establishes}
+We searched the nearest 500 geotagged Wikimedia Commons files returned within 450 m of the complex. In the frozen response, 427 had an ISO-like original date and clock time. For a permissive screen, we assumed the camera clock was in IST, required the stated time to be within 15 minutes of calculated transit and required the baseline noon displacement to exceed 21.214 m north. One file passed: \emph{Tanjore 28.jpg}, 3 February 2023 at 12:15:25, about 11.8 minutes before transit \cite{photo}. The image shows the tower and a foreground shrine. Its frame omits the predicted pavement endpoint. This leaves zero qualifying direct measurements in this bounded search. Missing coordinates, timezone uncertainty, incomplete metadata, archive ranking and the directional framing of tourist photographs all limit its coverage.
+
+\sub{A discriminating field test}
+For 21 December 2026, set a time-synchronised camera at an accessible oblique viewpoint facing the northern courtyard. Record a wide sequence around 12:11 IST, ideally from 12:01 to 12:21, keeping the projected region, the small shrine and identifiable paving joints in frame. Record an independent time reference, original files and cloud state. Locate the tower's ground centre from fixed survey points; measure at least four non-collinear points on the paving and at least one independent check point to rectify the ground plane. Record heights along the northern roof section relative to that same datum. A surveyed vertical reference with its own shadow can independently check solar direction, scale and clock.
+
+Before inspecting the images, predict east/north positions at the actual exposure times and a tolerance from centre, height, ground-control residual, image annotation and solar-disc width. Record the observed receiver as paving, platform, shrine or unresolved. For an identified edge report its observed minus predicted position and uncertainty. Use repeated frames to distinguish a moving shadow from permanent dark stone, and two camera positions to test attribution. Cloudy or occluded views are indeterminate. The field protocol in the supplement specifies a second visit close to overhead Sun as a comparison.
+
+\sub{Conclusion}
+A centred 30 m square cannot contain the winter apex projection under any published height scenario tested. In spring and late summer the Sun approaches the zenith and the point nearly coincides with the tower centre. The taper and broad base can therefore help a visitor perceive a short shadow on some dates. A full silhouette is the union of projections from all exposed tower elements; even with the apex inside, a vertical wall on a base edge can project beyond it. These data support a seasonal geometric explanation. Establishing where a distinct finial shadow can be seen calls for a measured roof profile or a calibrated sequence that covers the predicted ground patch. Architectural intention and the historical origin of the tradition remain separate questions.
+
+\sub{Availability and preparation}
+The accompanying ANS package supplies the shared browser/Node model, daily CSVs, raw JPL ephemeris, plan picks, archive metadata, figure scripts and a photographic protocol. AI assistance was used for literature retrieval, software, figure generation and drafting. All reported measurements of image position are approximate analyst selections. No on-site observations were collected for this work.
+
+\newpage
+\begin{thebibliography}{99}\small
+\bibitem{heritage} P. Jinimon and Bipin Kurup S. R. Shadowless Marvel: The Architectural Wonder of Tanjavur Brihadeeswara Temple. \emph{Heritage: Journal of Multidisciplinary Studies in Archaeology} 10 (2022--23), 385--393. \src{https://heritageuniversityofkerala.com/JournalPDF/Volume10/24.pdf}{Full text}, especially pp. 392--393.
+\bibitem{geva} A. Geva and A. Mukherji (2007). A Study of Light/Darkness in Sacred Settings: Digital Simulations. \emph{International Journal of Architectural Computing} 5(3), 507--521. \src{https://doi.org/10.1260/147807707782581756}{doi:10.1260/147807707782581756}.
+\bibitem{web} Brihadeeswara.com. The Shadow Myth, Explained. Site-specific web account, updated 8 May 2026. \src{https://www.brihadeeswara.com/architecture/shadow-mystery}{Article}.
+\bibitem{prior} ProperPandit. Konark Magnet, Thanjavur Shadow, Lepakshi Pillar: Checked. Public fact-check, Thanjavur section. \src{https://www.properpandit.com/blog/temple-myths-konark-thanjavur-lepakshi-fact-check}{Article}.
+\bibitem{coords} UNESCO World Heritage Centre. Great Living Chola Temples, periodic reporting, third cycle, component 250--001. \src{https://whc.unesco.org/document/216408}{Site coordinates}.
+\bibitem{icomos} ICOMOS (2004). Chola Temples (India), evaluation no. 250 bis, printed p. 55. \src{https://www.icomos.org/images/DOCUMENTS/World_Heritage/Volumes_Evaluation/EN_Volume_d\%C3\%A9valuation_2004_COMPLET.pdf\#page=62}{Advisory body evaluation}.
+\bibitem{unesco} UNESCO World Heritage Centre. Great Living Chola Temples, description of the Thanjavur component. \src{https://whc.unesco.org/en/list/250/}{World Heritage List}.
+\bibitem{nhk} UNESCO/NHK. Great Living Chola Temples. \src{https://whc.unesco.org/en/documents/122141}{Film description}.
+\bibitem{usno} US Naval Observatory, Astronomical Applications Department. \src{https://aa.usno.navy.mil/faq/sun_approx}{Computing Approximate Solar Coordinates}.
+\bibitem{jpl} NASA Jet Propulsion Laboratory, Solar System Dynamics. \src{https://ssd.jpl.nasa.gov/horizons/}{Horizons System}, observer tables for the Sun, DE441, 2026. Query and returned header archived with the data.
+\bibitem{time} Time and Date AS. \src{https://www.timeanddate.com/sun/india/thanjavur?month=12&year=2026}{Sunrise and sunset times in Thanjavur, December 2026}. Times reported to the minute.
+\bibitem{asi} Astronomical Society of India, Public Outreach and Education Committee. \src{https://astron-soc.in/outreach/activities/zero-shadow-day/}{Zero Shadow Day}. Regional grouping including Thanjavur.
+\bibitem{plan} K. Lakhwan. The Hindu Temple Architectural Style. Consortium for Educational Communication, art curriculum module, PDF p. 17. \src{https://cec.nic.in/webpath/curriculum/Module/FART/Paper27/11/downloads/script.pdf}{Plan and view}.
+\bibitem{pichard} P. Pichard (1995). \emph{Tanjavur Brhadisvara: An Architectural Study}. Indira Gandhi National Centre for the Arts. \src{https://ignca.gov.in/7350-2/}{Publisher's excerpts}.
+\bibitem{esri} Esri and World Imagery contributors. \src{https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/123173/188693}{World Imagery tile, zoom 18, row 123173, column 188693}. Accessed 5 December 2026. Pixel picks and SHA-256 recorded separately.
+\bibitem{photo} Wikimedia Commons, \src{https://commons.wikimedia.org/wiki/File:Tanjore_28.jpg}{Tanjore 28.jpg}. Original-time metadata and image inspected 5 December 2026.
+\end{thebibliography}
+\end{document}

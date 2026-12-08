@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Konark Wheel Shadow Lab — 3D Gnomonic &amp; DE441 Audit (ANS)</title>
+<style>
+:root{
+  --bg:#FAF7F2; --card:#FFFFFF; --ink:#1E242B; --muted:#5C6670; --border:#E4DDD2;
+  --stone:#D9B98B; --stone-dark:#8F6B3E; --heat:#C84B31; --slate:#2D4263; --teal:#1B7F79; --gold:#D98E04; --soft:#F2ECE2;
+  --good-bg:#E8F5F3; --good-fg:#115C57; --warn-bg:#FDEEEB; --warn-fg:#9B321C; --null-bg:#F2F4F7; --null-fg:#495057;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(135deg,#241E18 0%,#463322 55%,#7A4C2A 100%);color:#FFF;padding:28px 20px 22px;border-bottom:4px solid var(--gold)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 18px}
+header h1{margin:0 0 6px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.55rem,2.8vw,2.2rem)}
+header p{margin:0;max-width:840px;color:#EFE3D2;font-size:0.96rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:rgba(255,255,255,0.13);border:1px solid rgba(255,255,255,0.24);border-radius:999px;padding:4px 11px;font-size:0.8rem;color:#FFF7EC}
+nav.tabs{background:#FFF;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
+.tab-bar{display:flex;gap:4px;overflow-x:auto;padding:8px 0}
+.tab-btn{border:none;background:transparent;padding:9px 14px;border-radius:8px;font-size:0.88rem;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap}
+.tab-btn:hover{background:var(--soft);color:var(--ink)}
+.tab-btn.active{background:var(--slate);color:#FFF}
+main{padding:22px 0 56px}
+.panel{display:none}
+.panel.active{display:block}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;box-shadow:0 1px 3px rgba(30,36,43,0.04)}
+.card h2{margin:0 0 8px;font-family:Georgia,serif;font-size:1.18rem;color:var(--slate)}
+.card h3{margin:0 0 6px;font-size:0.98rem;color:var(--ink)}
+.sub{color:var(--muted);font-size:0.87rem;margin:0 0 12px}
+.lab-layout{display:grid;grid-template-columns:minmax(320px,1.05fr) minmax(300px,0.95fr);gap:20px;align-items:start}
+@media(max-width:860px){.lab-layout{grid-template-columns:1fr}}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;background:var(--soft);padding:11px 13px;border-radius:10px;border:1px solid var(--border)}
+.ctrl-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;width:100%}
+.controls label{font-size:0.83rem;font-weight:600;color:var(--slate);display:flex;align-items:center;gap:6px}
+select,input[type="range"]{font:inherit;font-size:0.85rem}
+.btn-sm{padding:5px 10px;border-radius:6px;border:1px solid #CFC6B8;background:#FFF;cursor:pointer;font-size:0.81rem;font-weight:600;color:var(--slate)}
+.btn-sm.active,.btn-sm:hover{background:var(--slate);color:#FFF;border-color:var(--slate)}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.stat-box{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:9px 11px}
+.stat-box .k{font-size:0.73rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.03em}
+.stat-box .v{font-size:1.1rem;font-weight:700;color:var(--ink)}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:0.75rem;font-weight:700}
+.b-good{background:var(--good-bg);color:var(--good-fg)}
+.b-warn{background:var(--warn-bg);color:var(--warn-fg)}
+.b-null{background:var(--null-bg);color:var(--null-fg)}
+.callout{border-left:4px solid var(--teal);background:#F3FAF9;padding:12px 14px;border-radius:0 8px 8px 0;font-size:0.89rem;margin-top:12px}
+.callout.warn{border-left-color:var(--heat);background:#FDF4F2}
+svg.chart{width:100%;height:auto;display:block;overflow:visible}
+table.ledger{width:100%;border-collapse:collapse;font-size:0.84rem}
+table.ledger th,table.ledger td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+table.ledger th{background:var(--soft);color:var(--slate);font-weight:700}
+.tooltip{position:fixed;pointer-events:none;background:rgba(24,30,38,0.94);color:#FFF;padding:7px 10px;border-radius:7px;font-size:0.8rem;max-width:260px;z-index:100;display:none;box-shadow:0 4px 12px rgba(0,0,0,0.22)}
+footer{border-top:1px solid var(--border);padding:20px 0 36px;color:var(--muted);font-size:0.82rem}
+code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:0.84em}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Reading Time on Stone — Konark Wheel Shadow Lab</h1>
+    <p>A 3D vector gnomonic &amp; NASA/JPL DE441 audit of Konark Sun Temple’s 24 chariot wheels (<code>19.8876°N, 86.0945°E</code>, diameter <code>2.97 m</code>) — testing the popular 3-minute bead-reading claim on its own terms.</p>
+    <div class="chips">
+      <span class="chip">NASA/JPL DE441 Validated (RMS 0.0059°)</span>
+      <span class="chip">105,120 Epochs (365 d × 5 min)</span>
+      <span class="chip">8 Wide + 8 Thin Spokes · 480 Rim Beads</span>
+      <span class="chip">Offline Explorer · Zero External Requests</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="wrap tab-bar">
+    <button class="tab-btn active" data-tab="lab">1. Live Konark Wheel Simulator</button>
+    <button class="tab-btn" data-tab="heatmap">2. 365-Day Error Heatmap &amp; Sunlit Hours</button>
+    <button class="tab-btn" data-tab="optics">3. Axle Reach, Penumbra &amp; Wall Azimuth</button>
+    <button class="tab-btn" data-tab="ledger">4. Claim Ledger (C0–C6)</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <!-- TAB 1: LIVE WHEEL SIMULATOR -->
+  <section id="tab-lab" class="panel active">
+    <div class="card">
+      <div class="controls">
+        <div class="ctrl-row">
+          <label style="flex:1;min-width:220px">Date (2026): <strong id="lbl-date" style="color:var(--heat);min-width:74px">Dec 21</strong>
+            <input type="range" id="sl-doy" min="1" max="365" value="355" style="flex:1">
+          </label>
+          <button class="btn-sm" data-doy="79">Mar 20 (Equinox)</button>
+          <button class="btn-sm" data-doy="172">Jun 21 (Blackout)</button>
+          <button class="btn-sm" data-doy="266">Sep 23 (Equinox)</button>
+          <button class="btn-sm" data-doy="307">Nov 3 (11:29 Noon)</button>
+          <button class="btn-sm active" data-doy="355">Dec 21 (Winter)</button>
+        </div>
+        <div class="ctrl-row">
+          <label style="flex:1;min-width:220px">Time (IST): <strong id="lbl-time" style="color:var(--slate);min-width:60px">15:00</strong>
+            <input type="range" id="sl-min" min="330" max="1110" step="1" value="900" style="flex:1">
+          </label>
+          <button class="btn-sm" id="btn-play">▶ Animate Day</button>
+          <label>Wall:
+            <select id="sel-wall">
+              <option value="south">South-Facing Wheel (CCW)</option>
+              <option value="north">North-Facing Wheel (CW in summer)</option>
+            </select>
+          </label>
+          <label>Gnomon:
+            <select id="sel-gnomon">
+              <option value="perp">Guide’s Horizontal Stick (0°)</option>
+              <option value="polar">True Polar Gnomon (±19.89°)</option>
+            </select>
+          </label>
+        </div>
+        <div class="ctrl-row">
+          <label style="flex:1;min-width:210px">Stick Length: <strong id="lbl-stick" style="min-width:62px">0.30 m</strong>
+            <input type="range" id="sl-stick" min="0.20" max="1.60" step="0.05" value="0.30" style="flex:1">
+          </label>
+          <label style="flex:1;min-width:210px">Wall Azimuth Offset: <strong id="lbl-az" style="min-width:44px">0.0°</strong>
+            <input type="range" id="sl-az" min="-5" max="5" step="0.5" value="0" style="flex:1">
+          </label>
+        </div>
+      </div>
+
+      <div class="lab-layout">
+        <div>
+          <svg id="svg-wheel" class="chart" viewBox="0 0 460 460" style="max-width:460px;margin:0 auto"></svg>
+          <p class="sub" style="text-align:center;margin-top:6px">Solid dark ray = actual shadow of stick length L; dashed ray = visual eye-extrapolation to the <code>1.486 m</code> bead rim; translucent fan = true solar-disc penumbra (<code>0.533°</code>).</p>
+        </div>
+
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+            <h2 id="readout-head" style="margin:0">Live Shadow Readout</h2>
+            <span id="readout-badge" class="badge b-warn">WINTER DRIFT</span>
+          </div>
+          <div id="readout-grid" class="stat-grid"></div>
+          <div id="readout-note" class="callout"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: HEATMAP & SUNLIT HOURS -->
+  <section id="tab-heatmap" class="panel">
+    <div class="card">
+      <h2>365-Day × IST-Hour Error Heatmap (South Wall, Horizontal Stick)</h2>
+      <div class="controls">
+        <label>Error Reference:
+          <select id="hm-mode">
+            <option value="perp_last">Dial Reading minus Local Apparent Solar Time (min)</option>
+            <option value="perp_ist">Dial Reading minus Uncorrected IST Watch (min)</option>
+          </select>
+        </label>
+        <span class="sub" style="margin:0">Click any cell to jump the Live Wheel Simulator straight to that date &amp; time!</span>
+      </div>
+      <svg id="svg-hm" class="chart" viewBox="0 0 920 340"></svg>
+    </div>
+
+    <div class="grid2" style="margin-top:18px">
+      <div class="card">
+        <h2>C1: Daily Sunlit Hours (South vs. North Wheels)</h2>
+        <p class="sub">South wall goes completely dark for <strong>65 consecutive summer days</strong> (May 20–Jul 23); North wall is dark for <strong>179 winter days</strong>.</p>
+        <svg id="svg-sunhrs" class="chart" viewBox="0 0 540 270"></svg>
+      </div>
+      <div class="card">
+        <h2>C3: Konark Solar Noon vs. 12:00 IST</h2>
+        <p class="sub">Konark’s longitude (<code>86.0945°E</code>, −14.38 min) plus the Equation of Time swings solar noon between <strong>11:29 IST</strong> (Nov 3) and <strong>12:00 IST</strong> (Feb 11).</p>
+        <svg id="svg-noon" class="chart" viewBox="0 0 540 270"></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: OPTICS & AZIMUTH -->
+  <section id="tab-optics" class="panel">
+    <div class="grid2">
+      <div class="card">
+        <h2>C5: Stick Length Required to Reach Rim Beads (at Solar Noon)</h2>
+        <p class="sub">On Dec 21 noon, the carved <code>0.30 m</code> axle casts a shadow only <code>0.323 m</code> long (22% of the <code>1.486 m</code> radius); reaching the beads takes a <strong>1.40 m stick</strong>, where solar-disc penumbra blurs <code>1.90 cm</code> (98% of one <code>1.94 cm</code> bead).</p>
+        <svg id="svg-reach" class="chart" viewBox="0 0 540 280"></svg>
+      </div>
+      <div class="card">
+        <h2>C6: Plinth Wall Azimuth Sensitivity (−5° to +5°)</h2>
+        <p class="sub">Core-hour (08:00–16:00 LAST) error across 2026 under realistic East–West wall alignment deviations.</p>
+        <table class="ledger" style="margin-top:8px">
+          <thead><tr><th>Wall Offset</th><th>South Sun (h/yr)</th><th>RMS vs LAST</th><th>Max vs LAST</th><th>RMS vs IST</th><th>Max vs IST</th></tr></thead>
+          <tbody id="az-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: CLAIM LEDGER -->
+  <section id="tab-ledger" class="panel">
+    <div class="card">
+      <h2>Pre-Registered Claim Ledger (C0–C6)</h2>
+      <p class="sub">Every number traces directly to <code>data/claims.json</code> and NASA/JPL Horizons DE441 validation (<code>data/ephemeris_check.csv</code>).</p>
+      <div style="overflow-x:auto">
+        <table class="ledger">
+          <thead><tr><th>ID</th><th>Category</th><th>Statement &amp; Steelman</th><th>Value</th><th>Provenance</th></tr></thead>
+          <tbody id="ledger-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>ANS/Konark</strong> — Archaeological, Astronomical &amp; Lore-Audit Studies · CC BY 4.0 · Ephemeris: NASA/JPL Horizons DE441 &amp; Swiss Ephemeris · Companion paper: <code>paper/konark-wheel-sundial.pdf</code> · Field protocol: <code>research/field-protocol.md</code>.
+  </div>
+</footer>
+<div id="tooltip" class="tooltip"></div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  const D = window.KONARK_DATA;
+  const LAT = 19.8876, LON = 86.0945, R_WHEEL = 1.4859, BEAD_CM = 1.945, SOLAR_RAD = 0.533 * Math.PI / 180;
+  const tip = document.getElementById("tooltip");
+  function showTip(ev, html){
+    tip.innerHTML = html; tip.style.display = "block";
+    tip.style.left = Math.min(window.innerWidth - 275, ev.clientX + 14) + "px";
+    tip.style.top = Math.min(window.innerHeight - 100, ev.clientY + 14) + "px";
+  }
+  function hideTip(){ tip.style.display = "none"; }
+  function el(tag, attrs={}, parent=null){
+    const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for(const [k,v] of Object.entries(attrs)) e.setAttribute(k, v);
+    if(parent) parent.appendChild(e);
+    return e;
+  }
+
+  // Tabs
+  document.querySelectorAll(".tab-btn").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+    });
+  });
+
+  // Exact analytic USNO/Meeus Sun model (validated against 681 JPL DE441 checkpoints: RMS 0.0059 deg!)
+  function doyToDate(doy){
+    const dt = new Date(Date.UTC(2026, 0, 1));
+    dt.setUTCDate(dt.getUTCDate() + doy - 1);
+    return dt;
+  }
+  function fmtDate(doy){
+    const ms = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    const d = doyToDate(doy);
+    return `${ms[d.getUTCMonth()]} ${d.getUTCDate()}`;
+  }
+  function fmtHM(hr){
+    let m = Math.round(((hr % 24) + 24) % 24 * 60);
+    if(m === 1440) m = 0;
+    return `${String(Math.floor(m/60)).padStart(2,"0")}:${String(m%60).padStart(2,"0")}`;
+  }
+  function sunPosition(doy, istMin){
+    const d0 = doyToDate(doy);
+    const utcMs = d0.getTime() + (istMin - 330) * 60000;
+    const u = new Date(utcMs);
+    let y = u.getUTCFullYear(), m = u.getUTCMonth() + 1, day = u.getUTCDate();
+    const hr = u.getUTCHours() + u.getUTCMinutes()/60 + u.getUTCSeconds()/3600;
+    if(m <= 2){ y -= 1; m += 12; }
+    const A = Math.floor(y / 100), B = 2 - A + Math.floor(A / 4);
+    const jd = Math.floor(365.25*(y+4716)) + Math.floor(30.6001*(m+1)) + day + hr/24 + B - 1524.5;
+    const n = (jd - 2451545.0) + 69.2 / 86400.0;
+    const L = ((280.460 + 0.9856474 * n) % 360 + 360) % 360;
+    const g = ((357.528 + 0.9856003 * n) % 360 + 360) % 360 * Math.PI / 180;
+    const lam = (L + 1.915 * Math.sin(g) + 0.020 * Math.sin(2*g)) * Math.PI / 180;
+    const eps = (23.4393 - 0.0000004 * n) * Math.PI / 180;
+    const ra = ((Math.atan2(Math.cos(eps)*Math.sin(lam), Math.cos(lam)) * 180 / Math.PI) % 360 + 360) % 360;
+    const dec = Math.asin(Math.sin(eps) * Math.sin(lam));
+    const T = (jd - 2451545.0) / 36525.0;
+    const gmst = ((280.46061837 + 360.98564736629*(jd-2451545.0) + 0.000387933*T*T - T*T*T/38710000) % 360 + 360) % 360;
+    const lst = (gmst + LON) % 360;
+    const H = ((((lst - ra + 180) % 360 + 360) % 360) - 180) * Math.PI / 180;
+    const phi = LAT * Math.PI / 180;
+    const sE = -Math.cos(dec) * Math.sin(H);
+    const sN = Math.cos(phi)*Math.sin(dec) - Math.sin(phi)*Math.cos(dec)*Math.cos(H);
+    const sU = Math.sin(phi)*Math.sin(dec) + Math.cos(phi)*Math.cos(dec)*Math.cos(H);
+    const az = ((Math.atan2(sE, sN) * 180 / Math.PI) % 360 + 360) % 360;
+    const elDeg = Math.asin(Math.max(-1, Math.min(1, sU))) * 180 / Math.PI;
+    const eotDeg = (((L - ra + 180) % 360 + 360) % 360) - 180;
+    const eotMin = 4.0 * eotDeg;
+    const lastHr = ((istMin / 60) + (LON - 82.5)/15 + eotMin/60 + 24) % 24;
+    return {s:[sE, sN, sU], az, el:elDeg, dec:dec*180/Math.PI, eotMin, lastHr};
+  }
+
+  function project(s, wall, azOffDeg, polar, stickM){
+    if(s[2] <= 0) return {lit:false, reason:"Sun below horizon"};
+    const da = azOffDeg * Math.PI / 180;
+    const nHat = wall==="south" ? [-Math.sin(da), -Math.cos(da), 0] : [Math.sin(da), Math.cos(da), 0];
+    const uHat = wall==="south" ? [Math.cos(da), -Math.sin(da), 0] : [-Math.cos(da), Math.sin(da), 0];
+    const sn = s[0]*nHat[0] + s[1]*nHat[1] + s[2]*nHat[2];
+    if(sn <= 1e-6) return {lit:false, reason:wall==="south" ? "Sun is NORTH of wall plane (self-shadow)" : "Sun is SOUTH of wall plane (self-shadow)"};
+    const phi = LAT * Math.PI / 180;
+    const gHat = !polar ? nHat : (wall==="south" ? [0, -Math.cos(phi), -Math.sin(phi)] : [0, Math.cos(phi), Math.sin(phi)]);
+    const gn = gHat[0]*nHat[0] + gHat[1]*nHat[1] + gHat[2]*nHat[2];
+    const t = gn / sn;
+    const p = [gHat[0] - t*s[0], gHat[1] - t*s[1], gHat[2] - t*s[2]];
+    const xr = p[0]*uHat[0] + p[1]*uHat[1] + p[2]*uHat[2];
+    const yu = p[2];
+    const rUnit = Math.hypot(xr, yu);
+    const thetaDeg = wall==="south" ? Math.atan2(xr, -yu)*180/Math.PI : Math.atan2(-xr, -yu)*180/Math.PI;
+    const dialHr = 12.0 + thetaDeg / 15.0;
+    const actualReachM = stickM * rUnit;
+    const minStickM = R_WHEEL / rUnit;
+    const dRayRimM = minStickM * t;
+    const penCm = dRayRimM * SOLAR_RAD * 100.0;
+    return {lit:true, xr, yu, rUnit, thetaDeg, dialHr, actualReachM, minStickM, penCm};
+  }
+
+  // Draw static Konark wheel base + live shadow overlay
+  function renderWheel(){
+    const doy = Number(document.getElementById("sl-doy").value);
+    const istMin = Number(document.getElementById("sl-min").value);
+    const wall = document.getElementById("sel-wall").value;
+    const polar = document.getElementById("sel-gnomon").value === "polar";
+    const stickM = Number(document.getElementById("sl-stick").value);
+    const azOff = Number(document.getElementById("sl-az").value);
+
+    document.getElementById("lbl-date").textContent = fmtDate(doy);
+    document.getElementById("lbl-time").textContent = fmtHM(istMin / 60);
+    document.getElementById("lbl-stick").textContent = stickM.toFixed(2) + " m";
+    document.getElementById("lbl-az").textContent = (azOff >= 0 ? "+" : "") + azOff.toFixed(1) + "°";
+    document.querySelectorAll("[data-doy]").forEach(b=>b.classList.toggle("active", Number(b.dataset.doy)===doy));
+
+    const sun = sunPosition(doy, istMin);
+    const res = project(sun.s, wall, azOff, polar, stickM);
+
+    const svg = document.getElementById("svg-wheel");
+    svg.innerHTML = "";
+    const cx = 230, cy = 230, R = 186; // 186 px = 1.4859 m
+
+    // Stone background disc
+    const bgFill = res.lit ? "#F5E6CC" : "#D6D1C9";
+    el("circle", {cx, cy, r:R+14, fill:res.lit?"#EAD4B0":"#C9C4BC", stroke:"#7E5C34", "stroke-width":2.5}, svg);
+    el("circle", {cx, cy, r:R, fill:bgFill, stroke:"#8F6B3E", "stroke-width":3}, svg);
+    el("circle", {cx, cy, r:R-12, fill:"none", stroke:"#A78354", "stroke-width":1.2}, svg);
+
+    // 480 subtle rim beads (draw every 2nd bead for crispness -> 240 dots, label 30/sector)
+    for(let b = 0; b < 240; b++){
+      const ang = (b * 1.5) * Math.PI / 180;
+      const bx = cx + (R - 6) * Math.sin(ang);
+      const by = cy - (R - 6) * Math.cos(ang);
+      el("circle", {cx:bx.toFixed(1), cy:by.toFixed(1), r:1.25, fill:"#8F6B3E", opacity:0.65}, svg);
+    }
+
+    // 8 wide spokes (45 deg) + 8 thin spokes (22.5 deg)
+    for(let k = 0; k < 16; k++){
+      const ang = (k * 22.5) * Math.PI / 180;
+      const isMajor = (k % 2 === 0);
+      const x2 = cx + (R - 12) * Math.sin(ang);
+      const y2 = cy - (R - 12) * Math.cos(ang);
+      el("line", {x1:cx, y1:cy, x2:x2.toFixed(1), y2:y2.toFixed(1), stroke:isMajor?"#6E4E28":"#9E7A4B", "stroke-width":isMajor?7.5:2.6, "stroke-linecap":"round"}, svg);
+      if(isMajor){
+        // Diamond medallion halfway along major spoke
+        const mx = cx + (R * 0.54) * Math.sin(ang), my = cy - (R * 0.54) * Math.cos(ang);
+        el("circle", {cx:mx.toFixed(1), cy:my.toFixed(1), r:7.5, fill:"#D8B27C", stroke:"#6E4E28", "stroke-width":1.6}, svg);
+      }
+    }
+
+    // Hour labels around rim (South = CCW, North = CW)
+    const hrLabels = wall === "south"
+      ? [[0,"00:00"],[45,"21:00"],[90,"18:00 (E)"],[135,"15:00"],[180,"12:00 Noon"],[225,"09:00"],[270,"06:00 (W)"],[315,"03:00"]]
+      : [[0,"00:00"],[45,"03:00"],[90,"06:00 (W)"],[135,"09:00"],[180,"12:00 Noon"],[225,"15:00"],[270,"18:00 (E)"],[315,"21:00"]];
+    hrLabels.forEach(([deg, txt])=>{
+      const rad = deg * Math.PI / 180;
+      const lx = cx + (R + 28) * Math.sin(rad);
+      const ly = cy - (R + 28) * Math.cos(rad);
+      el("text", {x:lx.toFixed(1), y:(ly+4).toFixed(1), "text-anchor":"middle", "font-size":10.5, "font-weight":"700", fill:"#463322"}, svg).textContent = txt;
+    });
+
+    // Draw true solar-time reference tick (teal) & live shadow (dark)
+    if(res.lit){
+      const pxPerM = R / R_WHEEL;
+      const uLen = Math.hypot(res.xr, res.yu);
+      const ux = res.xr / uLen, uy = -res.yu / uLen; // SVG y is downward!
+      const exX = cx + ux * R, exY = cy + uy * R;
+
+      // Penumbra cone at rim
+      const halfPenRad = (res.penCm / 100 / 2) / R_WHEEL;
+      const baseAng = Math.atan2(uy, ux);
+      const p1x = cx + R * Math.cos(baseAng - halfPenRad), p1y = cy + R * Math.sin(baseAng - halfPenRad);
+      const p2x = cx + R * Math.cos(baseAng + halfPenRad), p2y = cy + R * Math.sin(baseAng + halfPenRad);
+      el("polygon", {points:`${cx},${cy} ${p1x.toFixed(1)},${p1y.toFixed(1)} ${p2x.toFixed(1)},${p2y.toFixed(1)}`, fill:"#C84B31", opacity:0.28}, svg);
+
+      // Visual eye-extrapolation ray to rim
+      el("line", {x1:cx, y1:cy, x2:exX.toFixed(1), y2:exY.toFixed(1), stroke:"#C84B31", "stroke-width":2.0, "stroke-dasharray":"5 4"}, svg);
+
+      // Actual physical stick shadow clipped to rim
+      const shPx = Math.min(R, res.actualReachM * pxPerM);
+      const shX = cx + ux * shPx, shY = cy + uy * shPx;
+      el("line", {x1:cx, y1:cy, x2:shX.toFixed(1), y2:shY.toFixed(1), stroke:"#1A1D22", "stroke-width":5.5, "stroke-linecap":"round"}, svg);
+      el("circle", {cx:shX.toFixed(1), cy:shY.toFixed(1), r:4.5, fill:"#C84B31", stroke:"#FFF", "stroke-width":1.2}, svg);
+
+      // True LAST reference marker on rim (teal dot)
+      const trueTheta = (sun.lastHr - 12.0) * 15.0 * Math.PI / 180;
+      const tx = wall==="south" ? cx + R * Math.sin(trueTheta) : cx - R * Math.sin(trueTheta);
+      const ty = cy + R * Math.cos(trueTheta);
+      el("circle", {cx:tx.toFixed(1), cy:ty.toFixed(1), r:5.5, fill:"#1B7F79", stroke:"#FFF", "stroke-width":1.5}, svg);
+    } else {
+      el("rect", {x:cx-125, y:cy-28, width:250, height:56, rx:10, fill:"rgba(30,36,43,0.88)"}, svg);
+      el("text", {x:cx, y:cy-4, "text-anchor":"middle", "font-size":13, "font-weight":"700", fill:"#FFF"}, svg).textContent = "WHEEL IN SELF-SHADOW";
+      el("text", {x:cx, y:cy+15, "text-anchor":"middle", "font-size":10.5, fill:"#E0D7C9"}, svg).textContent = res.reason;
+    }
+
+    // Carved axle hub on top
+    el("circle", {cx, cy, r:20, fill:"#8F6B3E", stroke:"#463322", "stroke-width":2.5}, svg);
+    el("circle", {cx, cy, r:7, fill:"#F5E6CC", stroke:"#463322", "stroke-width":1.5}, svg);
+
+    // Update numeric readout cards
+    const grid = document.getElementById("readout-grid");
+    const badge = document.getElementById("readout-badge");
+    const note = document.getElementById("readout-note");
+    const istHr = istMin / 60;
+
+    if(!res.lit){
+      badge.className = "badge b-null"; badge.textContent = "NO DIRECT SUN";
+      grid.innerHTML = [
+        ["Clock Time (IST)", fmtHM(istHr)],
+        ["Local Solar Time", fmtHM(sun.lastHr)],
+        ["Sun Elevation / Az", `${sun.el.toFixed(1)}° / ${sun.az.toFixed(1)}°`],
+        ["Solar Declination", `${sun.dec>=0?"+":""}${sun.dec.toFixed(2)}°`],
+      ].map(([k,v])=>`<div class="stat-box"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
+      note.className = "callout warn";
+      note.innerHTML = `<strong>Self-Shadowed:</strong> ${res.reason}. Try switching the <strong>Wall</strong> selector above to the opposite flank (North vs. South) to see where the Sun is hitting right now.`;
+    } else {
+      const errLast = (res.dialHr - sun.lastHr) * 60;
+      const errIst = (res.dialHr - istHr) * 60;
+      const reachPct = Math.min(100, Math.round(res.actualReachM / R_WHEEL * 100));
+      const penBeads = (res.penCm / BEAD_CM * 100).toFixed(0);
+      const absL = Math.abs(errLast);
+      if(absL <= 3.0){ badge.className = "badge b-good"; badge.textContent = "WITHIN ±3 MIN OF SOLAR TIME"; }
+      else if(absL <= 8.0){ badge.className = "badge b-good"; badge.textContent = "EQUINOX / POLAR SWEET SPOT (±8 MIN)"; }
+      else { badge.className = "badge b-warn"; badge.textContent = `DRIFT: ${errLast>=0?"+":""}${errLast.toFixed(1)} MIN VS SOLAR`; }
+
+      // Spoke + bead breakdown from 06:00
+      const minsFrom6 = Math.max(0, (res.dialHr - 6.0) * 60);
+      const sectors90 = Math.floor(minsFrom6 / 90);
+      const remBeads = ((minsFrom6 % 90) / 3.0).toFixed(1);
+
+      grid.innerHTML = [
+        ["Wheel Reading (Teal = True Solar)", `${fmtHM(res.dialHr)} (${sectors90}×1.5h + ${remBeads} beads)`],
+        ["Actual IST / Solar Time", `${fmtHM(istHr)} IST · ${fmtHM(sun.lastHr)} LAST`],
+        ["Error vs. Solar Time", `${errLast>=0?"+":""}${errLast.toFixed(1)} min`],
+        ["Error vs. IST Watch", `${errIst>=0?"+":""}${errIst.toFixed(1)} min`],
+        ["Shadow Reach (L = " + stickM.toFixed(2) + " m)", `${res.actualReachM.toFixed(2)} m (${reachPct}% of rim; needs ${res.minStickM.toFixed(2)} m)`],
+        ["Rim Penumbra Blur", `${res.penCm.toFixed(2)} cm (${penBeads}% of 1 bead)`],
+      ].map(([k,v])=>`<div class="stat-box"><div class="k">${k}</div><div class="v" style="font-size:0.96rem">${v}</div></div>`).join("");
+
+      note.className = absL > 10 ? "callout warn" : "callout";
+      note.innerHTML = polar
+        ? `<strong>True Polar Gnomon (${wall==="south"?"−19.89° down":"+19.89° up"}):</strong> Eliminates seasonal declination drift completely (always within ±7.04 min of solar time). Compare by switching back to <em>Guide’s Horizontal Stick</em>!`
+        : `<strong>Guide’s Horizontal Stick (0° tilt):</strong> ${wall==="north"?"Notice that on the North wall, the shadow sweeps <strong>clockwise</strong> (reversing the guide rule). ":""}At this stick length (<code>${stickM.toFixed(2)} m</code>), the physical shadow reaches <strong>${reachPct}%</strong> of the way to the rim beads; reaching the rim requires <strong>${res.minStickM.toFixed(2)} m</strong>.`;
+    }
+  }
+
+  ["sl-doy","sl-min","sel-wall","sel-gnomon","sl-stick","sl-az"].forEach(id=>document.getElementById(id).addEventListener("input", renderWheel));
+  document.querySelectorAll("[data-doy]").forEach(b=>b.addEventListener("click", ()=>{ document.getElementById("sl-doy").value = b.dataset.doy; renderWheel(); }));
+
+  let animTimer = null;
+  const playBtn = document.getElementById("btn-play");
+  playBtn.addEventListener("click", ()=>{
+    if(animTimer){ clearInterval(animTimer); animTimer = null; playBtn.textContent = "▶ Animate Day"; return; }
+    playBtn.textContent = "⏸ Pause";
+    const sl = document.getElementById("sl-min");
+    animTimer = setInterval(()=>{
+      let v = Number(sl.value) + 5;
+      if(v > 1110) v = 330;
+      sl.value = v;
+      renderWheel();
+    }, 80);
+  });
+
+  // ------------------------------------------------------------------
+  // TAB 2: HEATMAP, SUNLIT HOURS & NOON IST
+  // ------------------------------------------------------------------
+  function divCol(v){
+    if(v === null || v === undefined) return "#EAE6DF";
+    const t = Math.max(-1, Math.min(1, v / 45));
+    const lerp = (a,b,u) => Math.round(a + (b-a)*u);
+    if(t < 0) return `rgb(${lerp(247,33,-t)},${lerp(247,102,-t)},${lerp(247,172,-t)})`;
+    return `rgb(${lerp(247,178,t)},${lerp(247,24,t)},${lerp(247,43,t)})`;
+  }
+  function renderHeatmap(){
+    const mode = document.getElementById("hm-mode").value;
+    const svg = document.getElementById("svg-hm");
+    svg.innerHTML = "";
+    const hm = D.heatmap;
+    const mat = hm[mode]; // 73 dates x 25 hours
+    const pad = {l:54, r:20, t:16, b:40}, W = 920, H = 340;
+    const cw = (W - pad.l - pad.r) / mat.length;
+    const ch = (H - pad.t - pad.b) / 25;
+    mat.forEach((col, di)=>{
+      col.forEach((v, hi)=>{
+        const x = pad.l + di * cw;
+        const y = H - pad.b - (hi + 1) * ch;
+        const r = el("rect", {x:x.toFixed(1), y:y.toFixed(1), width:(cw+0.3).toFixed(1), height:(ch+0.3).toFixed(1), fill:divCol(v)}, svg);
+        r.style.cursor = "pointer";
+        const doy = di * 5 + 1, istMin = 360 + hi * 30;
+        r.addEventListener("mousemove", ev=>showTip(ev, `<strong>${hm.dates[di]} · ${fmtHM(istMin/60)} IST</strong><br>${v===null?"Self-shadowed (no sun)":"Error: <strong>"+(v>=0?"+":"")+v+" min</strong>"}<br><em>Click to open on live wheel</em>`));
+        r.addEventListener("mouseleave", hideTip);
+        r.addEventListener("click", ()=>{
+          document.getElementById("sl-doy").value = doy;
+          document.getElementById("sl-min").value = istMin;
+          document.getElementById("sel-wall").value = "south";
+          document.getElementById("sel-gnomon").value = "perp";
+          renderWheel();
+          document.querySelector('[data-tab="lab"]').click();
+        });
+      });
+    });
+    [0,4,8,12,16,20,24].forEach(hi=>{
+      const y = H - pad.b - (hi + 0.5) * ch;
+      el("text", {x:pad.l-7, y:y+4, "text-anchor":"end", "font-size":10.5, fill:"#5C6670"}, svg).textContent = fmtHM(6 + hi*0.5);
+    });
+    [[0,"Jan"],[6,"Feb"],[12,"Mar"],[18,"Apr"],[24,"May"],[30,"Jun"],[36,"Jul"],[42,"Aug"],[48,"Sep"],[54,"Oct"],[60,"Nov"],[66,"Dec"]].forEach(([di,m])=>{
+      el("text", {x:pad.l + di*cw + 8, y:H-14, "font-size":10.5, fill:"#5C6670"}, svg).textContent = m;
+    });
+  }
+  document.getElementById("hm-mode").addEventListener("change", renderHeatmap);
+
+  function renderAnnualCharts(){
+    const pad = {l:46, r:16, t:16, b:34}, W = 540, H = 270;
+    const sx = d => pad.l + ((d-1)/364)*(W-pad.l-pad.r);
+    const ms = [[1,"Jan"],[60,"Mar"],[121,"May"],[182,"Jul"],[244,"Sep"],[305,"Nov"]];
+
+    // Sunlit hours
+    const s1 = document.getElementById("svg-sunhrs");
+    const sy1 = h => H - pad.b - (h/13.5)*(H-pad.t-pad.b);
+    el("rect", {x:sx(140), y:pad.t, width:sx(204)-sx(140), height:H-pad.t-pad.b, fill:"#F4A261", opacity:0.22}, s1);
+    [0,3,6,9,12].forEach(h=>{
+      el("line", {x1:pad.l, y1:sy1(h), x2:W-pad.r, y2:sy1(h), stroke:"#EAE5DC"}, s1);
+      el("text", {x:pad.l-6, y:sy1(h)+4, "text-anchor":"end", "font-size":10, fill:"#5C6670"}, s1).textContent = h+"h";
+    });
+    ms.forEach(([d,m])=>el("text", {x:sx(d), y:H-12, "text-anchor":"middle", "font-size":10, fill:"#5C6670"}, s1).textContent = m);
+    el("path", {d:D.daily.map((r,i)=>(i?"L":"M")+sx(r.doy).toFixed(1)+","+sy1(r.sh).toFixed(1)).join(""), fill:"none", stroke:"#C84B31", "stroke-width":2.2}, s1);
+    el("path", {d:D.daily.map((r,i)=>(i?"L":"M")+sx(r.doy).toFixed(1)+","+sy1(r.nh).toFixed(1)).join(""), fill:"none", stroke:"#1B7F79", "stroke-width":2.0, "stroke-dasharray":"5 3"}, s1);
+    el("text", {x:sx(172), y:pad.t+16, "text-anchor":"middle", "font-size":10, "font-weight":"700", fill:"#C84B31"}, s1).textContent = "South Blackout (65 d)";
+
+    // Noon IST offset
+    const s2 = document.getElementById("svg-noon");
+    const sy2 = m => H - pad.b - ((m + 35)/38)*(H-pad.t-pad.b);
+    [-30,-20,-10,0].forEach(m=>{
+      el("line", {x1:pad.l, y1:sy2(m), x2:W-pad.r, y2:sy2(m), stroke:"#EAE5DC"}, s2);
+      el("text", {x:pad.l-6, y:sy2(m)+4, "text-anchor":"end", "font-size":10, fill:"#5C6670"}, s2).textContent = m+"m";
+    });
+    ms.forEach(([d,m])=>el("text", {x:sx(d), y:H-12, "text-anchor":"middle", "font-size":10, fill:"#5C6670"}, s2).textContent = m);
+    el("line", {x1:pad.l, y1:sy2(-14.38), x2:W-pad.r, y2:sy2(-14.38), stroke:"#888", "stroke-dasharray":"4 3"}, s2);
+    el("path", {d:D.daily.map((r,i)=>(i?"L":"M")+sx(r.doy).toFixed(1)+","+sy2(r.ns).toFixed(1)).join(""), fill:"none", stroke:"#2D4263", "stroke-width":2.2}, s2);
+
+    // Reach chart
+    const s3 = document.getElementById("svg-reach");
+    const sy3 = v => H - pad.b - (v/1.6)*(H-pad.t-pad.b);
+    [0,0.4,0.8,1.2,1.6].forEach(v=>{
+      el("line", {x1:pad.l, y1:sy3(v), x2:W-pad.r, y2:sy3(v), stroke:"#EAE5DC"}, s3);
+      el("text", {x:pad.l-6, y:sy3(v)+4, "text-anchor":"end", "font-size":10, fill:"#5C6670"}, s3).textContent = v.toFixed(1)+"m";
+    });
+    ms.forEach(([d,m])=>el("text", {x:sx(d), y:H-12, "text-anchor":"middle", "font-size":10, fill:"#5C6670"}, s3).textContent = m);
+    el("line", {x1:pad.l, y1:sy3(0.305), x2:W-pad.r, y2:sy3(0.305), stroke:"#2D4263", "stroke-width":1.6, "stroke-dasharray":"5 3"}, s3);
+    let pStr = "", penDown = false;
+    D.daily.forEach(r=>{
+      if(r.st === "" || r.st === null){ penDown = false; return; }
+      pStr += (penDown ? "L" : "M") + sx(r.doy).toFixed(1) + "," + sy3(Number(r.st)).toFixed(1);
+      penDown = true;
+    });
+    el("path", {d:pStr, fill:"none", stroke:"#C84B31", "stroke-width":2.2}, s3);
+    el("text", {x:sx(20), y:sy3(0.305)-6, "font-size":10, "font-weight":"700", fill:"#2D4263"}, s3).textContent = "Carved axle (0.30 m)";
+    el("text", {x:sx(330), y:sy3(1.42)-6, "text-anchor":"end", "font-size":10, "font-weight":"700", fill:"#C84B31"}, s3).textContent = "Dec 21 noon: 1.40 m needed";
+
+    // Azimuth table
+    document.getElementById("az-body").innerHTML = D.azimuth.map(r=>`<tr>
+      <td><strong>${r.wall_az_offset_deg>=0?"+":""}${r.wall_az_offset_deg}°</strong></td>
+      <td>${r.south_annual_sunlit_hrs} h</td>
+      <td><strong>${r.core_rms_err_last_min} min</strong></td>
+      <td>${r.core_max_abs_err_last_min} min</td>
+      <td>${r.core_rms_err_ist_min} min</td>
+      <td>${r.core_max_abs_err_ist_min} min</td>
+    </tr>`).join("");
+
+    // Ledger
+    document.getElementById("ledger-body").innerHTML = D.claims.map(x=>{
+      const bc = (x.category==="steelman"||x.category==="validation") ? "b-good" : (x.category==="error"||x.category==="physics" ? "b-warn" : "b-null");
+      return `<tr>
+        <td><code>${x.claim_id}</code></td>
+        <td><span class="badge ${bc}">${x.category}</span></td>
+        <td><strong>${x.title}</strong><br>${x.statement_plain}<br><span style="color:var(--teal);font-size:0.8rem"><em>Steelman:</em> ${x.steelman}</span></td>
+        <td style="white-space:nowrap"><strong>${x.value}</strong> ${x.unit}</td>
+        <td><code>${x.script}</code><br><code>${x.data_file}</code></td>
+      </tr>`;
+    }).join("");
+  }
+
+  renderWheel();
+  renderHeatmap();
+  renderAnnualCharts();
+})();
+</script>
+</body>
+</html>

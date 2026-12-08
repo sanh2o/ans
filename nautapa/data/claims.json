@@ -1,0 +1,1216 @@
+{
+  "claims": [
+    {
+      "claim_id": "H1-CLIM-001",
+      "group": "H1",
+      "title": "Nautapa genuinely captures India's annual thermal peak",
+      "statement_plain": "Across 1951-2025, the 9-day Nautapa window (May 25-Jun 2) averages 37.04 C all-India Tmax (Heartland: 40.33 C), ranking #10 of 357 overlapping 9-day blocks all-India and #9 in the North/Central Heartland.",
+      "value": 37.04,
+      "unit": "deg C",
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "q_value": null,
+      "n": 75,
+      "null_model": "Rank among all 357 overlapping 9-day calendar windows",
+      "category": "climatology",
+      "script": "scripts/02_analyse_imd.py",
+      "data_file": "data/annual_series.csv",
+      "steelman": "Traditional lore accurately pinpoints the subcontinent's hottest seasonal phase right before monsoon onset.",
+      "caveats": "Based on IMD 1.0 deg gridded Tmax (1951-2025); local station maxima can exceed 1 deg grid averages by 1-3 C."
+    },
+    {
+      "claim_id": "H1-SKILL-002",
+      "group": "H1",
+      "title": "All-India Nautapa heat vs. post-Nautapa monsoon (detrended)",
+      "statement_plain": "After removing secular warming trends (1951-2025), all-India Nautapa Tmax correlates with strictly post-Nautapa monsoon rainfall at r = 0.0514 (95% CI [-0.1669, 0.2752], perm p = 0.658434); controlling for AMJ ONI gives r = 0.1038 (p = 0.366363).",
+      "value": 0.0514,
+      "unit": "Pearson r",
+      "ci_low": -0.1669,
+      "ci_high": 0.2752,
+      "p_value": 0.658434,
+      "q_value": null,
+      "n": 75,
+      "null_model": "10,000-draw year permutation after linear detrending",
+      "category": "forecast_skill",
+      "script": "scripts/02_analyse_imd.py",
+      "data_file": "data/annual_series.csv",
+      "steelman": "While seasonal pre-monsoon land heating is physically necessary for the monsoon, year-to-year variations in those 9 days do not reliably predict seasonal rainfall anomalies.",
+      "caveats": "Raw undetrended r is also reported; secular late-May warming can confound undetrended correlations."
+    },
+    {
+      "claim_id": "H1-HEARTLAND-003",
+      "group": "H1",
+      "title": "North/Central Heartland Nautapa heat vs. post-Nautapa monsoon",
+      "statement_plain": "In the North/Central Heartland where Nautapa lore originates, detrended Nautapa Tmax correlates with post-Nautapa rainfall at r = 0.1422 (95% CI [-0.0836, 0.3519], perm p = 0.214879); LOOCV RMSE skill over climatology is -0.14%.",
+      "value": 0.1422,
+      "unit": "Pearson r",
+      "ci_low": -0.0836,
+      "ci_high": 0.3519,
+      "p_value": 0.214879,
+      "q_value": null,
+      "n": 75,
+      "null_model": "10,000-draw year permutation after linear detrending",
+      "category": "forecast_skill",
+      "script": "scripts/02_analyse_imd.py",
+      "data_file": "data/annual_series.csv",
+      "steelman": "Tested specifically in the eight Hindi-belt/central states where Nautapa is observed.",
+      "caveats": "IMD 1.0 deg grid averages over district interiors."
+    },
+    {
+      "claim_id": "H1-FDR-004",
+      "group": "H1",
+      "title": "641-district FDR screen of Nautapa heat skill",
+      "statement_plain": "Across 635 covered districts, 0 pass Benjamini-Hochberg FDR q < 0.05 (0 positive, 0 negative) for detrended Nautapa Tmax predicting post-Nautapa rainfall.",
+      "value": 0,
+      "unit": "districts (q<0.05)",
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "q_value": 0.05,
+      "n": 635,
+      "null_model": "Benjamini-Hochberg FDR across 641 districts",
+      "category": "forecast_skill",
+      "script": "scripts/02_analyse_imd.py",
+      "data_file": "data/district_results.csv",
+      "steelman": "District-level testing checks whether localized signals exist that cancel in an all-India average.",
+      "caveats": "Adjacent districts share spatial correlation in IMD 1.0 deg temperature cells."
+    },
+    {
+      "claim_id": "H2-GALNA-005",
+      "group": "H2",
+      "title": "All-India 'Nautapa galna' (wet Nautapa vs. post-Nautapa monsoon, 125 yrs)",
+      "statement_plain": "Over 1901-2025 (n = 125), all-India Nautapa rainfall correlates with strictly post-Nautapa monsoon rainfall at r = 0.1205 (95% CI [-0.056, 0.2751], perm p = 0.181182). Wet-tertile Nautapa years average +24.8 mm vs. dry-tertile years (drought rate 9.5% vs. 16.7%).",
+      "value": 0.1205,
+      "unit": "Pearson r",
+      "ci_low": -0.056,
+      "ci_high": 0.2751,
+      "p_value": 0.181182,
+      "q_value": null,
+      "n": 125,
+      "null_model": "10,000-draw year permutation",
+      "category": "forecast_skill",
+      "script": "scripts/02_analyse_imd.py",
+      "data_file": "data/annual_series.csv",
+      "steelman": "Early pre-monsoon showers in late May can reflect an early Kerala onset rather than a failed monsoon.",
+      "caveats": "Strictly post-Nautapa (Jun 4-Sep 30) removes any 2-day overlap with Jun 1-2."
+    },
+    {
+      "claim_id": "H2-HEARTLAND-006",
+      "group": "H2",
+      "title": "Heartland 'Nautapa galna' (125 yrs)",
+      "statement_plain": "In the North/Central Heartland (1901-2025), Nautapa rainfall correlates with strictly post-Nautapa monsoon rainfall at r = 0.0029 (95% CI [-0.1648, 0.1603], perm p = 0.978402); wet-minus-dry tertile difference is -8.6 mm (95% CI [-54.0, 38.0]).",
+      "value": 0.0029,
+      "unit": "Pearson r",
+      "ci_low": -0.1648,
+      "ci_high": 0.1603,
+      "p_value": 0.978402,
+      "q_value": null,
+      "n": 125,
+      "null_model": "10,000-draw year permutation",
+      "category": "forecast_skill",
+      "script": "scripts/02_analyse_imd.py",
+      "data_file": "data/annual_series.csv",
+      "steelman": "Tested directly in the Hindi-belt region where 'Rohini gale to Sawan sukhe' is recited.",
+      "caveats": "Surya Siddhanta sensitivity check gives r = -0.0546."
+    },
+    {
+      "claim_id": "H2-FDR-007",
+      "group": "H2",
+      "title": "641-district FDR screen of 'Nautapa galna'",
+      "statement_plain": "Across 635 continuous-record districts over 1901-2025 (excluding 65 sparse-gauge border cells with zero-filled early decades), 40 pass BH-FDR q < 0.05 in raw levels (0 negative as lore predicts, 40 positive); under year-to-year first differences (removing multi-decadal drift), 18 districts pass q < 0.05 (2 negative, 16 positive).",
+      "value": 40,
+      "unit": "districts (q<0.05)",
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "q_value": 0.05,
+      "n": 635,
+      "null_model": "Benjamini-Hochberg FDR across 641 districts",
+      "category": "forecast_skill",
+      "script": "scripts/02_analyse_imd.py",
+      "data_file": "data/district_results.csv",
+      "steelman": "Tests whether any subregion of India exhibits a reproducible negative Nautapa-rain relationship.",
+      "caveats": "Exploratory spatial screening across 641 correlated districts."
+    },
+    {
+      "claim_id": "H3-NJATTUVELA-008",
+      "group": "H3",
+      "title": "Thiruvathira (Ardra) Njattuvela genuinely marks Kerala's monsoon peak",
+      "statement_plain": "Across 1901-2025, Kerala receives a mean of 20.4 mm/day (285.1 mm total, 93.2% wet days >= 2.5 mm) during Thiruvathira (Ardra) Njattuvela (~Jun 22), ranking #2/27 in daily intensity and #3/27 in wet-day frequency, with CV = 46.3%.",
+      "value": 20.4,
+      "unit": "mm/day",
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "q_value": null,
+      "n": 125,
+      "null_model": "Rank across all 27 solar Nakshatras",
+      "category": "climatology",
+      "script": "scripts/02_analyse_imd.py",
+      "data_file": "data/nakshatra_climatology.csv",
+      "steelman": "Kerala's Njattuvela calendar accurately encodes the seasonal peak of southwest monsoon moisture for planting pepper and paddy.",
+      "caveats": "Interannual CV remains substantial even during peak monsoon (extending De et al. 2004)."
+    },
+    {
+      "claim_id": "H3-SKILL-009",
+      "group": "H3",
+      "title": "Thiruvathira rainfall vs. rest-of-season Kerala monsoon",
+      "statement_plain": "In Kerala (1901-2025), rainfall during Thiruvathira (Ardra) correlates with subsequent post-Ardra monsoon rainfall (early Jul-Sep 30) at r = 0.0398 (95% CI [-0.1398, 0.2283], perm p = 0.663334).",
+      "value": 0.0398,
+      "unit": "Pearson r",
+      "ci_low": -0.1398,
+      "ci_high": 0.2283,
+      "p_value": 0.663334,
+      "q_value": null,
+      "n": 125,
+      "null_model": "10,000-draw year permutation",
+      "category": "forecast_skill",
+      "script": "scripts/02_analyse_imd.py",
+      "data_file": "data/annual_series.csv",
+      "steelman": "Njattuvela succeeds as a climatological planting calendar rather than a seasonal anomaly predictor.",
+      "caveats": "State-mean Kerala rainfall averages coastal and highland Western Ghats gradients."
+    },
+    {
+      "claim_id": "H4-HATHIYA-010",
+      "group": "H4",
+      "title": "Hathiya (Hasta) rainfall volatility and failure rate in the Indo-Gangetic belt",
+      "statement_plain": "In the Hathiya belt (UP, Bihar, Jharkhand, MP, WB) over 1901-2025, Hasta Nakshatra (~Sep 27) averages 48.2 mm (median 44.9 mm) with extreme volatility (CV = 70.5%) and fails (< 10 mm regional mean) in 12.0% of years. The 1901-2025 Theil-Sen trend is -0.01 mm/decade (MK p = 0.998297).",
+      "value": 70.5,
+      "unit": "CV %",
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.998297,
+      "q_value": null,
+      "n": 125,
+      "null_model": "Mann-Kendall trend test over 125 years",
+      "category": "climatology",
+      "script": "scripts/02_analyse_imd.py",
+      "data_file": "data/nakshatra_climatology.csv",
+      "steelman": "Ghagh's intense anxiety over Hathiya reflects genuine agricultural risk: withdrawal-phase rainfall is crucial yet highly erratic.",
+      "caveats": "Regional average smooths district-level dry failures (district dry-failure rates are higher; see district_results.csv)."
+    },
+    {
+      "claim_id": "H4-MAGHA-011",
+      "group": "H4",
+      "title": "Ghagh cross-nakshatra link: Magha vs. Hathiya rainfall",
+      "statement_plain": "In the Hathiya belt (1901-2025), Magha Nakshatra rainfall correlates with later Hathiya (Hasta) rainfall at r = 0.0904 (95% CI [-0.09, 0.2611], perm p = 0.317268).",
+      "value": 0.0904,
+      "unit": "Pearson r",
+      "ci_low": -0.09,
+      "ci_high": 0.2611,
+      "p_value": 0.317268,
+      "q_value": null,
+      "n": 125,
+      "null_model": "10,000-draw year permutation",
+      "category": "forecast_skill",
+      "script": "scripts/02_analyse_imd.py",
+      "data_file": "data/annual_series.csv",
+      "steelman": "Intraseasonal monsoon active/break oscillations decorrelate over 4-6 weeks, explaining weak mid-to-late-season persistence.",
+      "caveats": "Tests rainfall volume rather than wind-direction proverbs not recorded in IMD rain grids."
+    },
+    {
+      "claim_id": "H5-LAG192-012",
+      "group": "H5",
+      "title": "Varahamihira Brihat Samhita 195-lunar-day (~192-day) lag rule",
+      "statement_plain": "Across 124 matched winter-to-monsoon seasons (1901/02-2024/25), 7-day smoothed all-India rainfall anomalies lagged by 192 solar days correlate at r = 0.0077 (year-permutation p = 0.75182; CMZ r = 0.0105, p = 0.66593). Total winter (Dec 1-Mar 15) vs. matched monsoon rainfall gives all-India r = 0.1028 (p = 0.252075).",
+      "value": 0.0077,
+      "unit": "Pearson r",
+      "ci_low": -0.0763,
+      "ci_high": 0.2765,
+      "p_value": 0.75182,
+      "q_value": null,
+      "n": 124,
+      "null_model": "10,000-draw year-block permutation preserving within-season autocorrelation",
+      "category": "forecast_skill",
+      "script": "scripts/02_analyse_imd.py",
+      "data_file": "data/lag192_scan.csv",
+      "steelman": "Varahamihira's Garbha-Lakshana also mentions clouds, halos, winds, and thunder, not just gauge precipitation; rainfall alone tests only the precipitation observable.",
+      "caveats": "Full 180-205 day lag scan reported in data/lag192_scan.csv."
+    },
+    {
+      "claim_id": "H6-PREC-013",
+      "group": "H6",
+      "title": "Sidereal precession has shifted Rohini (Nautapa) by ~21 days since Varahamihira (550 CE)",
+      "statement_plain": "Because Nakshatras are sidereal while monsoon insolation is tropical, Lahiri Rohini ingress has drifted from May 04 in 550 CE (-20.7 d vs. 2026) and May 20 in 1650 CE (-5.2 d) to May 25 in 2026, and will reach Jun 01 in 2500 CE (+6.6 d). In 550 CE, Rohini sat 3 weeks earlier in the warming ramp (Heartland Tmax 39.72 C vs. 40.33 C today); by 2500 CE, it drifts past the thermal peak into early monsoon cooling (39.8 C).",
+      "value": 20.68,
+      "unit": "days (550-2026 CE)",
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "q_value": null,
+      "n": 12,
+      "null_model": "Exact Swiss Ephemeris Lahiri sidereal vs. tropical vernal equinox",
+      "category": "astronomy",
+      "script": "scripts/01_ephemeris_and_enso.py",
+      "data_file": "data/precession_alignment.csv",
+      "steelman": "Precession actually carried Rohini INTO the late-May Heartland thermal maximum during the 17th-21st centuries \u2014 explaining why modern Nautapa feels so accurately timed today, even though it cannot stay locked to peak heat over millennia.",
+      "caveats": "Evaluated against modern 1951-2025 IMD climatology; paleoclimate monsoon seasonality in 550 CE also varied slightly."
+    },
+    {
+      "claim_id": "H1-ONI-BENCH-014",
+      "group": "H1",
+      "title": "ENSO (ONI) benchmark vs. Nautapa predictors (1951-2025)",
+      "statement_plain": "Over 1951-2025, contemporaneous JJA Oceanic Nino Index (ENSO) gives all-India post-Nautapa LOOCV RMSE skill of 14.27% (pre-monsoon AMJ ONI: 2.0%), compared with -1.23% for Nautapa Tmax and 0.03% for Nautapa rainfall (125 yrs).",
+      "value": 14.27,
+      "unit": "% RMSE skill",
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "q_value": null,
+      "n": 75,
+      "null_model": "Leave-one-year-out CV against expanding/sample climatology mean",
+      "category": "forecast_skill",
+      "script": "scripts/02_analyse_imd.py",
+      "data_file": "data/annual_series.csv",
+      "steelman": "Provides an objective physical benchmark showing what genuine interannual skill looks like on the exact same dataset.",
+      "caveats": "JJA ONI is contemporaneous with the monsoon; AMJ ONI is partially pre-monsoon (includes June)."
+    }
+  ],
+  "summary": {
+    "h1_peak": {
+      "All-India": {
+        "nautapa_window_start": "May 25",
+        "nautapa_mean_tmax": 37.04,
+        "peak_window_start": "May 21",
+        "peak_mean_tmax": 37.13,
+        "rank_of_357": 10,
+        "percentile": 97.5,
+        "diff_from_peak_c": -0.09
+      },
+      "CMZ": {
+        "nautapa_window_start": "May 25",
+        "nautapa_mean_tmax": 40.55,
+        "peak_window_start": "May 19",
+        "peak_mean_tmax": 40.8,
+        "rank_of_357": 16,
+        "percentile": 95.8,
+        "diff_from_peak_c": -0.24
+      },
+      "Heartland": {
+        "nautapa_window_start": "May 25",
+        "nautapa_mean_tmax": 40.33,
+        "peak_window_start": "May 20",
+        "peak_mean_tmax": 40.42,
+        "rank_of_357": 9,
+        "percentile": 97.8,
+        "diff_from_peak_c": -0.09
+      },
+      "Kerala": {
+        "nautapa_window_start": "May 25",
+        "nautapa_mean_tmax": 30.83,
+        "peak_window_start": "Mar 27",
+        "peak_mean_tmax": 32.8,
+        "rank_of_357": 102,
+        "percentile": 71.7,
+        "diff_from_peak_c": -1.96
+      },
+      "Hathiya_Belt": {
+        "nautapa_window_start": "May 25",
+        "nautapa_mean_tmax": 39.54,
+        "peak_window_start": "May 19",
+        "peak_mean_tmax": 39.62,
+        "rank_of_357": 10,
+        "percentile": 97.5,
+        "diff_from_peak_c": -0.08
+      }
+    },
+    "h1_skill": {
+      "All-India": {
+        "raw_post_nautapa": {
+          "n": 75,
+          "r": 0.0514,
+          "p_asym": 0.661289,
+          "p_perm": 0.652935,
+          "ci_low": -0.1684,
+          "ci_high": 0.276,
+          "rho": 0.0484,
+          "p_rho": 0.680123
+        },
+        "raw_jjas": {
+          "n": 75,
+          "r": 0.0319,
+          "p_asym": 0.785766,
+          "p_perm": 0.782722,
+          "ci_low": -0.1872,
+          "ci_high": 0.2597,
+          "rho": 0.0285,
+          "p_rho": 0.807992
+        },
+        "detrended_post": {
+          "n": 75,
+          "r": 0.0514,
+          "p_asym": 0.661293,
+          "p_perm": 0.658434,
+          "ci_low": -0.1669,
+          "ci_high": 0.2752,
+          "rho": 0.0443,
+          "p_rho": 0.705729,
+          "p_partial_t": 0.663621
+        },
+        "detrended_oni_amj_post": {
+          "n": 75,
+          "r": 0.1038,
+          "p_asym": 0.375364,
+          "p_perm": 0.366363,
+          "ci_low": -0.1229,
+          "ci_high": 0.3326,
+          "rho": 0.1041,
+          "p_rho": 0.374252,
+          "p_partial_t": 0.382159
+        },
+        "detrended_oni_jja_post": {
+          "n": 75,
+          "r": 0.1074,
+          "p_asym": 0.358937,
+          "p_perm": 0.348265,
+          "ci_low": -0.1252,
+          "ci_high": 0.3299,
+          "rho": 0.0908,
+          "p_rho": 0.438723,
+          "p_partial_t": 0.365779
+        },
+        "ss_ayanamsa_post": {
+          "n": 75,
+          "r": 0.034,
+          "p_asym": 0.772011,
+          "p_perm": 0.768623,
+          "ci_low": -0.1638,
+          "ci_high": 0.2458,
+          "rho": 0.048,
+          "p_rho": 0.682793
+        },
+        "loocv_tmax": {
+          "n": 75,
+          "rmse_clim": 80.67,
+          "rmse_model": 81.66,
+          "rmse_skill_pct": -1.23
+        },
+        "loocv_oni_amj": {
+          "n": 75,
+          "rmse_clim": 80.67,
+          "rmse_model": 79.05,
+          "rmse_skill_pct": 2.0
+        },
+        "loocv_oni_jja": {
+          "n": 75,
+          "rmse_clim": 80.67,
+          "rmse_model": 69.16,
+          "rmse_skill_pct": 14.27
+        },
+        "tmax_trend_1951_2025": {
+          "n": 75,
+          "z": 0.156,
+          "p": 0.876407,
+          "slope_decade": 0.012
+        }
+      },
+      "CMZ": {
+        "raw_post_nautapa": {
+          "n": 75,
+          "r": 0.0563,
+          "p_asym": 0.63126,
+          "p_perm": 0.625537,
+          "ci_low": -0.1832,
+          "ci_high": 0.3044,
+          "rho": 0.0632,
+          "p_rho": 0.589857
+        },
+        "raw_jjas": {
+          "n": 75,
+          "r": 0.0459,
+          "p_asym": 0.695638,
+          "p_perm": 0.690131,
+          "ci_low": -0.2004,
+          "ci_high": 0.2888,
+          "rho": 0.0582,
+          "p_rho": 0.619861
+        },
+        "detrended_post": {
+          "n": 75,
+          "r": 0.0553,
+          "p_asym": 0.637551,
+          "p_perm": 0.646835,
+          "ci_low": -0.1822,
+          "ci_high": 0.2941,
+          "rho": 0.0651,
+          "p_rho": 0.578839,
+          "p_partial_t": 0.639807
+        },
+        "detrended_oni_amj_post": {
+          "n": 75,
+          "r": 0.0838,
+          "p_asym": 0.474614,
+          "p_perm": 0.477052,
+          "ci_low": -0.1604,
+          "ci_high": 0.3309,
+          "rho": 0.0905,
+          "p_rho": 0.440021,
+          "p_partial_t": 0.480891
+        },
+        "detrended_oni_jja_post": {
+          "n": 75,
+          "r": 0.0724,
+          "p_asym": 0.537028,
+          "p_perm": 0.542346,
+          "ci_low": -0.1958,
+          "ci_high": 0.3317,
+          "rho": 0.0627,
+          "p_rho": 0.592878,
+          "p_partial_t": 0.542717
+        },
+        "ss_ayanamsa_post": {
+          "n": 75,
+          "r": 0.0424,
+          "p_asym": 0.717754,
+          "p_perm": 0.724628,
+          "ci_low": -0.198,
+          "ci_high": 0.2858,
+          "rho": 0.0519,
+          "p_rho": 0.658207
+        },
+        "loocv_tmax": {
+          "n": 75,
+          "rmse_clim": 129.93,
+          "rmse_model": 131.97,
+          "rmse_skill_pct": -1.56
+        },
+        "loocv_oni_amj": {
+          "n": 75,
+          "rmse_clim": 129.93,
+          "rmse_model": 130.17,
+          "rmse_skill_pct": -0.18
+        },
+        "loocv_oni_jja": {
+          "n": 75,
+          "rmse_clim": 129.93,
+          "rmse_model": 119.34,
+          "rmse_skill_pct": 8.15
+        },
+        "tmax_trend_1951_2025": {
+          "n": 75,
+          "z": 0.503,
+          "p": 0.614843,
+          "slope_decade": 0.044
+        }
+      },
+      "Heartland": {
+        "raw_post_nautapa": {
+          "n": 75,
+          "r": 0.151,
+          "p_asym": 0.195826,
+          "p_perm": 0.193581,
+          "ci_low": -0.0701,
+          "ci_high": 0.3499,
+          "rho": 0.1165,
+          "p_rho": 0.319673
+        },
+        "raw_jjas": {
+          "n": 75,
+          "r": 0.1408,
+          "p_asym": 0.228077,
+          "p_perm": 0.232977,
+          "ci_low": -0.0848,
+          "ci_high": 0.3436,
+          "rho": 0.1073,
+          "p_rho": 0.359721
+        },
+        "detrended_post": {
+          "n": 75,
+          "r": 0.1422,
+          "p_asym": 0.223543,
+          "p_perm": 0.214879,
+          "ci_low": -0.0836,
+          "ci_high": 0.3519,
+          "rho": 0.0957,
+          "p_rho": 0.413916,
+          "p_partial_t": 0.226825
+        },
+        "detrended_oni_amj_post": {
+          "n": 75,
+          "r": 0.1744,
+          "p_asym": 0.134419,
+          "p_perm": 0.129787,
+          "ci_low": -0.0482,
+          "ci_high": 0.3739,
+          "rho": 0.12,
+          "p_rho": 0.305133,
+          "p_partial_t": 0.140027
+        },
+        "detrended_oni_jja_post": {
+          "n": 75,
+          "r": 0.154,
+          "p_asym": 0.187211,
+          "p_perm": 0.180382,
+          "ci_low": -0.0893,
+          "ci_high": 0.3702,
+          "rho": 0.1016,
+          "p_rho": 0.385648,
+          "p_partial_t": 0.193313
+        },
+        "ss_ayanamsa_post": {
+          "n": 75,
+          "r": 0.0721,
+          "p_asym": 0.538606,
+          "p_perm": 0.539046,
+          "ci_low": -0.1521,
+          "ci_high": 0.284,
+          "rho": 0.0525,
+          "p_rho": 0.654874
+        },
+        "loocv_tmax": {
+          "n": 75,
+          "rmse_clim": 105.29,
+          "rmse_model": 105.44,
+          "rmse_skill_pct": -0.14
+        },
+        "loocv_oni_amj": {
+          "n": 75,
+          "rmse_clim": 105.29,
+          "rmse_model": 102.85,
+          "rmse_skill_pct": 2.32
+        },
+        "loocv_oni_jja": {
+          "n": 75,
+          "rmse_clim": 105.29,
+          "rmse_model": 96.07,
+          "rmse_skill_pct": 8.75
+        },
+        "tmax_trend_1951_2025": {
+          "n": 75,
+          "z": -0.814,
+          "p": 0.415517,
+          "slope_decade": -0.064
+        }
+      },
+      "Kerala": {
+        "raw_post_nautapa": {
+          "n": 75,
+          "r": -0.147,
+          "p_asym": 0.208289,
+          "p_perm": 0.211479,
+          "ci_low": -0.3611,
+          "ci_high": 0.1007,
+          "rho": -0.0645,
+          "p_rho": 0.582335
+        },
+        "raw_jjas": {
+          "n": 75,
+          "r": -0.1612,
+          "p_asym": 0.167163,
+          "p_perm": 0.165083,
+          "ci_low": -0.3717,
+          "ci_high": 0.0774,
+          "rho": -0.0873,
+          "p_rho": 0.456354
+        },
+        "detrended_post": {
+          "n": 75,
+          "r": -0.1143,
+          "p_asym": 0.328673,
+          "p_perm": 0.322968,
+          "ci_low": -0.3238,
+          "ci_high": 0.1204,
+          "rho": -0.0615,
+          "p_rho": 0.600461,
+          "p_partial_t": 0.332202
+        },
+        "detrended_oni_amj_post": {
+          "n": 75,
+          "r": -0.1068,
+          "p_asym": 0.361954,
+          "p_perm": 0.353665,
+          "ci_low": -0.3174,
+          "ci_high": 0.1321,
+          "rho": -0.0391,
+          "p_rho": 0.739342,
+          "p_partial_t": 0.368479
+        },
+        "detrended_oni_jja_post": {
+          "n": 75,
+          "r": -0.0796,
+          "p_asym": 0.497057,
+          "p_perm": 0.489551,
+          "ci_low": -0.2939,
+          "ci_high": 0.1566,
+          "rho": -0.0254,
+          "p_rho": 0.828521,
+          "p_partial_t": 0.503223
+        },
+        "ss_ayanamsa_post": {
+          "n": 75,
+          "r": -0.0892,
+          "p_asym": 0.446502,
+          "p_perm": 0.443256,
+          "ci_low": -0.3148,
+          "ci_high": 0.1568,
+          "rho": -0.0034,
+          "p_rho": 0.977196
+        },
+        "loocv_tmax": {
+          "n": 75,
+          "rmse_clim": 336.76,
+          "rmse_model": 338.97,
+          "rmse_skill_pct": -0.66
+        },
+        "loocv_oni_amj": {
+          "n": 75,
+          "rmse_clim": 336.76,
+          "rmse_model": 340.35,
+          "rmse_skill_pct": -1.07
+        },
+        "loocv_oni_jja": {
+          "n": 75,
+          "rmse_clim": 336.76,
+          "rmse_model": 336.1,
+          "rmse_skill_pct": 0.2
+        },
+        "tmax_trend_1951_2025": {
+          "n": 75,
+          "z": 2.388,
+          "p": 0.01695,
+          "slope_decade": 0.176
+        }
+      },
+      "Hathiya_Belt": {
+        "raw_post_nautapa": {
+          "n": 75,
+          "r": 0.0786,
+          "p_asym": 0.502756,
+          "p_perm": 0.506949,
+          "ci_low": -0.1259,
+          "ci_high": 0.281,
+          "rho": 0.1063,
+          "p_rho": 0.364095
+        },
+        "raw_jjas": {
+          "n": 75,
+          "r": 0.0657,
+          "p_asym": 0.575378,
+          "p_perm": 0.572443,
+          "ci_low": -0.142,
+          "ci_high": 0.2765,
+          "rho": 0.0962,
+          "p_rho": 0.411828
+        },
+        "detrended_post": {
+          "n": 75,
+          "r": 0.0384,
+          "p_asym": 0.743804,
+          "p_perm": 0.742226,
+          "ci_low": -0.1649,
+          "ci_high": 0.2418,
+          "rho": 0.0888,
+          "p_rho": 0.44873,
+          "p_partial_t": 0.745313
+        },
+        "detrended_oni_amj_post": {
+          "n": 75,
+          "r": 0.0864,
+          "p_asym": 0.460965,
+          "p_perm": 0.456954,
+          "ci_low": -0.1078,
+          "ci_high": 0.2779,
+          "rho": 0.0957,
+          "p_rho": 0.414055,
+          "p_partial_t": 0.467335
+        },
+        "detrended_oni_jja_post": {
+          "n": 75,
+          "r": 0.0838,
+          "p_asym": 0.474805,
+          "p_perm": 0.482152,
+          "ci_low": -0.1208,
+          "ci_high": 0.2865,
+          "rho": 0.0968,
+          "p_rho": 0.408915,
+          "p_partial_t": 0.480891
+        },
+        "ss_ayanamsa_post": {
+          "n": 75,
+          "r": 0.0496,
+          "p_asym": 0.672746,
+          "p_perm": 0.674233,
+          "ci_low": -0.1605,
+          "ci_high": 0.2656,
+          "rho": 0.1071,
+          "p_rho": 0.360362
+        },
+        "loocv_tmax": {
+          "n": 75,
+          "rmse_clim": 113.35,
+          "rmse_model": 114.25,
+          "rmse_skill_pct": -0.79
+        },
+        "loocv_oni_amj": {
+          "n": 75,
+          "rmse_clim": 113.35,
+          "rmse_model": 109.21,
+          "rmse_skill_pct": 3.66
+        },
+        "loocv_oni_jja": {
+          "n": 75,
+          "rmse_clim": 113.35,
+          "rmse_model": 103.83,
+          "rmse_skill_pct": 8.4
+        },
+        "tmax_trend_1951_2025": {
+          "n": 75,
+          "z": -1.628,
+          "p": 0.10343,
+          "slope_decade": -0.152
+        }
+      }
+    },
+    "h2_results": {
+      "All-India": {
+        "nautapa_vs_post_125yr": {
+          "n": 125,
+          "r": 0.1205,
+          "p_asym": 0.18085,
+          "p_perm": 0.181182,
+          "ci_low": -0.056,
+          "ci_high": 0.2751,
+          "rho": 0.103,
+          "p_rho": 0.252798
+        },
+        "nautapa_vs_jjas_125yr": {
+          "n": 125,
+          "r": 0.1438,
+          "p_asym": 0.109544,
+          "p_perm": 0.105189,
+          "ci_low": -0.0324,
+          "ci_high": 0.3011,
+          "rho": 0.1315,
+          "p_rho": 0.14377
+        },
+        "rohini14d_vs_post_125yr": {
+          "n": 125,
+          "r": 0.1287,
+          "p_asym": 0.15273,
+          "p_perm": 0.155084,
+          "ci_low": -0.055,
+          "ci_high": 0.3005,
+          "rho": 0.1144,
+          "p_rho": 0.204095
+        },
+        "ss_ayanamsa_post_125yr": {
+          "n": 125,
+          "r": 0.1158,
+          "p_asym": 0.198377,
+          "p_perm": 0.19758,
+          "ci_low": -0.0486,
+          "ci_high": 0.2659,
+          "rho": 0.1009,
+          "p_rho": 0.262713
+        },
+        "post_1951_oni_amj_ctrl": {
+          "n": 75,
+          "r": 0.1471,
+          "p_asym": 0.2079,
+          "p_perm": 0.214379,
+          "ci_low": -0.0489,
+          "ci_high": 0.3218,
+          "rho": 0.1029,
+          "p_rho": 0.37966,
+          "p_partial_t": 0.214274
+        },
+        "loocv_rain_125yr": {
+          "n": 125,
+          "rmse_clim": 77.98,
+          "rmse_model": 77.96,
+          "rmse_skill_pct": 0.03
+        },
+        "lpa_jjas_mm": 863.0,
+        "dry_tertile_thresh_mm": 16.29,
+        "wet_tertile_thresh_mm": 24.58,
+        "wet_tertile_post_mean_mm": 876.7,
+        "dry_tertile_post_mean_mm": 852.0,
+        "wet_minus_dry_mm": 24.8,
+        "wet_minus_dry_ci_low": -6.9,
+        "wet_minus_dry_ci_high": 56.3,
+        "drought_pct_wet_nautapa": 9.5,
+        "drought_pct_dry_nautapa": 16.7,
+        "n_wet_tertile": 42,
+        "n_dry_tertile": 42
+      },
+      "CMZ": {
+        "nautapa_vs_post_125yr": {
+          "n": 125,
+          "r": 0.0998,
+          "p_asym": 0.268178,
+          "p_perm": 0.271473,
+          "ci_low": -0.1099,
+          "ci_high": 0.277,
+          "rho": 0.0467,
+          "p_rho": 0.605161
+        },
+        "nautapa_vs_jjas_125yr": {
+          "n": 125,
+          "r": 0.1153,
+          "p_asym": 0.200446,
+          "p_perm": 0.19838,
+          "ci_low": -0.0959,
+          "ci_high": 0.2932,
+          "rho": 0.0627,
+          "p_rho": 0.487507
+        },
+        "rohini14d_vs_post_125yr": {
+          "n": 125,
+          "r": 0.103,
+          "p_asym": 0.253103,
+          "p_perm": 0.253475,
+          "ci_low": -0.075,
+          "ci_high": 0.2672,
+          "rho": 0.0789,
+          "p_rho": 0.381551
+        },
+        "ss_ayanamsa_post_125yr": {
+          "n": 125,
+          "r": 0.1126,
+          "p_asym": 0.211318,
+          "p_perm": 0.214579,
+          "ci_low": -0.0937,
+          "ci_high": 0.2787,
+          "rho": 0.0737,
+          "p_rho": 0.414328
+        },
+        "post_1951_oni_amj_ctrl": {
+          "n": 75,
+          "r": 0.1682,
+          "p_asym": 0.149203,
+          "p_perm": 0.148485,
+          "ci_low": -0.0728,
+          "ci_high": 0.3482,
+          "rho": -0.0224,
+          "p_rho": 0.848975,
+          "p_partial_t": 0.154895
+        },
+        "loocv_rain_125yr": {
+          "n": 125,
+          "rmse_clim": 129.26,
+          "rmse_model": 130.01,
+          "rmse_skill_pct": -0.58
+        },
+        "lpa_jjas_mm": 882.7,
+        "dry_tertile_thresh_mm": 2.66,
+        "wet_tertile_thresh_mm": 6.35,
+        "wet_tertile_post_mean_mm": 868.7,
+        "dry_tertile_post_mean_mm": 875.8,
+        "wet_minus_dry_mm": -7.0,
+        "wet_minus_dry_ci_low": -62.9,
+        "wet_minus_dry_ci_high": 50.5,
+        "drought_pct_wet_nautapa": 28.6,
+        "drought_pct_dry_nautapa": 31.0,
+        "n_wet_tertile": 42,
+        "n_dry_tertile": 42
+      },
+      "Heartland": {
+        "nautapa_vs_post_125yr": {
+          "n": 125,
+          "r": 0.0029,
+          "p_asym": 0.974309,
+          "p_perm": 0.978402,
+          "ci_low": -0.1648,
+          "ci_high": 0.1603,
+          "rho": -0.0458,
+          "p_rho": 0.612121
+        },
+        "nautapa_vs_jjas_125yr": {
+          "n": 125,
+          "r": 0.0172,
+          "p_asym": 0.849379,
+          "p_perm": 0.851215,
+          "ci_low": -0.1467,
+          "ci_high": 0.174,
+          "rho": -0.0321,
+          "p_rho": 0.72268
+        },
+        "rohini14d_vs_post_125yr": {
+          "n": 125,
+          "r": 0.0739,
+          "p_asym": 0.413047,
+          "p_perm": 0.415958,
+          "ci_low": -0.1014,
+          "ci_high": 0.2274,
+          "rho": -0.0267,
+          "p_rho": 0.76753
+        },
+        "ss_ayanamsa_post_125yr": {
+          "n": 125,
+          "r": -0.0546,
+          "p_asym": 0.545143,
+          "p_perm": 0.535846,
+          "ci_low": -0.225,
+          "ci_high": 0.1157,
+          "rho": -0.054,
+          "p_rho": 0.549744
+        },
+        "post_1951_oni_amj_ctrl": {
+          "n": 75,
+          "r": -0.0441,
+          "p_asym": 0.707384,
+          "p_perm": 0.711029,
+          "ci_low": -0.2427,
+          "ci_high": 0.1445,
+          "rho": -0.0851,
+          "p_rho": 0.468072,
+          "p_partial_t": 0.711034
+        },
+        "loocv_rain_125yr": {
+          "n": 125,
+          "rmse_clim": 104.71,
+          "rmse_model": 105.4,
+          "rmse_skill_pct": -0.66
+        },
+        "lpa_jjas_mm": 809.7,
+        "dry_tertile_thresh_mm": 4.09,
+        "wet_tertile_thresh_mm": 9.16,
+        "wet_tertile_post_mean_mm": 800.7,
+        "dry_tertile_post_mean_mm": 809.3,
+        "wet_minus_dry_mm": -8.6,
+        "wet_minus_dry_ci_low": -54.0,
+        "wet_minus_dry_ci_high": 38.0,
+        "drought_pct_wet_nautapa": 23.8,
+        "drought_pct_dry_nautapa": 23.8,
+        "n_wet_tertile": 42,
+        "n_dry_tertile": 42
+      },
+      "Kerala": {
+        "nautapa_vs_post_125yr": {
+          "n": 125,
+          "r": 0.1333,
+          "p_asym": 0.138484,
+          "p_perm": 0.133287,
+          "ci_low": -0.0434,
+          "ci_high": 0.3163,
+          "rho": 0.104,
+          "p_rho": 0.248331
+        },
+        "nautapa_vs_jjas_125yr": {
+          "n": 125,
+          "r": 0.1553,
+          "p_asym": 0.083684,
+          "p_perm": 0.085291,
+          "ci_low": -0.0192,
+          "ci_high": 0.3362,
+          "rho": 0.1328,
+          "p_rho": 0.139864
+        },
+        "rohini14d_vs_post_125yr": {
+          "n": 125,
+          "r": 0.2905,
+          "p_asym": 0.001014,
+          "p_perm": 0.0009,
+          "ci_low": 0.1181,
+          "ci_high": 0.4436,
+          "rho": 0.2094,
+          "p_rho": 0.019101
+        },
+        "ss_ayanamsa_post_125yr": {
+          "n": 125,
+          "r": 0.1036,
+          "p_asym": 0.250112,
+          "p_perm": 0.247675,
+          "ci_low": -0.0977,
+          "ci_high": 0.3036,
+          "rho": 0.0854,
+          "p_rho": 0.34349
+        },
+        "post_1951_oni_amj_ctrl": {
+          "n": 75,
+          "r": 0.1856,
+          "p_asym": 0.110928,
+          "p_perm": 0.107889,
+          "ci_low": -0.0099,
+          "ci_high": 0.4022,
+          "rho": 0.1249,
+          "p_rho": 0.285578,
+          "p_partial_t": 0.11593
+        },
+        "loocv_rain_125yr": {
+          "n": 125,
+          "rmse_clim": 352.53,
+          "rmse_model": 352.71,
+          "rmse_skill_pct": -0.05
+        },
+        "lpa_jjas_mm": 1771.9,
+        "dry_tertile_thresh_mm": 38.96,
+        "wet_tertile_thresh_mm": 84.24,
+        "wet_tertile_post_mean_mm": 1780.6,
+        "dry_tertile_post_mean_mm": 1675.3,
+        "wet_minus_dry_mm": 105.4,
+        "wet_minus_dry_ci_low": -28.9,
+        "wet_minus_dry_ci_high": 239.3,
+        "drought_pct_wet_nautapa": 23.8,
+        "drought_pct_dry_nautapa": 33.3,
+        "n_wet_tertile": 42,
+        "n_dry_tertile": 42
+      },
+      "Hathiya_Belt": {
+        "nautapa_vs_post_125yr": {
+          "n": 125,
+          "r": 0.0355,
+          "p_asym": 0.694408,
+          "p_perm": 0.694531,
+          "ci_low": -0.1539,
+          "ci_high": 0.2106,
+          "rho": -0.0135,
+          "p_rho": 0.881547
+        },
+        "nautapa_vs_jjas_125yr": {
+          "n": 125,
+          "r": 0.0535,
+          "p_asym": 0.553438,
+          "p_perm": 0.552445,
+          "ci_low": -0.144,
+          "ci_high": 0.2281,
+          "rho": -0.0006,
+          "p_rho": 0.995008
+        },
+        "rohini14d_vs_post_125yr": {
+          "n": 125,
+          "r": 0.1578,
+          "p_asym": 0.078819,
+          "p_perm": 0.080192,
+          "ci_low": -0.0468,
+          "ci_high": 0.3364,
+          "rho": 0.0427,
+          "p_rho": 0.636362
+        },
+        "ss_ayanamsa_post_125yr": {
+          "n": 125,
+          "r": -0.0543,
+          "p_asym": 0.547408,
+          "p_perm": 0.545745,
+          "ci_low": -0.2378,
+          "ci_high": 0.1231,
+          "rho": -0.0582,
+          "p_rho": 0.519385
+        },
+        "post_1951_oni_amj_ctrl": {
+          "n": 75,
+          "r": 0.0202,
+          "p_asym": 0.863528,
+          "p_perm": 0.867613,
+          "ci_low": -0.1866,
+          "ci_high": 0.2095,
+          "rho": 0.0203,
+          "p_rho": 0.862859,
+          "p_partial_t": 0.865303
+        },
+        "loocv_rain_125yr": {
+          "n": 125,
+          "rmse_clim": 111.12,
+          "rmse_model": 112.03,
+          "rmse_skill_pct": -0.82
+        },
+        "lpa_jjas_mm": 988.8,
+        "dry_tertile_thresh_mm": 10.01,
+        "wet_tertile_thresh_mm": 16.5,
+        "wet_tertile_post_mean_mm": 994.2,
+        "dry_tertile_post_mean_mm": 990.1,
+        "wet_minus_dry_mm": 4.1,
+        "wet_minus_dry_ci_low": -42.8,
+        "wet_minus_dry_ci_high": 51.4,
+        "drought_pct_wet_nautapa": 11.9,
+        "drought_pct_dry_nautapa": 19.0,
+        "n_wet_tertile": 42,
+        "n_dry_tertile": 42
+      }
+    },
+    "h3_kerala": {
+      "ardra_rank_rain": 2,
+      "ardra_rank_wet": 3,
+      "ardra_vs_post": {
+        "n": 125,
+        "r": 0.0398,
+        "p_asym": 0.659128,
+        "p_perm": 0.663334,
+        "ci_low": -0.1398,
+        "ci_high": 0.2283,
+        "rho": 0.051,
+        "p_rho": 0.572011
+      }
+    },
+    "h4_hathiya": {
+      "hathiya_mean_mm": 48.2,
+      "hathiya_median_mm": 44.9,
+      "hathiya_cv_pct": 70.5,
+      "hathiya_dry10mm_pct": 12.0,
+      "hathiya_trend_1901_2025": {
+        "n": 125,
+        "z": -0.002,
+        "p": 0.998297,
+        "slope_decade": -0.008
+      },
+      "magha_vs_hathiya": {
+        "n": 125,
+        "r": 0.0904,
+        "p_asym": 0.316107,
+        "p_perm": 0.317268,
+        "ci_low": -0.09,
+        "ci_high": 0.2611,
+        "rho": 0.0873,
+        "p_rho": 0.33273
+      },
+      "purva_vs_hathiya": {
+        "n": 125,
+        "r": 0.1465,
+        "p_asym": 0.10294,
+        "p_perm": 0.108089,
+        "ci_low": -0.0044,
+        "ci_high": 0.2932,
+        "rho": 0.1445,
+        "p_rho": 0.107889
+      }
+    },
+    "h5_lag192": {
+      "lag_days": 192,
+      "all_india_r_7d_anom": 0.0077,
+      "all_india_p_yrperm": 0.75182,
+      "all_india_seasonal_r": 0.1028,
+      "all_india_seasonal_p": 0.252075,
+      "all_india_seasonal_ci_low": -0.0763,
+      "all_india_seasonal_ci_high": 0.2765,
+      "cmz_r_7d_anom": 0.0105,
+      "cmz_p_yrperm": 0.66593,
+      "cmz_seasonal_r": 0.0134,
+      "cmz_seasonal_p": 0.882812,
+      "cmz_seasonal_ci_low": -0.1715,
+      "cmz_seasonal_ci_high": 0.214,
+      "heartland_r_7d_anom": 0.0197,
+      "heartland_p_yrperm": 0.40236,
+      "heartland_seasonal_r": 0.032,
+      "heartland_seasonal_p": 0.730527,
+      "heartland_seasonal_ci_low": -0.1638,
+      "heartland_seasonal_ci_high": 0.2278
+    },
+    "spatial_fdr": {
+      "h1": {
+        "tested": 635,
+        "sig": 0,
+        "pos": 0,
+        "neg": 0
+      },
+      "h2": {
+        "tested": 635,
+        "sig": 40,
+        "pos": 40,
+        "neg": 0
+      },
+      "h2_diff": {
+        "tested": 635,
+        "sig": 18,
+        "pos": 16,
+        "neg": 2
+      },
+      "h4": {
+        "tested": 635,
+        "sig": 3,
+        "pos": 3,
+        "neg": 0
+      }
+    }
+  }
+}
